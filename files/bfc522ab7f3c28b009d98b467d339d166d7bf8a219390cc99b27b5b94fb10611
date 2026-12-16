@@ -851,7 +851,7 @@
      Opacity + transform only, a gradient mask instead of a blur. The card
      clips it (overflow:hidden); the picture and the words sit above it. */
   .hs-link .lk{position:relative}
-  .hs-link .hd-aura.exo-dev{top:-40%;bottom:-40%;left:-24px;width:260px;height:auto;z-index:0}
+  .hs-link .hd-aura.exo-dev{top:-34%;bottom:-34%;left:-80px;width:260px;height:auto;z-index:0}   /* v5: centred ON the device (x 50), so the light surrounds it and spills a little into the card */
   .hs-link .hd-t,.hs-link .hd-pic{position:relative;z-index:1}
   /* offline: the still, dimmed and unlit - the device is not doing anything */
   .hs-link .lk.down .hd-img{filter:grayscale(.7) brightness(.62)}
@@ -863,6 +863,21 @@
   .hs-link .hd-pic{width:116px;height:auto;min-height:116px;align-self:stretch}
   .hs-link .hd-well{border-radius:0;box-shadow:none}
   .hs-link .hd-well .hd-img{transform:none}
+  /* v3 (owner 2026-12-15, beta 1.0.235 review): THE BLACK WELL IS BACK and
+     the device fills the box the way the old photo did. The old photo
+     carried its own black studio backdrop; the rev 3 render is cut out, so
+     the well paints that backdrop (black, a faint navy lift where the light
+     falls, as in the photo) and the render is scaled up a little inside it
+     (the well clips; the box itself never changes size - it is absolute
+     inside .hd-pic, whose size is the card's, exactly as before). The
+     picture's right-hand fade (the mask on .hd-pic) still blends it into the
+     card, and the card's glow lives behind it. Offline: the same well. */
+  .hs-link .hd-well{border-radius:0;box-shadow:none;background:radial-gradient(ellipse 66% 72% at 46% 52%,#000 0%,#000 42%,rgba(0,0,0,.6) 68%,rgba(0,0,0,.16) 88%,rgba(0,0,0,0) 100%)}
+  /* v4 (owner: "too photoshopped"): the black is FEATHERED into the card on
+     every side and the logo's colour glows behind the device (exo-rgb.js's
+     halo), so the EXO sits in its own light, not on a cut-out box */
+  .hs-link .hd-well .exo-dev.hd-img{position:absolute;inset:0;width:100%;height:100%;
+    transform:scale(1.05);transform-origin:12% 58%}
 
   .hs-link .hd-t{align-self:center;padding:10px 0}
   .hs-link .hd-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -3504,6 +3519,8 @@
      bar where the picture ends. */
   #edmenu .item .ico.ico-img .ico-pic, .hs-gun .gi .gi-pic{object-fit:contain;object-position:left center}
   #edmenu .item[data-room="overview"] .ico.ico-img{background:#000}
+  /* v4 (owner 12-15): the EXO door's black is feathered, the EXO in its own light */
+  html body #edmenu .item[data-room="overview"] .ico.ico-img{background:none}   /* v5b: no black well, the halo is its light */
   #edmenu .item[data-room="smart"] .ico.ico-img{background:#05040a}
   #edmenu .item[data-room="auto"] .ico.ico-img, .hs-gun .gi{background:#080415}
   /* THE WHOLE AI SCRIPTS PICTURE (owner, 2026-10-02: "the picture for the
