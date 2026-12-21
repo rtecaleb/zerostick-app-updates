@@ -1,0 +1,1515 @@
+{
+ "format": "zs-demo-board/1",
+ "note": "The simulated EXO of demo mode (zs-demo-agent.js). Made by tools/make-demo-board.js; do not edit by hand.",
+ "endpoints": {
+  "/status": {
+   "ok": true,
+   "data": {
+    "service": "zerostick-core",
+    "version": "1.0.0",
+    "apiVersion": 1,
+    "uptimeS": 600,
+    "simulation": false,
+    "safeMode": false,
+    "activeProfile": {
+     "id": "demo-warzone",
+     "name": "Warzone Controller",
+     "console": "ps5"
+    },
+    "outputBackend": {
+     "name": "core",
+     "requested": "core",
+     "healthy": true,
+     "stats": {}
+    },
+    "lightbar": {
+     "mode": "solid",
+     "writes": 0,
+     "errors": 0,
+     "error": ""
+    },
+    "outputEnabled": true,
+    "ps5Enabled": false,
+    "tickSeq": 0,
+    "aiAdjustment": {
+     "enabled": false,
+     "killed": false,
+     "active": false,
+     "maxMagnitude": 0.2,
+     "hardLimit": 0.35,
+     "lastSequence": 0
+    },
+    "warnings": [],
+    "inputSuppression": [],
+    "lastError": "",
+    "product": "core",
+    "deviceId": "zsc_demo000000000000",
+    "name": "ZeroStick EXO (Demo)",
+    "transport": "ble",
+    "devMode": false,
+    "demo": true,
+    "picoLink": {
+     "ident": "ZS-UART fork=1 mode=PS5",
+     "modeWanted": "ps5",
+     "modeState": "ok",
+     "picoMode": "ps5"
+    },
+    "profileFormat": {
+     "containerVersion": 1,
+     "sections": [
+      1,
+      2,
+      16,
+      17,
+      32,
+      33,
+      34,
+      48,
+      49,
+      64,
+      65,
+      96,
+      97,
+      240
+     ],
+     "caps": {
+      "bindings": 96,
+      "chords": 64,
+      "actions": 512,
+      "steps": 4096,
+      "targetsPerStep": 24,
+      "curvePoints": 16,
+      "profiles": 1536,
+      "blobBytes": 262112,
+      "keysPerStep": 4,
+      "visionRegions": 4,
+      "visionTemplates": 255
+     },
+     "writeChunk": 8192
+    },
+    "profiles": {
+     "count": 5,
+     "max": 1536,
+     "storage": "flash",
+     "configs": 5,
+     "bytesUsed": 40960,
+     "bytesFree": 6250496,
+     "bytesTotal": 6291456,
+     "configBytesMax": 6291456,
+     "slots": 5
+    }
+   }
+  },
+  "/devices": {
+   "ok": true,
+   "data": [
+    {
+     "ident": "054c:0ce6:demo",
+     "name": "DualSense Wireless Controller",
+     "path": "",
+     "vendorId": "054c",
+     "productId": "0ce6",
+     "serial": "",
+     "phys": "",
+     "kind": "gamepad",
+     "role": "auto",
+     "connected": true,
+     "family": "playstation",
+     "quirk": "",
+     "emits": [
+      "BTN_SOUTH",
+      "BTN_EAST",
+      "BTN_NORTH",
+      "BTN_WEST",
+      "BTN_TL",
+      "BTN_TR",
+      "BTN_TL2",
+      "BTN_TR2",
+      "BTN_SELECT",
+      "BTN_START",
+      "BTN_MODE",
+      "BTN_THUMBL",
+      "BTN_THUMBR",
+      "lx",
+      "ly",
+      "lt",
+      "rx",
+      "ry",
+      "rt",
+      "BTN_DPAD_LEFT",
+      "BTN_DPAD_RIGHT",
+      "BTN_DPAD_UP",
+      "BTN_DPAD_DOWN"
+     ],
+     "effectiveRole": "controller",
+     "source": "evdev",
+     "suppressed": false,
+     "suppressedReason": "",
+     "suppressedEvents": 0,
+     "opened": true,
+     "battery": 82,
+     "charging": false
+    }
+   ]
+  },
+  "/output/live": {
+   "ok": true,
+   "data": {
+    "state": {
+     "seq": 0,
+     "axes": {
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "lt": 0,
+      "rt": 0
+     },
+     "buttons": [],
+     "sources": [
+      "054c:0ce6:demo"
+     ]
+    },
+    "backend": "core",
+    "rumble": {
+     "requests": 1,
+     "applies": 3,
+     "coalesced": 0,
+     "failures": 0,
+     "delivered": true,
+     "undelivered": 0,
+     "wanted": [
+      255,
+      255
+     ],
+     "applied": [
+      255,
+      255
+     ],
+     "running": true
+    },
+    "outputEnabled": true,
+    "activeSequences": [],
+    "testPattern": null,
+    "metrics": {
+     "tickCount": 9495,
+     "outputRateHz": 250,
+     "eventRateHz": 51,
+     "droppedEvents": 0,
+     "queueDepth": 0,
+     "loop": {
+      "meanMs": 2.199,
+      "p50Ms": 2.138,
+      "p95Ms": 2.487,
+      "p99Ms": 2.66,
+      "maxMs": 2.863
+     },
+     "overruns": 1,
+     "tickErrors": 0,
+     "uptimeS": 38.293
+    }
+   }
+  },
+  "/input/live": {
+   "ok": true,
+   "data": {
+    "recentEvents": [],
+    "heldSources": [],
+    "queueDropped": 0
+   }
+  },
+  "/output/identity": {
+   "ok": true,
+   "data": {
+    "identity": "dualsense",
+    "detail": "identity=dualsense\nvid=0x054c pid=0x0ce6 reportLength=64 udc=configured",
+    "ok": true,
+    "label": "PlayStation controller",
+    "backend": "ds_hidg",
+    "options": [
+     {
+      "id": "dualsense",
+      "label": "PlayStation controller",
+      "detail": "The PC or console sees a DualSense. Works with games that expect a PlayStation pad, and it is the only identity that carries rumble back to the controller in your hands.",
+      "backend": "ds_hidg",
+      "rumble": true
+     },
+     {
+      "id": "generic",
+      "label": "Generic gamepad",
+      "detail": "A plain USB gamepad — what Windows calls DirectInput. Widely compatible, but some games only look for an Xbox pad. No rumble: this identity's report descriptor has no output report for a game to send motor levels in.",
+      "backend": "hidg",
+      "rumble": false
+     },
+     {
+      "id": "xinput",
+      "label": "Xbox 360 controller",
+      "detail": "The format almost every PC game expects, so in-game prompts show A, B, X and Y. Windows loads its own Xbox driver for it and games that only look for an Xbox pad will find one. Two honest notes: it reports Microsoft's controller ids (no Microsoft code is used), and rumble from the game does not reach your controller yet — for rumble, use the PlayStation controller identity.",
+      "backend": "xinput",
+      "rumble": false
+     }
+    ]
+   }
+  }
+ },
+ "profiles": {
+  "demo-warzone": {
+   "schemaVersion": 3,
+   "id": "demo-warzone",
+   "name": "Warzone Controller",
+   "description": "",
+   "console": "ps5",
+   "inputType": "controller",
+   "inputDevices": {
+    "allowlist": [],
+    "priority": [
+     "gamepad",
+     "mouse",
+     "keyboard"
+    ]
+   },
+   "bindings": [
+    {
+     "source": "BTN_SOUTH",
+     "target": "south",
+     "mode": "hold"
+    },
+    {
+     "source": "BTN_EAST",
+     "target": "east"
+    },
+    {
+     "source": "BTN_WEST",
+     "target": "west"
+    },
+    {
+     "source": "BTN_NORTH",
+     "target": "north"
+    },
+    {
+     "source": "BTN_TL",
+     "target": "l1"
+    },
+    {
+     "source": "BTN_TR",
+     "target": "r1"
+    },
+    {
+     "source": "BTN_THUMBL",
+     "target": "l3"
+    },
+    {
+     "source": "BTN_THUMBR",
+     "target": "r3"
+    },
+    {
+     "source": "BTN_START",
+     "target": "start"
+    },
+    {
+     "source": "BTN_SELECT",
+     "target": "select"
+    },
+    {
+     "source": "BTN_MODE",
+     "target": "guide"
+    },
+    {
+     "source": "KEY_RECORD",
+     "target": "touchpad"
+    },
+    {
+     "source": "BTN_DPAD_UP",
+     "target": "dpad_up"
+    },
+    {
+     "source": "BTN_DPAD_DOWN",
+     "target": "dpad_down"
+    },
+    {
+     "source": "BTN_DPAD_LEFT",
+     "target": "east"
+    },
+    {
+     "source": "BTN_DPAD_RIGHT",
+     "target": "dpad_right"
+    },
+    {
+     "source": "rt",
+     "target": "rt+",
+     "mode": "hold"
+    }
+   ],
+   "mouseTranslation": {
+    "enabled": false,
+    "dpi": 1000,
+    "sensitivityX": 0.06,
+    "sensitivityY": 0.06,
+    "invertX": true,
+    "invertY": true,
+    "maxOutput": 1,
+    "noiseThreshold": 0,
+    "innerDeadzone": 0.5,
+    "outerDeadzone": 1,
+    "deadzoneMode": "radial",
+    "curve": "piecewise",
+    "curveStrength": 1,
+    "curvePoints": [],
+    "smoothing": 0.95,
+    "smoothingMode": "oneEuro",
+    "oneEuroBeta": 1,
+    "antiDeadzone": 0.12,
+    "antiDeadzoneShape": "circle",
+    "acceleration": 0,
+    "deceleration": 0,
+    "maxVelocity": 4000,
+    "adsSensitivityScale": 0.1,
+    "adsBinding": "BTN_RIGHT"
+   },
+   "keyboardMovement": {
+    "enabled": false,
+    "walkThreshold": 0.55,
+    "rampMs": 120,
+    "releaseMs": 80,
+    "diagonalShape": "circular",
+    "antiDeadzone": 0,
+    "turnAssist": 0,
+    "stickMerge": "strongest"
+   },
+   "stick": {
+    "mode": "tuned",
+    "restZone": 0.05
+   },
+   "deadZones": {
+    "leftInner": 0.08,
+    "leftOuter": 1,
+    "rightInner": 0.08,
+    "rightOuter": 1,
+    "mode": "radial",
+    "triggerThreshold": 0.02,
+    "hairTriggerLeft": 0,
+    "hairTriggerRight": 0
+   },
+   "curves": {
+    "leftStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1,
+     "points": []
+    },
+    "rightStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1,
+     "points": []
+    }
+   },
+   "smoothing": {
+    "leftStick": 0,
+    "rightStick": 0
+   },
+   "lighting": {
+    "mode": "solid",
+    "color": "0080ff",
+    "brightness": 100,
+    "speed": 20
+   },
+   "artwork": {
+    "kind": "mark"
+   },
+   "axisInvert": {
+    "lx": false,
+    "ly": false,
+    "rx": false,
+    "ry": false
+   },
+   "accessibilityActions": [],
+   "constraints": {
+    "disableButtons": [],
+    "maxStickMagnitude": 1,
+    "maxTrigger": 1
+   },
+   "output": {
+    "backend": "remoteplay",
+    "rateHz": 250
+   },
+   "aiAdjustment": {
+    "enabled": false,
+    "maxMagnitude": 0.2
+   },
+   "vision": {
+    "enabled": false,
+    "target": {
+     "preset": "red"
+    },
+    "reject": {},
+    "filters": {
+     "minAreaFrac": 0.0002,
+     "maxAreaFrac": 0.25,
+     "minFill": 0.1,
+     "minAspect": 0.12,
+     "maxAspect": 3.5,
+     "crosshairRadius": 0.03,
+     "crosshairMaxArea": 0.004,
+     "aimX": 0.5,
+     "aimY": 0.5,
+     "exclude": []
+    },
+    "tracking": {
+     "minHits": 2,
+     "lostAfterMs": 350,
+     "matchRadius": 0.12,
+     "staticEps": 0.0025,
+     "staticAfterS": 3,
+     "lockBonus": 0.25,
+     "minConfidence": 0.3
+    },
+    "assist": {
+     "activation": "ads",
+     "strength": 0.6,
+     "window": 0.12,
+     "deadZone": 0.012,
+     "verticalScale": 0.6,
+     "playerAuthority": 0.7,
+     "smoothingMs": 60,
+     "minConfidence": 0.35
+    },
+    "regions": []
+   },
+   "game": "Call of Duty: Warzone",
+   "gamePack": {
+    "id": "cod-warzone",
+    "version": 1
+   }
+  },
+  "demo-fortnite": {
+   "schemaVersion": 3,
+   "id": "demo-fortnite",
+   "name": "Fortnite Builds",
+   "description": "",
+   "console": "ps5",
+   "inputType": "controller",
+   "inputDevices": {
+    "allowlist": [],
+    "priority": [
+     "gamepad",
+     "mouse",
+     "keyboard"
+    ]
+   },
+   "bindings": [
+    {
+     "source": "KEY_W",
+     "target": "ly+"
+    },
+    {
+     "source": "KEY_S",
+     "target": "ly-"
+    },
+    {
+     "source": "KEY_A",
+     "target": "lx-"
+    },
+    {
+     "source": "KEY_D",
+     "target": "lx+"
+    },
+    {
+     "source": "KEY_SPACE",
+     "target": "south"
+    },
+    {
+     "source": "KEY_LEFTSHIFT",
+     "target": "l3"
+    },
+    {
+     "source": "KEY_R",
+     "target": "west"
+    },
+    {
+     "source": "KEY_E",
+     "target": "east"
+    },
+    {
+     "source": "KEY_C",
+     "target": "r3"
+    },
+    {
+     "source": "KEY_TAB",
+     "target": "select"
+    },
+    {
+     "source": "KEY_ESC",
+     "target": "start"
+    },
+    {
+     "source": "KEY_1",
+     "target": "dpad_left"
+    },
+    {
+     "source": "KEY_2",
+     "target": "dpad_up"
+    },
+    {
+     "source": "KEY_3",
+     "target": "dpad_right"
+    },
+    {
+     "source": "KEY_4",
+     "target": "dpad_down"
+    },
+    {
+     "source": "BTN_LEFT",
+     "target": "rt+"
+    },
+    {
+     "source": "BTN_RIGHT",
+     "target": "lt+"
+    },
+    {
+     "source": "BTN_MIDDLE",
+     "target": "r3"
+    },
+    {
+     "source": "BTN_SIDE",
+     "target": "l1"
+    },
+    {
+     "source": "BTN_EXTRA",
+     "target": "r1"
+    }
+   ],
+   "mouseTranslation": {
+    "enabled": true,
+    "dpi": 1000,
+    "sensitivityX": 0.014,
+    "sensitivityY": 0.014,
+    "invertX": false,
+    "invertY": false,
+    "maxOutput": 1,
+    "noiseThreshold": 0,
+    "innerDeadzone": 0,
+    "outerDeadzone": 1,
+    "deadzoneMode": "radial",
+    "curve": "linear",
+    "curveStrength": 1,
+    "curvePoints": [],
+    "smoothing": 0,
+    "smoothingMode": "oneEuro",
+    "oneEuroBeta": 1,
+    "antiDeadzone": 0.12,
+    "antiDeadzoneShape": "circle",
+    "acceleration": 0,
+    "deceleration": 0,
+    "maxVelocity": 4000,
+    "adsSensitivityScale": 0.55,
+    "adsBinding": "BTN_RIGHT"
+   },
+   "keyboardMovement": {
+    "enabled": false,
+    "walkThreshold": 0.55,
+    "rampMs": 120,
+    "releaseMs": 80,
+    "diagonalShape": "circular",
+    "antiDeadzone": 0,
+    "turnAssist": 0,
+    "stickMerge": "strongest"
+   },
+   "stick": {
+    "mode": "tuned",
+    "restZone": 0.05
+   },
+   "deadZones": {
+    "leftInner": 0.08,
+    "leftOuter": 1,
+    "rightInner": 0.08,
+    "rightOuter": 1,
+    "mode": "radial",
+    "triggerThreshold": 0.02,
+    "hairTriggerLeft": 0,
+    "hairTriggerRight": 0
+   },
+   "curves": {
+    "leftStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1,
+     "points": []
+    },
+    "rightStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1,
+     "points": []
+    }
+   },
+   "smoothing": {
+    "leftStick": 0,
+    "rightStick": 0
+   },
+   "lighting": {
+    "mode": "solid",
+    "color": "0080ff",
+    "brightness": 100,
+    "speed": 20
+   },
+   "artwork": {
+    "kind": "mark"
+   },
+   "axisInvert": {
+    "lx": false,
+    "ly": false,
+    "rx": false,
+    "ry": false
+   },
+   "accessibilityActions": [],
+   "constraints": {
+    "disableButtons": [],
+    "maxStickMagnitude": 1,
+    "maxTrigger": 1
+   },
+   "output": {
+    "backend": "uinput",
+    "rateHz": 250
+   },
+   "aiAdjustment": {
+    "enabled": false,
+    "maxMagnitude": 0.2
+   },
+   "vision": {
+    "enabled": false,
+    "target": {
+     "preset": "red"
+    },
+    "reject": {},
+    "filters": {
+     "minAreaFrac": 0.0002,
+     "maxAreaFrac": 0.25,
+     "minFill": 0.1,
+     "minAspect": 0.12,
+     "maxAspect": 3.5,
+     "crosshairRadius": 0.03,
+     "crosshairMaxArea": 0.004,
+     "aimX": 0.5,
+     "aimY": 0.5,
+     "exclude": []
+    },
+    "tracking": {
+     "minHits": 2,
+     "lostAfterMs": 350,
+     "matchRadius": 0.12,
+     "staticEps": 0.0025,
+     "staticAfterS": 3,
+     "lockBonus": 0.25,
+     "minConfidence": 0.3
+    },
+    "assist": {
+     "activation": "ads",
+     "strength": 0.6,
+     "window": 0.12,
+     "deadZone": 0.012,
+     "verticalScale": 0.6,
+     "playerAuthority": 0.7,
+     "smoothingMs": 60,
+     "minConfidence": 0.35
+    },
+    "regions": []
+   },
+   "game": "Fortnite",
+   "gamePack": {
+    "id": "fortnite",
+    "version": 1
+   }
+  },
+  "demo-nba": {
+   "schemaVersion": 3,
+   "id": "demo-nba",
+   "name": "NBA 2K26 MyCareer",
+   "description": "",
+   "console": "ps5",
+   "inputType": "controller",
+   "inputDevices": {
+    "allowlist": [],
+    "priority": [
+     "gamepad",
+     "mouse",
+     "keyboard"
+    ]
+   },
+   "bindings": [
+    {
+     "source": "KEY_W",
+     "target": "ly+"
+    },
+    {
+     "source": "KEY_S",
+     "target": "ly-"
+    },
+    {
+     "source": "KEY_A",
+     "target": "lx-"
+    },
+    {
+     "source": "KEY_D",
+     "target": "lx+"
+    },
+    {
+     "source": "KEY_SPACE",
+     "target": "south"
+    },
+    {
+     "source": "KEY_LEFTSHIFT",
+     "target": "l3"
+    },
+    {
+     "source": "KEY_R",
+     "target": "west"
+    },
+    {
+     "source": "KEY_E",
+     "target": "east"
+    },
+    {
+     "source": "KEY_C",
+     "target": "r3"
+    },
+    {
+     "source": "KEY_TAB",
+     "target": "select"
+    },
+    {
+     "source": "KEY_ESC",
+     "target": "start"
+    },
+    {
+     "source": "KEY_1",
+     "target": "dpad_left"
+    },
+    {
+     "source": "KEY_2",
+     "target": "dpad_up"
+    },
+    {
+     "source": "KEY_3",
+     "target": "dpad_right"
+    },
+    {
+     "source": "KEY_4",
+     "target": "dpad_down"
+    },
+    {
+     "source": "BTN_LEFT",
+     "target": "rt+"
+    },
+    {
+     "source": "BTN_RIGHT",
+     "target": "lt+"
+    },
+    {
+     "source": "BTN_MIDDLE",
+     "target": "r3"
+    },
+    {
+     "source": "BTN_SIDE",
+     "target": "l1"
+    },
+    {
+     "source": "BTN_EXTRA",
+     "target": "r1"
+    },
+    {
+     "source": "BTN_SOUTH",
+     "target": "south",
+     "mode": "hold"
+    }
+   ],
+   "mouseTranslation": {
+    "enabled": true,
+    "dpi": 1000,
+    "sensitivityX": 0.014,
+    "sensitivityY": 0.014,
+    "invertX": false,
+    "invertY": false,
+    "maxOutput": 1,
+    "noiseThreshold": 0,
+    "innerDeadzone": 0,
+    "outerDeadzone": 1,
+    "deadzoneMode": "radial",
+    "curve": "linear",
+    "curveStrength": 1,
+    "curvePoints": [],
+    "smoothing": 0,
+    "smoothingMode": "oneEuro",
+    "oneEuroBeta": 1,
+    "antiDeadzone": 0.12,
+    "antiDeadzoneShape": "circle",
+    "acceleration": 0,
+    "deceleration": 0,
+    "maxVelocity": 4000,
+    "adsSensitivityScale": 0.55,
+    "adsBinding": "BTN_RIGHT"
+   },
+   "keyboardMovement": {
+    "enabled": false,
+    "walkThreshold": 0.55,
+    "rampMs": 120,
+    "releaseMs": 80,
+    "diagonalShape": "circular",
+    "antiDeadzone": 0,
+    "turnAssist": 0,
+    "stickMerge": "strongest"
+   },
+   "stick": {
+    "mode": "tuned",
+    "restZone": 0.05
+   },
+   "deadZones": {
+    "leftInner": 0.08,
+    "leftOuter": 1,
+    "rightInner": 0,
+    "rightOuter": 1,
+    "mode": "radial",
+    "triggerThreshold": 0.02,
+    "hairTriggerLeft": 0,
+    "hairTriggerRight": 0
+   },
+   "curves": {
+    "leftStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1,
+     "points": []
+    },
+    "rightStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1.05,
+     "points": []
+    }
+   },
+   "smoothing": {
+    "leftStick": 0,
+    "rightStick": 0
+   },
+   "lighting": {
+    "mode": "solid",
+    "color": "00ff40",
+    "brightness": 80,
+    "speed": 30
+   },
+   "artwork": {
+    "kind": "mark"
+   },
+   "axisInvert": {
+    "lx": false,
+    "ly": false,
+    "rx": false,
+    "ry": false
+   },
+   "accessibilityActions": [],
+   "constraints": {
+    "disableButtons": [],
+    "maxStickMagnitude": 1,
+    "maxTrigger": 0.75
+   },
+   "output": {
+    "backend": "ds_hidg",
+    "rateHz": 250
+   },
+   "aiAdjustment": {
+    "enabled": false,
+    "maxMagnitude": 0.2
+   },
+   "vision": {
+    "enabled": false,
+    "target": {
+     "preset": "red"
+    },
+    "reject": {},
+    "filters": {
+     "minAreaFrac": 0.0002,
+     "maxAreaFrac": 0.25,
+     "minFill": 0.1,
+     "minAspect": 0.12,
+     "maxAspect": 3.5,
+     "crosshairRadius": 0.03,
+     "crosshairMaxArea": 0.004,
+     "aimX": 0.42,
+     "aimY": 0.5,
+     "exclude": []
+    },
+    "tracking": {
+     "minHits": 2,
+     "lostAfterMs": 350,
+     "matchRadius": 0.12,
+     "staticEps": 0.0025,
+     "staticAfterS": 3,
+     "lockBonus": 0.25,
+     "minConfidence": 0.3
+    },
+    "assist": {
+     "activation": "ads",
+     "strength": 0.6,
+     "window": 0.12,
+     "deadZone": 0.012,
+     "verticalScale": 0.6,
+     "playerAuthority": 0.7,
+     "smoothingMs": 60,
+     "minConfidence": 0.35
+    },
+    "regions": [
+     {
+      "id": "ammo",
+      "name": "Ammo counter",
+      "rect": [
+       0.78,
+       0.86,
+       0.18,
+       0.09
+      ],
+      "purpose": "ammo"
+     },
+     {
+      "id": "map",
+      "name": "Mini-map",
+      "rect": [
+       0.02,
+       0.03,
+       0.2,
+       0.26
+      ],
+      "purpose": "minimap"
+     }
+    ]
+   },
+   "game": "NBA 2K26",
+   "gamePack": {
+    "id": "nba-2k26",
+    "version": 1
+   }
+  },
+  "demo-apex": {
+   "schemaVersion": 3,
+   "id": "demo-apex",
+   "name": "Apex Legends Xbox",
+   "description": "",
+   "console": "xbox",
+   "inputType": "controller",
+   "inputDevices": {
+    "allowlist": [],
+    "priority": [
+     "gamepad",
+     "mouse",
+     "keyboard"
+    ]
+   },
+   "bindings": [
+    {
+     "source": "BTN_SOUTH",
+     "target": "south",
+     "mode": "hold"
+    },
+    {
+     "source": "BTN_EAST",
+     "target": "east"
+    },
+    {
+     "source": "BTN_WEST",
+     "target": "west"
+    },
+    {
+     "source": "BTN_NORTH",
+     "target": "north"
+    },
+    {
+     "source": "BTN_TL",
+     "target": "l1"
+    },
+    {
+     "source": "BTN_TR",
+     "target": "r1"
+    },
+    {
+     "source": "BTN_THUMBL",
+     "target": "l3"
+    },
+    {
+     "source": "BTN_THUMBR",
+     "target": "r3"
+    },
+    {
+     "source": "BTN_START",
+     "target": "start"
+    },
+    {
+     "source": "BTN_SELECT",
+     "target": "select"
+    },
+    {
+     "source": "BTN_MODE",
+     "target": "guide"
+    },
+    {
+     "source": "KEY_RECORD",
+     "target": "touchpad"
+    },
+    {
+     "source": "BTN_DPAD_UP",
+     "target": "dpad_up"
+    },
+    {
+     "source": "BTN_DPAD_DOWN",
+     "target": "dpad_down"
+    },
+    {
+     "source": "BTN_DPAD_LEFT",
+     "target": "east"
+    },
+    {
+     "source": "BTN_DPAD_RIGHT",
+     "target": "dpad_right"
+    },
+    {
+     "source": "rt",
+     "target": "rt+",
+     "mode": "hold"
+    }
+   ],
+   "mouseTranslation": {
+    "enabled": false,
+    "dpi": 1000,
+    "sensitivityX": 0.06,
+    "sensitivityY": 0.06,
+    "invertX": true,
+    "invertY": true,
+    "maxOutput": 1,
+    "noiseThreshold": 0,
+    "innerDeadzone": 0.5,
+    "outerDeadzone": 1,
+    "deadzoneMode": "radial",
+    "curve": "piecewise",
+    "curveStrength": 1,
+    "curvePoints": [],
+    "smoothing": 0.95,
+    "smoothingMode": "oneEuro",
+    "oneEuroBeta": 1,
+    "antiDeadzone": 0.12,
+    "antiDeadzoneShape": "circle",
+    "acceleration": 0,
+    "deceleration": 0,
+    "maxVelocity": 4000,
+    "adsSensitivityScale": 0.1,
+    "adsBinding": "BTN_RIGHT"
+   },
+   "keyboardMovement": {
+    "enabled": false,
+    "walkThreshold": 0.55,
+    "rampMs": 120,
+    "releaseMs": 80,
+    "diagonalShape": "circular",
+    "antiDeadzone": 0,
+    "turnAssist": 0,
+    "stickMerge": "strongest"
+   },
+   "stick": {
+    "mode": "tuned",
+    "restZone": 0.05
+   },
+   "deadZones": {
+    "leftInner": 0.08,
+    "leftOuter": 1,
+    "rightInner": 0.08,
+    "rightOuter": 1,
+    "mode": "radial",
+    "triggerThreshold": 0.02,
+    "hairTriggerLeft": 0,
+    "hairTriggerRight": 0
+   },
+   "curves": {
+    "leftStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1,
+     "points": []
+    },
+    "rightStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1,
+     "points": []
+    }
+   },
+   "smoothing": {
+    "leftStick": 0,
+    "rightStick": 0
+   },
+   "lighting": {
+    "mode": "solid",
+    "color": "0080ff",
+    "brightness": 100,
+    "speed": 20
+   },
+   "artwork": {
+    "kind": "mark"
+   },
+   "axisInvert": {
+    "lx": false,
+    "ly": false,
+    "rx": false,
+    "ry": false
+   },
+   "accessibilityActions": [],
+   "constraints": {
+    "disableButtons": [],
+    "maxStickMagnitude": 1,
+    "maxTrigger": 1
+   },
+   "output": {
+    "backend": "remoteplay",
+    "rateHz": 250
+   },
+   "aiAdjustment": {
+    "enabled": false,
+    "maxMagnitude": 0.2
+   },
+   "vision": {
+    "enabled": false,
+    "target": {
+     "preset": "red"
+    },
+    "reject": {},
+    "filters": {
+     "minAreaFrac": 0.0002,
+     "maxAreaFrac": 0.25,
+     "minFill": 0.1,
+     "minAspect": 0.12,
+     "maxAspect": 3.5,
+     "crosshairRadius": 0.03,
+     "crosshairMaxArea": 0.004,
+     "aimX": 0.5,
+     "aimY": 0.5,
+     "exclude": []
+    },
+    "tracking": {
+     "minHits": 2,
+     "lostAfterMs": 350,
+     "matchRadius": 0.12,
+     "staticEps": 0.0025,
+     "staticAfterS": 3,
+     "lockBonus": 0.25,
+     "minConfidence": 0.3
+    },
+    "assist": {
+     "activation": "ads",
+     "strength": 0.6,
+     "window": 0.12,
+     "deadZone": 0.012,
+     "verticalScale": 0.6,
+     "playerAuthority": 0.7,
+     "smoothingMs": 60,
+     "minConfidence": 0.35
+    },
+    "regions": []
+   },
+   "game": "Apex Legends",
+   "gamePack": {
+    "id": "apex-legends",
+    "version": 1
+   }
+  },
+  "demo-mw4-mnk": {
+   "schemaVersion": 3,
+   "id": "demo-mw4-mnk",
+   "name": "MW4 Mouse & Keyboard",
+   "description": "",
+   "console": "ps5",
+   "inputType": "mnk",
+   "inputDevices": {
+    "allowlist": [],
+    "priority": [
+     "gamepad",
+     "mouse",
+     "keyboard"
+    ]
+   },
+   "bindings": [
+    {
+     "source": "KEY_W",
+     "target": "ly+"
+    },
+    {
+     "source": "KEY_S",
+     "target": "ly-"
+    },
+    {
+     "source": "KEY_A",
+     "target": "lx-"
+    },
+    {
+     "source": "KEY_D",
+     "target": "lx+"
+    },
+    {
+     "source": "KEY_SPACE",
+     "target": "south"
+    },
+    {
+     "source": "KEY_LEFTSHIFT",
+     "target": "r3"
+    },
+    {
+     "source": "KEY_Q",
+     "target": "l1"
+    },
+    {
+     "source": "KEY_R",
+     "target": "r1"
+    },
+    {
+     "source": "KEY_G",
+     "target": "r1"
+    },
+    {
+     "source": "KEY_E",
+     "target": "west"
+    },
+    {
+     "source": "KEY_F",
+     "target": "dpad_right"
+    },
+    {
+     "source": "KEY_3",
+     "target": "dpad_up"
+    },
+    {
+     "source": "KEY_CAPSLOCK",
+     "target": "dpad_left"
+    },
+    {
+     "source": "KEY_C",
+     "target": "dpad_down"
+    },
+    {
+     "source": "KEY_ESC",
+     "target": "guide"
+    },
+    {
+     "source": "KEY_TAB",
+     "target": "touchpad"
+    },
+    {
+     "source": "KEY_LEFTALT",
+     "target": "start"
+    },
+    {
+     "source": "BTN_LEFT",
+     "target": "rt+"
+    },
+    {
+     "source": "BTN_RIGHT",
+     "target": "lt+"
+    },
+    {
+     "source": "BTN_MIDDLE",
+     "target": "north"
+    },
+    {
+     "source": "BTN_SIDE",
+     "target": "l3"
+    },
+    {
+     "source": "BTN_EXTRA",
+     "target": "east"
+    }
+   ],
+   "mouseTranslation": {
+    "enabled": true,
+    "dpi": 1000,
+    "sensitivityX": 0.014,
+    "sensitivityY": 0.014,
+    "invertX": false,
+    "invertY": false,
+    "maxOutput": 1,
+    "noiseThreshold": 0,
+    "innerDeadzone": 0,
+    "outerDeadzone": 1,
+    "deadzoneMode": "radial",
+    "curve": "linear",
+    "curveStrength": 1,
+    "curvePoints": [],
+    "smoothing": 0,
+    "smoothingMode": "oneEuro",
+    "oneEuroBeta": 1,
+    "antiDeadzone": 0.12,
+    "antiDeadzoneShape": "circle",
+    "acceleration": 0,
+    "deceleration": 0,
+    "maxVelocity": 4000,
+    "adsSensitivityScale": 0.55,
+    "adsBinding": "BTN_RIGHT"
+   },
+   "keyboardMovement": {
+    "enabled": false,
+    "walkThreshold": 0.55,
+    "rampMs": 120,
+    "releaseMs": 80,
+    "diagonalShape": "circular",
+    "antiDeadzone": 0,
+    "turnAssist": 0,
+    "stickMerge": "strongest"
+   },
+   "stick": {
+    "mode": "tuned",
+    "restZone": 0.05
+   },
+   "deadZones": {
+    "leftInner": 0.08,
+    "leftOuter": 1,
+    "rightInner": 0.08,
+    "rightOuter": 1,
+    "mode": "radial",
+    "triggerThreshold": 0.02,
+    "hairTriggerLeft": 0,
+    "hairTriggerRight": 0
+   },
+   "curves": {
+    "leftStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1,
+     "points": []
+    },
+    "rightStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1,
+     "points": []
+    }
+   },
+   "smoothing": {
+    "leftStick": 0,
+    "rightStick": 0
+   },
+   "lighting": {
+    "mode": "solid",
+    "color": "0080ff",
+    "brightness": 100,
+    "speed": 20
+   },
+   "artwork": {
+    "kind": "mark"
+   },
+   "axisInvert": {
+    "lx": false,
+    "ly": false,
+    "rx": false,
+    "ry": false
+   },
+   "accessibilityActions": [],
+   "constraints": {
+    "disableButtons": [],
+    "maxStickMagnitude": 1,
+    "maxTrigger": 1
+   },
+   "output": {
+    "backend": "remoteplay",
+    "rateHz": 250
+   },
+   "aiAdjustment": {
+    "enabled": false,
+    "maxMagnitude": 0.2
+   },
+   "vision": {
+    "enabled": false,
+    "target": {
+     "preset": "red"
+    },
+    "reject": {},
+    "filters": {
+     "minAreaFrac": 0.0002,
+     "maxAreaFrac": 0.25,
+     "minFill": 0.1,
+     "minAspect": 0.12,
+     "maxAspect": 3.5,
+     "crosshairRadius": 0.03,
+     "crosshairMaxArea": 0.004,
+     "aimX": 0.5,
+     "aimY": 0.5,
+     "exclude": []
+    },
+    "tracking": {
+     "minHits": 2,
+     "lostAfterMs": 350,
+     "matchRadius": 0.12,
+     "staticEps": 0.0025,
+     "staticAfterS": 3,
+     "lockBonus": 0.25,
+     "minConfidence": 0.3
+    },
+    "assist": {
+     "activation": "ads",
+     "strength": 0.6,
+     "window": 0.12,
+     "deadZone": 0.012,
+     "verticalScale": 0.6,
+     "playerAuthority": 0.7,
+     "smoothingMs": 60,
+     "minConfidence": 0.35
+    },
+    "regions": []
+   },
+   "game": "Call of Duty: Modern Warfare 4",
+   "gamePack": {
+    "id": "cod-mw4",
+    "version": 1
+   }
+  }
+ },
+ "profileOrder": [
+  "demo-warzone",
+  "demo-fortnite",
+  "demo-nba",
+  "demo-apex",
+  "demo-mw4-mnk"
+ ],
+ "activeId": "demo-warzone",
+ "padIdent": "054c:0ce6:demo",
+ "mnk": {
+  "devices": {
+   "ok": true,
+   "data": [
+    {
+     "ident": "usb0",
+     "name": "G502 HERO Gaming Mouse",
+     "kind": "mouse",
+     "role": "mouse",
+     "effectiveRole": "mouse",
+     "vendorId": "046d",
+     "productId": "c08b",
+     "connected": true,
+     "opened": true,
+     "suppressed": false,
+     "suppressedReason": null,
+     "reports": 0
+    },
+    {
+     "ident": "usb1",
+     "name": "G213 Prodigy Gaming Keyboard",
+     "kind": "keyboard",
+     "role": "keyboard",
+     "effectiveRole": "keyboard",
+     "vendorId": "046d",
+     "productId": "c336",
+     "connected": true,
+     "opened": true,
+     "suppressed": false,
+     "suppressedReason": null,
+     "reports": 0
+    }
+   ]
+  },
+  "activeId": "demo-mw4-mnk",
+  "mouseIdent": "usb0",
+  "kbdIdent": "usb1"
+ }
+}
