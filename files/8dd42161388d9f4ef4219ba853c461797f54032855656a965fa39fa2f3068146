@@ -13,6 +13,8 @@
 <script src="zs-build.js"></script>
 <!-- The registry. Must load before the redirect script below. -->
 <script src="devices.js"></script>
+<script src="help-text.js"></script>
+<script src="help-kit.js"></script>
 <script src="exo-rgb.js"></script>
 <script src="exo-ident.js"></script>
 <script>
@@ -54,9 +56,19 @@
   window.zsDemoOn = function () {
     try { return localStorage.getItem('zs-demo') === '1'; } catch (e) { return false; }
   };
+  /* DEMO 1 (owner, 2026-12-18: "if I type DEMO 1, it simulates a mouse and
+     keyboard as the input instead of a controller"): 'zs-demo-input' is
+     'mnk' beside 'zs-demo'; plain DEMO removes it, so DEMO is always the
+     DualSense, as App Review was told. */
+  window.zsDemoInput = function () {
+    try { return localStorage.getItem('zs-demo-input') === 'mnk' ? 'mnk' : 'controller'; } catch (e) { return 'controller'; }
+  };
   window.zsWithApp = function (href) {
     if (window.zsIsApp() && !/[?&]app=1/.test(href)) href += (href.indexOf('?') >= 0 ? '&' : '?') + 'app=1';
     if (window.zsDemoOn() && !/[?&]demo=1/.test(href)) href += (href.indexOf('?') >= 0 ? '&' : '?') + 'demo=1';
+    /* DEMO 1 (owner, 2026-12-18): a mouse and keyboard instead of a pad */
+    if (window.zsDemoOn() && window.zsDemoInput() === 'mnk' && !/[?&]demoinput=mnk/.test(href))
+      href += (href.indexOf('?') >= 0 ? '&' : '?') + 'demoinput=mnk';
     return href;
   };
   /* D264: this list is ALSO the ZeroStick phone app's home screen now (its
@@ -830,6 +842,11 @@
   .about .nbtn.go{width:auto;min-height:44px;margin:0;font-size:14px;background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
   .nbtn[aria-busy="true"]{color:#06172e;background:#eef1f4;border-color:#eef1f4}
   .nfoot{margin:16px 2px 0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+  /* D1276: the short line and its "?" */
+  .nlead-q{display:flex;align-items:center;gap:8px}
+  .nhelp{margin:0 0 14px;max-width:none}
+  .nhelp p{margin:0}
+  .nhelp .nfoot{margin:8px 0 0}
   /* ══ D1236: THE EXO INTRO (#exo-intro, the .about sheet) ═══════════════ */
   /* the exe's wide window: one readable column, as wide as a big phone */
   #exo-intro .abar, #exo-intro .abody{width:100%;max-width:600px;margin-left:auto;margin-right:auto;box-sizing:border-box}
@@ -861,6 +878,8 @@
       border:2px solid var(--text);box-shadow:none;color:var(--text)}
   }
 </style>
+<!-- D1385: foldables, tablets and phones on their side (classes from zs-layout.js) -->
+<link rel="stylesheet" href="zs-layout.css">
 </head>
 <body>
   <script>
@@ -1190,6 +1209,7 @@
      a dependency for the LOOK only: if it 404s the ◉ stays and this screen
      still opens the product in one tap, which is the rule this file is built
      around. -->
+<script src="zs-layout.js"></script>
 <script src="zs-mark.js"></script>
 <script>
   (function () {
@@ -1233,8 +1253,9 @@
       var raw = localStorage.getItem('zs-phone-v2');
       var v = (raw ? (JSON.parse(raw) || {}).vals : null) || {};
       var ts = v['global/global|Text size'] || 'Default';
-      document.querySelector('.screen').style.zoom =
-        ts === 'XL' ? 1.16 : ts === 'Large' ? 1.08 : 1;
+      var tz = ts === 'XL' ? 1.16 : ts === 'Large' ? 1.08 : 1;
+      if (window.zsLayout && zsLayout.text) zsLayout.text(tz);
+      else document.querySelector('.screen').style.zoom = tz;
       if (v['global/global|High contrast'] === '1') document.body.className += ' a11y-contrast';
       if (v['global/global|Reduce motion'] === '1') document.body.className += ' a11y-motion';
       if (v['global/global|Theme'] === 'OLED black') document.body.className += ' zs-oled';
@@ -1378,9 +1399,11 @@
       ? '<div class="need"><span>Device not showing up?</span>' +
           '<button type="button" class="helpq" id="foot-q" aria-expanded="false" aria-controls="foot-help" ' +
           'aria-label="Help: device not showing up">?</button></div>' +
-        '<p class="helptx" id="foot-help" hidden>Check it’s powered on and on the same Wi-Fi as this ' +
-        'device. <b>You can still go in</b> — anything you change is kept here and ' +
-        'sent over once it reconnects.</p>' +
+        '<p class="helptx" id="foot-help" hidden>Check that Bluetooth is on and that you are close to your EXO. ' +
+        'Then unplug the EXO, plug it back in and tap Check again. <b>A new phone</b> can pair only in the first 2 minutes after ' +
+        'the EXO gets power. Using the Wi-Fi link? Then both must be on the same Wi-Fi. <b>You can still go in</b> — anything you change is kept here and ' +
+        'sent over once it reconnects.' +
+        (window.ZSHELP ? ZSHELP.watchHTML('foot-q', 'Device not showing up') : '') + '</p>' +
         '<button class="btn" id="retry">' +
           '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" ' +
           'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/>' +
@@ -2052,16 +2075,29 @@
           '<div class="abar"><h2 id="near-t">Which EXO is yours?</h2>' +
             '<button class="x" id="near-x" type="button" aria-label="Close">&#x2715;</button></div>' +
           '<div class="abody">' +
-            '<p class="nlead">Each EXO here is showing its colour on its light for a few seconds. ' +
+            /* D1276 (overnight T5b): one short line; the two paragraphs
+               that were here are behind its "?" (help is never deleted) */
+            '<div class="nlead nlead-q"><span>Pick the one whose light matches your box.</span>' +
+              '<button type="button" class="helpq" id="near-q" aria-expanded="false" aria-controls="near-help" ' +
+              'aria-label="Help: which EXO is yours">?</button></div>' +
+            '<div class="helptx nhelp" id="near-help" hidden>' +
+              '<p>Each EXO here is showing its colour on its light for a few seconds. ' +
               'Pick the one that matches the box in front of you, or tap Identify to flash it white.</p>' +
-            '<div class="nlist" id="near-rows"></div>' +
-            '<p class="nfoot">An EXO already connected to a phone is not listed and is never pinged: ' +
+              '<p class="nfoot">An EXO already connected to a phone is not listed and is never pinged: ' +
               'it keeps playing exactly as it is. A ping only changes a box\u2019s light for a few seconds, ' +
               'then its own light comes back.</p>' +
+              (window.ZSHELP ? ZSHELP.watchHTML('near-q', 'Which EXO is yours') : '') + '</div>' +
+            '<div class="nlist" id="near-rows"></div>' +
           '</div>';
         host.appendChild(sheet);
         rowsEl = sheet.querySelector('#near-rows');
         sheet.querySelector('#near-x').addEventListener('click', closeSheet);
+        var nq = sheet.querySelector('#near-q'), nh = sheet.querySelector('#near-help');
+        if (nq && nh) nq.addEventListener('click', function () {
+          var on = nh.hidden;
+          nh.hidden = !on;
+          nq.setAttribute('aria-expanded', on ? 'true' : 'false');
+        });
         return sheet;
       }
       function state(e) {
@@ -2400,6 +2436,35 @@
     } catch (e) { /* the list works without the sheet */ }
   })();
 
+  /* ══ D1338: ANDROID'S BACK ON THE LIST ════════════════════════════════
+     The phone's Back had no listener here, so with a sheet or a legal page
+     open it went to the page before (the EXO app) or left, and never closed
+     what was on screen. Now it closes the top one; on the bare list, the
+     app's first screen, it puts the app away as the EXO app's HOME does. */
+  window.zsListBack = function () {
+    function last(sel) { var l = document.querySelectorAll(sel); return l.length ? l[l.length - 1] : null; }
+    var doc = last('.zslg'), b;
+    if (doc) {
+      b = doc.querySelector('[data-zslg-back]');
+      if (b) { b.click(); }
+      return !!b;
+    }
+    var open = last('.about.open');
+    b = open && open.querySelector('.abar .x');
+    if (!b) { return false; }
+    b.click();
+    return true;
+  };
+  (function () {
+    try {
+      var cap = window.Capacitor, App = cap && cap.Plugins && cap.Plugins.App;
+      if (!App || !App.addListener || !cap.isNativePlatform || !cap.isNativePlatform()) return;
+      App.addListener('backButton', function () {
+        if (!window.zsListBack() && App.minimizeApp) App.minimizeApp();
+      });
+    } catch (e) { /* the phone keeps its own Back */ }
+  })();
+
   /* ══ D1236: THE EXO INTRO (owner, 2026-12-16) ═════════════════════════
      A tap on the EXO tile (data-id core: one EXO, or the D1223 "Multiple
      devices nearby" tile) opens #exo-intro first: what the EXO is, its two
@@ -2454,6 +2519,42 @@
         if (home) home.removeAttribute('aria-hidden');
         if (back !== false) { try { if (opener) opener.focus(); } catch (e) {} }
       }
+      /* D1275 (overnight T5b, 2026-12-20): ONE FIRST-RUN ORDER. A new
+         owner met the intro, the picker, THEN the Terms (phone.html), then
+         the Wi-Fi offer, a HOME tip and the welcome sheet, stacked. Now the
+         Terms come first: a tap on the EXO tile by someone who has never
+         agreed (no zs-legal record at all) opens the EXO app's own
+         agreement (zs-legal.js show(), the same screen and record
+         phone.html uses, so it is never asked twice), and Continue goes on
+         to the intro, the picker and the app, where the welcome sheet is
+         next. It is still the EXO's alone: only the EXO tile asks (owner,
+         2026-10-10: never the calibrators, the TMR customers), never the
+         list itself, and only once. Not here: a harness (ZS_LEGAL_SKIP),
+         EXO Studio (its own agreement, ZSHOST legalScreen), someone who
+         agreed before (an older version is phone.html's "We updated"). If
+         the agreement cannot load, the tile goes on as before and
+         phone.html asks, as it always did. */
+      function termsFirst() {
+        if (W.ZS_LEGAL_SKIP) return false;
+        try { if (W.ZSHOST && W.ZSHOST.hides && W.ZSHOST.hides('legalScreen')) return false; } catch (e) { return false; }
+        return !get('zs-legal');
+      }
+      function goOn(tile) {
+        if (!tile || !tile.isConnected) tile = D.querySelector('#list [data-id="core"]');
+        if (!tile) return;
+        if (wanted()) { open(tile); return; }
+        pass = true;
+        try { tile.click(); } finally { pass = false; }
+      }
+      function askTerms(tile) {
+        var go = W.zsWithLegal;
+        if (typeof go !== 'function') { pass = true; try { tile.click(); } finally { pass = false; } return; }
+        go(function (L) {
+          if (!L.needsAcceptance || !L.needsAcceptance()) { goOn(tile); return; }
+          L.show();
+          L.whenAgreed(function () { setTimeout(function () { goOn(tile); }, 0); });
+        }, function () { pass = true; try { tile.click(); } finally { pass = false; } });
+      }
       function connect() {
         var t = opener;
         close(false);
@@ -2470,9 +2571,11 @@
         /* the tile's own "What is the EXO?" words keep their road (the
            product page in the system browser, wireWhat) */
         if (t.closest('.wtx[data-ext]')) return;
-        if (!wanted()) return;
+        var terms = termsFirst();
+        if (!terms && !wanted()) return;
         ev.preventDefault();
         ev.stopPropagation();
+        if (terms) { askTerms(tile); return; }
         open(tile);
       }, true);
       chk.addEventListener('change', function () {
@@ -2735,9 +2838,11 @@
         s.onerror = fail;
         (D.head || D.body).appendChild(s);
       }
-      function withLegal(fn) {
+      var legalFails = [];
+      function withLegal(fn, onFail) {
         if (W.ZSLEGAL && W.ZSLEGAL.openDoc) { fn(W.ZSLEGAL); return; }
         legalQueue.push(fn);
+        if (onFail) legalFails.push(onFail);
         if (legalState) return;
         legalState = 1;
         /* BEFORE zs-legal.js runs: documents only, no agreement */
@@ -2745,6 +2850,9 @@
         var fail = function () {
           legalState = 0;
           legalQueue = [];
+          var f = legalFails;
+          legalFails = [];
+          if (f.length) { for (var i = 0; i < f.length; i++) { try { f[i](); } catch (e) {} } return; }
           toast('The legal notices could not be opened. Try again.');
         };
         load('zs-legal-docs.js', function () {
@@ -2752,10 +2860,13 @@
             if (!W.ZSLEGAL || !W.ZSLEGAL.openDoc) { fail(); return; }
             var q = legalQueue;
             legalQueue = [];
+            legalFails = [];
             for (var i = 0; i < q.length; i++) { try { q[i](W.ZSLEGAL); } catch (e) {} }
           }, fail);
         }, fail);
       }
+      /* D1275: the EXO tile's Terms-first step loads the same reader */
+      W.zsWithLegal = withLegal;
       sheet.addEventListener('click', function (e) {
         var r = e.target && e.target.closest ? e.target.closest('[data-legal]') : null;
         if (!r) return;
@@ -2992,6 +3103,7 @@
         ['reload', 'reload this list'],
         ['clear', 'empty this box'],
         ['demo', 'demo mode: try the app with simulated devices (Exit demo mode, top left, ends it)'],
+        ['demo 1', 'demo mode with a simulated mouse and keyboard instead of a controller'],
         ['demo off', 'leave demo mode']
       ];
       function helpText() {
@@ -3081,12 +3193,16 @@
         setTimeout(function () { e.classList.add('open'); try { D.getElementById('egg-x').focus(); } catch (x) {} }, 30);
       }
       /* DEMO MODE on/off: the list's own key; the exit key shows at once */
-      function setDemo(on) {
-        try { if (on) W.localStorage.setItem('zs-demo', '1'); else W.localStorage.removeItem('zs-demo'); }
+      function setDemo(on, mnk) {
+        try {
+          if (on) W.localStorage.setItem('zs-demo', '1'); else W.localStorage.removeItem('zs-demo');
+          if (on && mnk) W.localStorage.setItem('zs-demo-input', 'mnk'); else W.localStorage.removeItem('zs-demo-input');
+        }
         catch (e) { return 'This device refused to remember it.'; }
         if (W.zsDemoPaint) W.zsDemoPaint();
         /* the tiles' links were drawn before: draw the list again */
         setTimeout(function () { W.location.reload(); }, 700);
+        if (on && mnk) { return 'Demo mode is on with a mouse and keyboard: every device is simulated and shows a Demo badge, and the EXO has a simulated mouse and keyboard plugged in instead of a controller. Tap Exit demo mode (top left) to stop.'; }
         if (on) { return 'Demo mode is on: every device is simulated and shows a Demo badge. Tap Exit demo mode (top left) to stop.'; }
         return 'Demo mode is off.';
       }
@@ -3102,7 +3218,9 @@
         switch (cmd) {
           case 'demo':
             if (rest === 'off') return setDemo(false);
+            if (rest === '1') return setDemo(true, true);
             return setDemo(true);
+          case 'demo1': return setDemo(true, true);
           case 'help': case '?': return helpText();
           case 'version': return verText();
           case 'debug':
@@ -3281,7 +3399,7 @@
         document.body.classList.toggle('zs-demo', !!on);
       };
       b.addEventListener('click', function () {
-        try { localStorage.removeItem('zs-demo'); } catch (e) {}
+        try { localStorage.removeItem('zs-demo'); localStorage.removeItem('zs-demo-input'); } catch (e) {}
         window.zsDemoPaint();
         window.location.reload();
       });
