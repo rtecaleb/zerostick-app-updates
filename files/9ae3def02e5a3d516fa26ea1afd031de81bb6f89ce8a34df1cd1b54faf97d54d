@@ -1,0 +1,77 @@
+/* zs-layout.css — the phone app on a bigger or sideways screen (D1385, D1629). zs-layout.js measures the space and puts the classes on
+   <body>; its header says what each one means. Rules for layout only: no
+   colour, no type, nothing about one screen that every screen does not need.
+
+   THE FRAME CARRIES THE LEFT AND RIGHT SAFE AREA, ONCE. Every screen, sheet
+   and bar lives inside .phone, so padding it clears a camera on one side
+   and nothing on the other (iPhone Duo's outer screen), a phone on its side,
+   and whatever comes next, without each screen having to remember. The bars
+   that did it for themselves go back to their plain padding, or a phone on
+   its side would be inset twice. Upright phones have no side insets. */
+body.zs-app .phone {
+  box-sizing: border-box;
+  padding-left: var(--zs-sal, env(safe-area-inset-left, 0px)) !important;
+  padding-right: var(--zs-sar, env(safe-area-inset-right, 0px)) !important;
+}
+html body.zs-app .appbar { padding-left: 18px; padding-right: 18px; }
+html body.zs-app .panel > .phead { padding-left: 12px; padding-right: 12px; }
+.zslg { padding-left: var(--zs-sal, env(safe-area-inset-left, 0px)); padding-right: var(--zs-sar, env(safe-area-inset-right, 0px)); }
+
+/* what zs-layout.js reads the safe area from; never seen */
+.zs-ruler {
+  position: fixed; left: 0; top: 0; width: 0; height: 0; visibility: hidden; pointer-events: none;
+  padding: env(safe-area-inset-top, 0px) var(--zs-sar, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) var(--zs-sal, env(safe-area-inset-left, 0px));
+}
+
+/* ── a big glass: an iPhone screen between black bars ───────────────── */
+html body.zs-box { background: #000; }
+html body.zs-box .phone {
+  max-width: none; background: #000;
+  padding-left: var(--zs-bar-l, 0px) !important; padding-right: var(--zs-bar-r, 0px) !important;
+}
+/* the terms screen lies outside .screen, so it takes the same size and bars */
+body.zs-box .zslg {
+  zoom: var(--zs-scale, 1); background: #000;
+  padding-left: calc(var(--zs-bar-l, 0px) / var(--zs-scale, 1)); padding-right: calc(var(--zs-bar-r, 0px) / var(--zs-scale, 1));
+}
+
+/* ── more than a phone's width: still one column ────────────────────── */
+body.zs-wide { --zs-read: 640px; }
+html body.zs-wide .phone { max-width: none; }
+
+/* words and controls keep a readable width; the ground runs edge to edge */
+html body.zs-wide #detail > #dbody, html body.zs-wide #home {
+  padding-left: max(18px, calc((100% - var(--zs-read)) / 2));
+  padding-right: max(18px, calc((100% - var(--zs-read)) / 2));
+}
+html body.zs-wide #editor > #edmenu {
+  padding-left: max(0px, calc((100% - var(--zs-read)) / 2)); padding-right: max(0px, calc((100% - var(--zs-read)) / 2));
+}
+html body.zs-wide .hfoot > * { max-width: 604px; margin-left: auto; margin-right: auto; }
+html body.zs-wide .zs-gate > *, html body.zs-wide .zslg-body > * { max-width: 560px; margin-left: auto; margin-right: auto; }
+html body.zs-wide #sheetwrap > .sheet { left: 0; right: 0; margin: 0 auto; max-width: 560px; }
+
+/* ── sideways, with little height: everything scrolls, slimmer bars ─── */
+html body.zs-short #home:has(.hs-art) { overflow-y: auto; padding-bottom: 12px; }
+html body.zs-short #home:has(.hs-art) > * { flex-shrink: 0; }
+html body.zs-short #home:has(.hs-art) > .hs-art { flex: 0 0 auto; height: clamp(118px, calc(var(--zs-room-h, 510px) - 320px), 190px); min-height: 0; }
+html body.zs-short #editor #edmenu { overflow-y: auto; }
+html body.zs-short #editor #edmenu > .item { flex: 0 0 auto; min-height: 64px; }
+html body.zs-short #sheetwrap > .sheet { max-height: calc(100% - 8px); }
+html body.zs-short .appbar { padding-top: calc(4px + env(safe-area-inset-top, 0px)) !important; }
+html body.zs-short .panel > .phead { padding-top: calc(2px + env(safe-area-inset-top, 0px)); padding-bottom: 0; }
+/* the bars at the foot take one row, not two or three */
+html body.zs-short .hfoot:not([hidden]) { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 16px; padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+html body.zs-short .hfoot > * { flex: 0 1 auto; width: auto; margin: 0; }
+html body.zs-short .devbar { flex-direction: row; align-items: center; gap: 14px; padding-top: 5px; padding-bottom: calc(5px + env(safe-area-inset-bottom, 0px)); }
+html body.zs-short .devbar > .dvb-devs { flex: 0 0 auto; }
+html body.zs-short .devbar > .dvb-act { flex: 1 1 0; min-width: 0; }
+body.zs-short { --dvb-h: 56px; }
+
+/* ── the device list ────────────────────────────────────────────────── */
+html body.zs-wide .home > #hero, html body.zs-wide .home > .lbl, html body.zs-wide .home > #list,
+html body.zs-wide .home > #foot, html body.zs-wide .home > .footrow {
+  width: 100%; max-width: 604px; margin-left: auto; margin-right: auto; box-sizing: border-box;
+}
+html body.zs-short .home > #hero { margin-top: 0; margin-bottom: 12px; }
+html body.zs-wide .about > .abody > * { max-width: 560px; margin-left: auto; margin-right: auto; }
