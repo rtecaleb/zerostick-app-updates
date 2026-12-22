@@ -1,0 +1,314 @@
+/* zs-live-update.js - live updates for the ZeroStick phone app (D423).
+ *
+ * The phone app is these web files inside a native shell (Capacitor). New
+ * web files reach every phone without an App Store / Play review: the shell
+ * carries @capgo/capacitor-updater in MANUAL mode (no Capgo servers, stats
+ * off), and this file does the checking against our own static host,
+ * GitHub Pages (rtecaleb/zerostick-app-updates), published by
+ * tools/publish-update.js. This file belongs to the app SHELL (zerostick-app),
+ * not to the EXO or dongle screens: they only load it, natively, as
+ * /zs-live-update.js (the bundle root).
+ *
+ *   <BASE>stable.json / beta.json   {version, minBuild, manifest, force}
+ *   <BASE>v/<version>.json          [{file_name, file_hash, download_url}]
+ *   <BASE>files/<sha256>            each file, stored once by its content
+ *
+ * Only files a phone does not already have are fetched (the plugin compares
+ * hashes with the shipped app and its cache). A downloaded version is applied
+ * the next time the app goes to the background or restarts, never under a
+ * finger. notifyAppReady() below is the health check: a version whose pages
+ * never get this far is rolled back by the plugin after 10 s, and the version
+ * that failed is never fetched again on this phone.
+ *
+ * The version the running files are is /zs-bundle-version.json, written by
+ * the publisher, so a fresh store install is never "updated" backwards.
+ * Developer mode (2200) puts an OWNER-flavor phone on the beta channel;
+ * a release (store) install always reads stable (D946).
+ * The exe and every browser skip all of it (no native Capacitor).
+ * ES5 (DESIGN.md).
+ */
+(function () {
+  var C = window.Capacitor;
+  if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
+  var U = C.Plugins && C.Plugins.CapacitorUpdater;
+  if (!U) return;
+  var BASE = 'https://rtecaleb.github.io/zerostick-app-updates/';
+  var BAD_KEY = 'zsapp:update-bad';
+
+  try { U.notifyAppReady(); } catch (e) {}
+
+  /* D734: a downloaded version is applied at the next cold start (here, on
+     the splash, before Bluetooth connects), never on a move to the
+     background, which reloaded the page and dropped the Core link. */
+  if (U.getNextBundle && U.current && U.set) {
+    Promise.all([U.getNextBundle(), U.current()]).then(function (r) {
+      var next = r[0], cur = r[1] && r[1].bundle;
+      if (next && next.id && next.status !== 'error') {
+        if (cur && (cur.id === next.id || cur.version === next.version)) return;
+        return U.set({ id: next.id });
+      }
+      /* 2026-12-15: a download that finished after its page had changed
+         never got its next(): the files sat on the phone unused. A
+         downloaded version newer than the running files (and not one that
+         failed here) is started now instead. */
+      return Promise.all([bundles(), mineVersion()]).then(function (q) {
+        var list = q[0], mine = q[1], best = null, i, b;
+        for (i = 0; i < list.length; i++) {
+          b = list[i];
+          if (!b || !b.id || b.id === 'builtin' || b.status !== 'pending') continue;
+          if (cur && cur.id === b.id) continue;
+          if (bad().indexOf(b.version) >= 0 || cmp(b.version, mine) <= 0) continue;
+          if (!best || cmp(b.version, best.version) > 0) best = b;
+        }
+        if (best) return U.set({ id: best.id });
+      });
+    }).catch(function () {});
+  }
+
+  function store(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {}
+    return null;
+  }
+  /* D946 (App Review 2.3.1 / 3.3.1): the beta channel carries the OWNER
+     flavor (developer tools), so only a phone that already runs the owner
+     flavor may read it. A store (release) install reads stable, always,
+     whatever is in storage: no code or key turns a customer's phone into
+     the owner build. The flavor is the running bundle's exo/zs-build.js
+     (window.ZS_BUILD on an EXO page; fetched on a dongle page, which does
+     not load it). Unknown counts as release. */
+  function ownerFlavor() {
+    var B = window.ZS_BUILD;
+    if (B && typeof B.dev === 'boolean') return Promise.resolve(B.dev === true);
+    return within(fetch('/exo/zs-build.js', { cache: 'no-store' }).then(function (r) {
+      return r && r.ok && r.text ? r.text() : '';
+    }), ASK_MS, 'no build file').then(function (t) {
+      return /window\.ZS_BUILD\s*=\s*\{\s*dev:\s*true\b/.test(String(t || ''));
+    }, function () { return false; });
+  }
+  function channel() {
+    if (store('zs-dev-mode') !== '1') return Promise.resolve('stable');
+    return ownerFlavor().then(function (own) { return own ? 'beta' : 'stable'; });
+  }
+  function parts(v) {
+    return String(v || '0').split(/[.+-]/).map(function (n) { return parseInt(n, 10) || 0; });
+  }
+  function cmp(a, b) {
+    var x = parts(a), y = parts(b), i;
+    for (i = 0; i < Math.max(x.length, y.length); i++) {
+      if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0) ? -1 : 1;
+    }
+    return 0;
+  }
+  /* 2026-12-22: no step may wait for ever. A request that never answers (a
+     phone between two networks) used to leave the check "running" until the
+     app was restarted, and every later check joined it. Whatever arrives
+     after the limit is ignored here; a download that still finishes is
+     started at the next cold start (above). */
+  var ASK_MS = 30000, PLUGIN_MS = 15000, STALL_MS = 600000;
+  function within(p, ms, what) {
+    return new Promise(function (res, rej) {
+      var t = setTimeout(function () { rej(new Error(what)); }, ms);
+      Promise.resolve(p).then(function (v) { clearTimeout(t); res(v); }, function (e) { clearTimeout(t); rej(e); });
+    });
+  }
+  function getJSON(url) {
+    return within(fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error(url + ' ' + r.status);
+      return r.json();
+    }), ASK_MS, url + ' did not answer');
+  }
+  /* a big download may take long; only one that stands still is given up */
+  var moved = null;
+  function download(o) {
+    return new Promise(function (res, rej) {
+      var t = null;
+      var end = function (f) { return function (v) { clearTimeout(t); moved = null; f(v); }; };
+      moved = function () {
+        clearTimeout(t);
+        t = setTimeout(end(function () { rej(new Error('the download stopped moving; it is tried again at the next check')); }), STALL_MS);
+      };
+      moved();
+      U.download(o).then(end(res), end(rej));
+    });
+  }
+  function nativeBuild() {
+    var A = C.Plugins.App;
+    if (!A || !A.getInfo) return Promise.resolve(0);
+    return within(A.getInfo(), PLUGIN_MS, 'no build').then(function (i) { return parseInt(i.build, 10) || 0; }, function () { return 0; });
+  }
+  function bad() { return (store(BAD_KEY) || '').split(',').filter(function (s) { return !!s; }); }
+
+  /* ── what the last check did, kept for the device list's Debug panel
+     (owner 2026-12-15: the iPhone store build sat on its own files with no
+     way to see why). Every outcome and every error is written here instead
+     of only to the console. ─────────────────────────────────────────── */
+  var STATE_KEY = 'zsapp:update-state';
+  var listeners = [];
+  function loadState() {
+    try { return JSON.parse(store(STATE_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveState(patch) {
+    var s = loadState(), k;
+    for (k in patch) if (Object.prototype.hasOwnProperty.call(patch, k)) s[k] = patch[k];
+    store(STATE_KEY, JSON.stringify(s));
+    for (k = 0; k < listeners.length; k++) { try { listeners[k](s); } catch (e) {} }
+    return s;
+  }
+  function errText(e) {
+    var m = e && (e.message || e.errorMessage || e.code) ? String(e.message || e.errorMessage || e.code) : String(e || 'unknown error');
+    return m.length > 400 ? m.slice(0, 400) + '...' : m;
+  }
+  function mineVersion() {
+    return getJSON('/zs-bundle-version.json').then(function (j) { return j.version; }, function () { return '0'; });
+  }
+  function bundles() {
+    if (!U.list) return Promise.resolve([]);
+    return within(U.list(), PLUGIN_MS, 'no list').then(function (r) { return (r && r.bundles) || []; }, function () { return []; });
+  }
+  /* a version already downloaded on this phone (a download that finished
+     after its page had moved on, so its next() never ran) */
+  function downloaded(version) {
+    return bundles().then(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        var b = list[i];
+        if (b && b.version === version && b.id && b.id !== 'builtin' && (b.status === 'pending' || b.status === 'success')) return b;
+      }
+      return null;
+    });
+  }
+  function waitForCold(b) {
+    return within(U.next({ id: b.id }).then(function () {
+      /* D734: apply at the next cold start, not on the next background */
+      return U.setMultiDelay ? U.setMultiDelay({ delayConditions: [{ kind: 'kill' }] }) : null;
+    }), PLUGIN_MS, 'the app did not take ' + b.version);
+  }
+
+  var running = null;
+  function check(opts) {
+    if (running) return running;
+    var manual = !!(opts && opts.manual), mine, build, chName, ch;
+    saveState({ phase: 'checking', at: new Date().toISOString(), manual: manual, error: '', percent: 0 });
+    var done = function (result, extra) {
+      var p = { phase: 'done', result: result, error: '', percent: 0 }, k;
+      for (k in extra || {}) p[k] = extra[k];
+      saveState(p);
+      return p;
+    };
+    running = Promise.all([
+      mineVersion(),
+      nativeBuild(),
+      U.getFailedUpdate ? within(U.getFailedUpdate(), PLUGIN_MS, 'no answer').catch(function () { return null; }) : null
+    ]).then(function (r) {
+      mine = r[0]; build = r[1];
+      var failed = r[2] && r[2].bundle && r[2].bundle.version;
+      if (failed && bad().indexOf(failed) < 0) store(BAD_KEY, bad().concat([failed]).slice(-10).join(','));
+      if (failed) saveState({ lastFailed: failed, lastFailedAt: new Date().toISOString() });
+      return channel();
+    }).then(function (c) {
+      chName = c;
+      saveState({ channel: c, mine: mine, build: build });
+      return getJSON(BASE + c + '.json');
+    }).then(function (j) {
+      ch = j;
+      if (!ch || !ch.version || !ch.manifest) return done('the ' + chName + ' channel names no version');
+      saveState({ latest: ch.version });
+      var need = ch.minBuild && typeof ch.minBuild === 'object'
+        ? (ch.minBuild[C.getPlatform ? C.getPlatform() : ''] || 0) : (ch.minBuild || 0);
+      if (build && build < need) return done(ch.version + ' needs app build ' + need + ' (this is ' + build + ')');
+      var newer = cmp(ch.version, mine) > 0;
+      if (!newer && !(ch.force && cmp(ch.version, mine) !== 0)) return done('up to date (' + mine + ')');
+      if (bad().indexOf(ch.version) >= 0) {
+        /* automatic checks leave a version that failed here alone; a check
+           someone asked for tries it once more */
+        if (!manual) return done('skipped ' + ch.version + ': it failed on this phone before');
+        store(BAD_KEY, bad().filter(function (v) { return v !== ch.version; }).join(','));
+      }
+      return downloaded(ch.version).then(function (have) {
+        if (have) return waitForCold(have).then(function () {
+          return done('downloaded ' + ch.version + '; it starts when the app is next opened', { next: ch.version });
+        });
+        saveState({ phase: 'downloading', percent: 0, target: ch.version });
+        return getJSON(BASE + ch.manifest).then(function (list) {
+          var manifest = list.map(function (f) {
+            return { file_name: f.file_name, file_hash: f.file_hash, download_url: BASE + f.download_url };
+          });
+          return download({ url: BASE + ch.manifest, version: ch.version, manifest: manifest });
+        }).then(function (b) {
+          return waitForCold(b).then(function () {
+            return done('downloaded ' + ch.version + '; it starts when the app is next opened', { next: ch.version });
+          });
+        });
+      });
+    }).then(function (r) { running = null; return r; }, function (e) {
+      running = null;
+      var r = done('error', { error: errText(e) });
+      try { console.warn('live update:', r.error); } catch (x) {}
+      return r;
+    });
+    return running;
+  }
+
+  /* download progress from the plugin, into the state (the panel's bar) */
+  try {
+    if (U.addListener) U.addListener('download', function (ev) {
+      var p = ev && typeof ev.percent === 'number' ? ev.percent : null;
+      if (moved) moved();
+      if (p !== null && loadState().phase === 'downloading') saveState({ percent: p });
+    });
+  } catch (e) {}
+
+  /* everything the device list's Debug > Live update block shows */
+  function status() {
+    var info = C.Plugins.App && C.Plugins.App.getInfo ? C.Plugins.App.getInfo().catch(function () { return null; }) : null;
+    return Promise.all([
+      mineVersion(),
+      U.current ? U.current().catch(function () { return null; }) : null,
+      info,
+      U.getNextBundle ? U.getNextBundle().catch(function () { return null; }) : null,
+      bundles(),
+      channel().catch(function () { return 'stable'; }),
+      U.getPluginVersion ? U.getPluginVersion().catch(function () { return null; }) : null
+    ]).then(function (r) {
+      var cur = r[1] && r[1].bundle, next = r[3], list = r[4] || [];
+      return {
+        plugin: true,
+        pluginVersion: r[6] && r[6].version || '',
+        running: r[0],
+        bundleId: cur ? cur.id : '',
+        appVersion: r[2] && r[2].version || '',
+        build: r[2] && r[2].build || '',
+        platform: C.getPlatform ? C.getPlatform() : '',
+        channel: r[5],
+        next: next && next.id && next.status !== 'error' && (!cur || cur.id !== next.id) ? next.version : '',
+        downloaded: list.filter(function (b) { return b && b.id !== 'builtin'; })
+          .map(function (b) { return { version: b.version, status: b.status }; }),
+        blocked: bad(),
+        state: loadState(),
+        busy: !!running
+      };
+    });
+  }
+  /* start the version waiting for the next start, now (the device list
+     holds no Bluetooth link, so a reload there costs nothing) */
+  function applyNow() {
+    if (!U.getNextBundle || !U.set) return Promise.reject(new Error('this app cannot switch files now'));
+    return U.getNextBundle().then(function (next) {
+      if (!next || !next.id) throw new Error('nothing is waiting');
+      return U.set({ id: next.id });
+    });
+  }
+  window.zsLiveUpdate = {
+    status: status,
+    check: function () { return check({ manual: true }); },
+    applyNow: applyNow,
+    clearBlocked: function () { store(BAD_KEY, ''); return bad(); },
+    onChange: function (fn) { if (typeof fn === 'function') listeners.push(fn); }
+  };
+
+  /* after the page has settled, so it never competes with Bluetooth at start */
+  setTimeout(function () {
+    if (window.__zsLiveUpdateRan) return;
+    window.__zsLiveUpdateRan = true;
+    check({ manual: false });
+  }, 4000);
+})();
