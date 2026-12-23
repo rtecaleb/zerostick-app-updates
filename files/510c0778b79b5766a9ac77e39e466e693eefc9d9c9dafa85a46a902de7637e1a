@@ -1,0 +1,33 @@
+/* zs-dongle-look.css - what the person's accessibility settings do on the
+ * calibrator's pages (S-43; js/zs-dongle-look.js puts the classes on <html>).
+ * Loaded LAST on dongle.html and calibrator.html. The numbers are the EXO
+ * app's: Large 1.08, XL 1.16, big buttons 56 px. */
+
+/* ── every page, no setting needed: nothing to press under 48 px ─────── */
+.qbtn{flex:0 0 48px; width:48px; height:48px;}
+.container .btn, .modal .btn, .navbar .btn, #langMenuItems .dropdown-item, .nav-tabs .nav-link{min-height:48px;}
+#langMenuItems .dropdown-item{display:flex; align-items:center;}
+
+/* ── text size: every part of the page grows. Not the body itself: the
+   calibrator is a frame in the dongle's page and grows by itself ─────── */
+html.lk-large body > :not(#calframe){zoom:1.08;}
+html.lk-xl body > :not(#calframe){zoom:1.16;}
+html.lk-large #sheet{max-height:84vh;}
+html.lk-xl #sheet{max-height:78vh;}
+
+/* ── high contrast: white words, clear lines, a calm ground ──────────── */
+html.lk-contrast{--fg:#fff; --muted:#dbe3ec; --faint:#dbe3ec; --line:#bcc7d3; --line-soft:#bcc7d3;
+  --zs-page:#000; --ion:#9cc8ff; --x-card:var(--zs-card); --x-card-shadow:none; --x-btn-glow:none; --x-icon-glow:none;}
+html.lk-contrast body::before, html.lk-contrast #zsConnectOverlay::before{display:none;}
+html.lk-contrast :is(.card, .choice, .menu, .zs-status, .err, .btn, .qbtn, .net){border-width:2px;}
+html.lk-contrast #bar, html.lk-contrast #zsbar, html.lk-contrast #zsConnectOverlay .dock{background:#000 !important;}
+
+/* ── reduce motion: nothing moves by itself, nothing slides ──────────── */
+html.lk-still *, html.lk-still *::before, html.lk-still *::after{animation:none !important; transition:none !important;}
+
+/* ── bigger touch targets ────────────────────────────────────────────── */
+html.lk-big .qbtn{flex:0 0 56px; width:56px; height:56px;}
+html.lk-big :is(.container, .modal, .navbar) .btn, html.lk-big #langMenuItems .dropdown-item,
+html.lk-big .nav-tabs .nav-link, html.lk-big .accordion-button, html.lk-big .zs-fw-btn,
+html.lk-big #zsConnectOverlay .help summary, html.lk-big #zsPcNet button{min-height:56px;}
+html.lk-big #zsDemoBadge{min-height:48px;}

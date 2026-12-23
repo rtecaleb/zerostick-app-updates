@@ -1,0 +1,3307 @@
+{
+ "format": "zs-demo-board/1",
+ "note": "The simulated EXO of demo mode (zs-demo-agent.js). Made by tools/make-demo-board.js; do not edit by hand.",
+ "endpoints": {
+  "/status": {
+   "ok": true,
+   "data": {
+    "service": "zerostick-core",
+    "version": "1.0.0",
+    "apiVersion": 1,
+    "uptimeS": 600,
+    "simulation": false,
+    "safeMode": false,
+    "activeProfile": {
+     "id": "demo-warzone",
+     "name": "Warzone Controller",
+     "console": "ps5"
+    },
+    "outputBackend": {
+     "name": "core",
+     "requested": "core",
+     "healthy": true,
+     "stats": {}
+    },
+    "lightbar": {
+     "mode": "solid",
+     "writes": 0,
+     "errors": 0,
+     "error": ""
+    },
+    "outputEnabled": true,
+    "ps5Enabled": false,
+    "tickSeq": 0,
+    "aiAdjustment": {
+     "enabled": false,
+     "killed": false,
+     "active": false,
+     "maxMagnitude": 0.2,
+     "hardLimit": 0.35,
+     "lastSequence": 0
+    },
+    "warnings": [],
+    "inputSuppression": [],
+    "lastError": "",
+    "product": "core",
+    "deviceId": "zsc_demo000000000000",
+    "name": "ZeroStick EXO (Demo)",
+    "transport": "ble",
+    "devMode": false,
+    "demo": true,
+    "picoLink": {
+     "ident": "ZS-UART fork=1 mode=PS5",
+     "modeWanted": "ps5",
+     "modeState": "ok",
+     "picoMode": "ps5"
+    },
+    "profileFormat": {
+     "containerVersion": 1,
+     "sections": [
+      1,
+      2,
+      16,
+      17,
+      32,
+      33,
+      34,
+      48,
+      49,
+      64,
+      65,
+      96,
+      97,
+      240
+     ],
+     "caps": {
+      "bindings": 96,
+      "chords": 64,
+      "actions": 512,
+      "steps": 4096,
+      "targetsPerStep": 24,
+      "curvePoints": 16,
+      "profiles": 1536,
+      "blobBytes": 262112,
+      "keysPerStep": 4,
+      "visionRegions": 4,
+      "visionTemplates": 255
+     },
+     "writeChunk": 8192
+    },
+    "profiles": {
+     "count": 6,
+     "max": 1536,
+     "storage": "flash",
+     "configs": 6,
+     "bytesUsed": 49152,
+     "bytesFree": 6242304,
+     "bytesTotal": 6291456,
+     "configBytesMax": 6291456,
+     "slots": 6
+    },
+    "features": [
+     "studioUsb",
+     "wifi",
+     "slotKeys",
+     "menuFeedback",
+     "health"
+    ],
+    "health": {
+     "unseen": 0,
+     "lastId": 0,
+     "warn": []
+    }
+   }
+  },
+  "/devices": {
+   "ok": true,
+   "data": [
+    {
+     "ident": "054c:0ce6:demo",
+     "name": "DualSense Wireless Controller",
+     "path": "",
+     "vendorId": "054c",
+     "productId": "0ce6",
+     "serial": "",
+     "phys": "",
+     "kind": "gamepad",
+     "role": "auto",
+     "connected": true,
+     "family": "playstation",
+     "quirk": "",
+     "emits": [
+      "BTN_SOUTH",
+      "BTN_EAST",
+      "BTN_NORTH",
+      "BTN_WEST",
+      "BTN_TL",
+      "BTN_TR",
+      "BTN_TL2",
+      "BTN_TR2",
+      "BTN_SELECT",
+      "BTN_START",
+      "BTN_MODE",
+      "BTN_THUMBL",
+      "BTN_THUMBR",
+      "lx",
+      "ly",
+      "lt",
+      "rx",
+      "ry",
+      "rt",
+      "BTN_DPAD_LEFT",
+      "BTN_DPAD_RIGHT",
+      "BTN_DPAD_UP",
+      "BTN_DPAD_DOWN"
+     ],
+     "effectiveRole": "controller",
+     "source": "evdev",
+     "suppressed": false,
+     "suppressedReason": "",
+     "suppressedEvents": 0,
+     "opened": true,
+     "battery": 82,
+     "charging": false
+    }
+   ]
+  },
+  "/output/live": {
+   "ok": true,
+   "data": {
+    "state": {
+     "seq": 0,
+     "axes": {
+      "lx": 0,
+      "ly": 0,
+      "rx": 0,
+      "ry": 0,
+      "lt": 0,
+      "rt": 0
+     },
+     "buttons": [],
+     "sources": [
+      "054c:0ce6:demo"
+     ]
+    },
+    "backend": "core",
+    "rumble": {
+     "requests": 1,
+     "applies": 3,
+     "coalesced": 0,
+     "failures": 0,
+     "delivered": true,
+     "undelivered": 0,
+     "wanted": [
+      255,
+      255
+     ],
+     "applied": [
+      255,
+      255
+     ],
+     "running": true
+    },
+    "outputEnabled": true,
+    "activeSequences": [],
+    "testPattern": null,
+    "metrics": {
+     "tickCount": 9495,
+     "outputRateHz": 250,
+     "eventRateHz": 51,
+     "droppedEvents": 0,
+     "queueDepth": 0,
+     "loop": {
+      "meanMs": 2.199,
+      "p50Ms": 2.138,
+      "p95Ms": 2.487,
+      "p99Ms": 2.66,
+      "maxMs": 2.863
+     },
+     "overruns": 1,
+     "tickErrors": 0,
+     "uptimeS": 38.293
+    }
+   }
+  },
+  "/input/live": {
+   "ok": true,
+   "data": {
+    "recentEvents": [],
+    "heldSources": [],
+    "queueDropped": 0
+   }
+  },
+  "/output/identity": {
+   "ok": true,
+   "data": {
+    "identity": "dualsense",
+    "detail": "identity=dualsense\nvid=0x054c pid=0x0ce6 reportLength=64 udc=configured",
+    "ok": true,
+    "label": "PlayStation controller",
+    "backend": "ds_hidg",
+    "options": [
+     {
+      "id": "dualsense",
+      "label": "PlayStation controller",
+      "detail": "The PC or console sees a DualSense. Works with games that expect a PlayStation pad, and it is the only identity that carries rumble back to the controller in your hands.",
+      "backend": "ds_hidg",
+      "rumble": true
+     },
+     {
+      "id": "generic",
+      "label": "Generic gamepad",
+      "detail": "A plain USB gamepad — what Windows calls DirectInput. Widely compatible, but some games only look for an Xbox pad. No rumble: this identity's report descriptor has no output report for a game to send motor levels in.",
+      "backend": "hidg",
+      "rumble": false
+     },
+     {
+      "id": "xinput",
+      "label": "Xbox 360 controller",
+      "detail": "The format almost every PC game expects, so in-game prompts show A, B, X and Y. Windows loads its own Xbox driver for it and games that only look for an Xbox pad will find one. Two honest notes: it reports Microsoft's controller ids (no Microsoft code is used), and rumble from the game does not reach your controller yet — for rumble, use the PlayStation controller identity.",
+      "backend": "xinput",
+      "rumble": false
+     }
+    ]
+   }
+  }
+ },
+ "profiles": {
+  "demo-warzone": {
+   "schemaVersion": 3,
+   "id": "demo-warzone",
+   "name": "Warzone Controller",
+   "description": "",
+   "console": "ps5",
+   "inputType": "controller",
+   "inputDevices": {
+    "allowlist": [],
+    "priority": [
+     "gamepad",
+     "mouse",
+     "keyboard"
+    ]
+   },
+   "bindings": [
+    {
+     "source": "BTN_SOUTH",
+     "target": "south",
+     "mode": "hold"
+    },
+    {
+     "source": "BTN_EAST",
+     "target": "east"
+    },
+    {
+     "source": "BTN_WEST",
+     "target": "west"
+    },
+    {
+     "source": "BTN_NORTH",
+     "target": "north"
+    },
+    {
+     "source": "BTN_TL",
+     "target": "l1"
+    },
+    {
+     "source": "BTN_TR",
+     "target": "r1"
+    },
+    {
+     "source": "BTN_THUMBL",
+     "target": "l3"
+    },
+    {
+     "source": "BTN_THUMBR",
+     "target": "r3"
+    },
+    {
+     "source": "BTN_START",
+     "target": "start"
+    },
+    {
+     "source": "BTN_SELECT",
+     "target": "select"
+    },
+    {
+     "source": "BTN_MODE",
+     "target": "guide"
+    },
+    {
+     "source": "KEY_RECORD",
+     "target": "touchpad"
+    },
+    {
+     "source": "BTN_DPAD_UP",
+     "target": "dpad_up"
+    },
+    {
+     "source": "BTN_DPAD_DOWN",
+     "target": "dpad_down"
+    },
+    {
+     "source": "BTN_DPAD_LEFT",
+     "target": "east"
+    },
+    {
+     "source": "BTN_DPAD_RIGHT",
+     "target": "dpad_right"
+    },
+    {
+     "source": "rt",
+     "target": "rt+",
+     "mode": "hold"
+    }
+   ],
+   "mouseTranslation": {
+    "enabled": false,
+    "dpi": 1000,
+    "sensitivityX": 0.06,
+    "sensitivityY": 0.06,
+    "invertX": true,
+    "invertY": true,
+    "maxOutput": 1,
+    "noiseThreshold": 0,
+    "innerDeadzone": 0.5,
+    "outerDeadzone": 1,
+    "deadzoneMode": "radial",
+    "curve": "piecewise",
+    "curveStrength": 1,
+    "curvePoints": [],
+    "smoothing": 0.95,
+    "smoothingMode": "oneEuro",
+    "oneEuroBeta": 1,
+    "antiDeadzone": 0.12,
+    "antiDeadzoneShape": "circle",
+    "acceleration": 0,
+    "deceleration": 0,
+    "maxVelocity": 4000,
+    "adsSensitivityScale": 0.1,
+    "adsBinding": "BTN_RIGHT"
+   },
+   "keyboardMovement": {
+    "enabled": false,
+    "walkThreshold": 0.55,
+    "rampMs": 120,
+    "releaseMs": 80,
+    "diagonalShape": "circular",
+    "antiDeadzone": 0,
+    "turnAssist": 0,
+    "stickMerge": "strongest"
+   },
+   "stick": {
+    "mode": "tuned",
+    "restZone": 0.05
+   },
+   "deadZones": {
+    "leftInner": 0.08,
+    "leftOuter": 1,
+    "rightInner": 0.08,
+    "rightOuter": 1,
+    "mode": "radial",
+    "triggerThreshold": 0.02,
+    "hairTriggerLeft": 0,
+    "hairTriggerRight": 0
+   },
+   "curves": {
+    "leftStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1,
+     "points": []
+    },
+    "rightStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1,
+     "points": []
+    }
+   },
+   "smoothing": {
+    "leftStick": 0,
+    "rightStick": 0
+   },
+   "lighting": {
+    "mode": "solid",
+    "color": "0080ff",
+    "brightness": 100,
+    "speed": 20
+   },
+   "artwork": {
+    "kind": "mark"
+   },
+   "axisInvert": {
+    "lx": false,
+    "ly": false,
+    "rx": false,
+    "ry": false
+   },
+   "accessibilityActions": [
+    {
+     "id": "demo-warzone-1",
+     "name": "Anti-recoil",
+     "enabled": false,
+     "trigger": {
+      "source": "rt",
+      "activation": "press",
+      "follows": "rt+"
+     },
+     "steps": [
+      {
+       "aim": {
+        "angle": 270,
+        "magnitude": 0.38,
+        "stick": "right"
+       },
+       "ms": 10000
+      }
+     ],
+     "holdMode": "run_while_held",
+     "activation": "ads",
+     "uninterruptible": false,
+     "varianceMs": 15,
+     "maxDurationMs": 30000,
+     "cooldownMs": 0,
+     "maxRepeats": 3,
+     "category": "Ready-made",
+     "categoryColor": "#58a6ff",
+     "group": "Aim",
+     "fromTemplate": "recoil",
+     "auto": {
+      "pack": "cod-warzone",
+      "item": "assault_rifles.ak_27",
+      "on": true
+     }
+    },
+    {
+     "id": "demo-warzone-2",
+     "name": "Aim assist booster",
+     "enabled": false,
+     "trigger": {
+      "source": "lt",
+      "activation": "press",
+      "follows": "lt+"
+     },
+     "steps": [
+      {
+       "aim": {
+        "angle": 0,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 45,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 90,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 135,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 180,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 225,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 270,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 315,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      }
+     ],
+     "holdMode": "repeat_while_held",
+     "activation": "always",
+     "uninterruptible": false,
+     "varianceMs": 0,
+     "maxDurationMs": 30000,
+     "cooldownMs": 0,
+     "maxRepeats": 1,
+     "category": "Ready-made",
+     "categoryColor": "#58a6ff",
+     "group": "Aim",
+     "fromTemplate": "aimboost",
+     "auto": {
+      "pack": "cod-warzone",
+      "item": "assault_rifles.ak_27",
+      "on": true
+     }
+    },
+    {
+     "id": "demo-warzone-3",
+     "name": "Rapid fire",
+     "enabled": false,
+     "trigger": {
+      "source": "rt",
+      "activation": "press",
+      "follows": "rt+"
+     },
+     "steps": [
+      {
+       "press": [
+        "rt+"
+       ],
+       "ms": 45
+      },
+      {
+       "wait": 45
+      }
+     ],
+     "holdMode": "repeat_while_held",
+     "activation": "always",
+     "uninterruptible": false,
+     "varianceMs": 0,
+     "maxDurationMs": 30000,
+     "cooldownMs": 0,
+     "maxRepeats": 1,
+     "category": "Ready-made",
+     "categoryColor": "#e3b341",
+     "group": "Firing",
+     "fromTemplate": "turbo",
+     "auto": {
+      "pack": "cod-warzone",
+      "item": "smgs.ryden_45k",
+      "on": true
+     }
+    },
+    {
+     "id": "demo-warzone-4",
+     "name": "Anti-recoil",
+     "enabled": false,
+     "trigger": {
+      "source": "rt",
+      "activation": "press",
+      "follows": "rt+"
+     },
+     "steps": [
+      {
+       "aim": {
+        "angle": 270,
+        "magnitude": 0.24,
+        "stick": "right"
+       },
+       "ms": 10000
+      }
+     ],
+     "holdMode": "run_while_held",
+     "activation": "ads",
+     "uninterruptible": false,
+     "varianceMs": 15,
+     "maxDurationMs": 30000,
+     "cooldownMs": 0,
+     "maxRepeats": 3,
+     "category": "Ready-made",
+     "categoryColor": "#58a6ff",
+     "group": "Aim",
+     "fromTemplate": "recoil",
+     "auto": {
+      "pack": "cod-warzone",
+      "item": "smgs.ryden_45k",
+      "on": true
+     }
+    },
+    {
+     "id": "demo-warzone-5",
+     "name": "Aim assist booster",
+     "enabled": false,
+     "trigger": {
+      "source": "lt",
+      "activation": "press",
+      "follows": "lt+"
+     },
+     "steps": [
+      {
+       "aim": {
+        "angle": 0,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 45,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 90,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 135,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 180,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 225,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 270,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 315,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      }
+     ],
+     "holdMode": "repeat_while_held",
+     "activation": "always",
+     "uninterruptible": false,
+     "varianceMs": 0,
+     "maxDurationMs": 30000,
+     "cooldownMs": 0,
+     "maxRepeats": 1,
+     "category": "Ready-made",
+     "categoryColor": "#58a6ff",
+     "group": "Aim",
+     "fromTemplate": "aimboost",
+     "auto": {
+      "pack": "cod-warzone",
+      "item": "sniper_rifles.vs_recon",
+      "on": true
+     }
+    }
+   ],
+   "constraints": {
+    "disableButtons": [],
+    "maxStickMagnitude": 1,
+    "maxTrigger": 1
+   },
+   "output": {
+    "backend": "pico",
+    "rateHz": 250
+   },
+   "aiAdjustment": {
+    "enabled": false,
+    "maxMagnitude": 0.2
+   },
+   "vision": {
+    "assist": {
+     "activation": "ads",
+     "deadZone": 0.012,
+     "minConfidence": 0.35,
+     "playerAuthority": 0.7,
+     "smoothingMs": 60,
+     "strength": 0.6,
+     "verticalScale": 0.6,
+     "window": 0.12
+    },
+    "enabled": false,
+    "filters": {
+     "aimX": 0.5,
+     "aimY": 0.5,
+     "crosshairMaxArea": 0.004,
+     "crosshairRadius": 0.03,
+     "exclude": [],
+     "maxAreaFrac": 0.25,
+     "maxAspect": 3.5,
+     "minAreaFrac": 0.0002,
+     "minAspect": 0.12,
+     "minFill": 0.1
+    },
+    "regions": [
+     {
+      "id": "gun-by-name",
+      "kind": "match",
+      "rect": [
+       0.6,
+       0.815,
+       0.33,
+       0.047
+      ],
+      "acceptTop": 0.9,
+      "minHits": 3,
+      "match": {
+       "templates": [
+        {
+         "item": "assault_rifles.ak_27",
+         "actions": [
+          "demo-warzone-1",
+          "demo-warzone-2"
+         ],
+         "label": "AK-27"
+        },
+        {
+         "item": "smgs.ryden_45k",
+         "actions": [
+          "demo-warzone-3",
+          "demo-warzone-4"
+         ],
+         "label": "Ryden 45K"
+        },
+        {
+         "item": "sniper_rifles.vs_recon",
+         "actions": [
+          "demo-warzone-5"
+         ],
+         "label": "VS Recon"
+        }
+       ]
+      }
+     }
+    ],
+    "reject": {},
+    "target": {
+     "preset": "red"
+    },
+    "tracking": {
+     "lockBonus": 0.25,
+     "lostAfterMs": 350,
+     "matchRadius": 0.12,
+     "minConfidence": 0.3,
+     "minHits": 2,
+     "staticAfterS": 3,
+     "staticEps": 0.0025
+    }
+   },
+   "game": "Call of Duty: Warzone",
+   "gamePack": {
+    "id": "cod-warzone",
+    "version": 1
+   },
+   "gunMemory": {
+    "slotKeys": {
+     "on": true,
+     "keys": [
+      {
+       "code": "pad:north",
+       "act": "toggle"
+      }
+     ]
+    }
+   },
+   "gameSettings": {
+    "ads": 1,
+    "curve": "standard",
+    "deadzone": 10,
+    "deadzoneMax": 99,
+    "form": "cod-warzone",
+    "pad": {
+     "ads": 1,
+     "aimAssist": "default",
+     "binds": {
+      "swap": "north"
+     },
+     "curve": "standard",
+     "dzMax": 99,
+     "dzMin": 10,
+     "hs": 4,
+     "vs": 4
+    },
+    "sensX": 4,
+    "sensY": 4,
+    "v": 2
+   }
+  },
+  "demo-fortnite": {
+   "schemaVersion": 3,
+   "id": "demo-fortnite",
+   "name": "Fortnite Builds",
+   "description": "",
+   "console": "ps5",
+   "inputType": "controller",
+   "inputDevices": {
+    "allowlist": [],
+    "priority": [
+     "gamepad",
+     "mouse",
+     "keyboard"
+    ]
+   },
+   "bindings": [
+    {
+     "source": "KEY_W",
+     "target": "ly+"
+    },
+    {
+     "source": "KEY_S",
+     "target": "ly-"
+    },
+    {
+     "source": "KEY_A",
+     "target": "lx-"
+    },
+    {
+     "source": "KEY_D",
+     "target": "lx+"
+    },
+    {
+     "source": "KEY_SPACE",
+     "target": "south"
+    },
+    {
+     "source": "KEY_LEFTSHIFT",
+     "target": "l3"
+    },
+    {
+     "source": "KEY_R",
+     "target": "west"
+    },
+    {
+     "source": "KEY_E",
+     "target": "east"
+    },
+    {
+     "source": "KEY_C",
+     "target": "r3"
+    },
+    {
+     "source": "KEY_TAB",
+     "target": "select"
+    },
+    {
+     "source": "KEY_ESC",
+     "target": "start"
+    },
+    {
+     "source": "KEY_1",
+     "target": "dpad_left"
+    },
+    {
+     "source": "KEY_2",
+     "target": "dpad_up"
+    },
+    {
+     "source": "KEY_3",
+     "target": "dpad_right"
+    },
+    {
+     "source": "KEY_4",
+     "target": "dpad_down"
+    },
+    {
+     "source": "BTN_LEFT",
+     "target": "rt+"
+    },
+    {
+     "source": "BTN_RIGHT",
+     "target": "lt+"
+    },
+    {
+     "source": "BTN_MIDDLE",
+     "target": "r3"
+    },
+    {
+     "source": "BTN_SIDE",
+     "target": "l1"
+    },
+    {
+     "source": "BTN_EXTRA",
+     "target": "r1"
+    }
+   ],
+   "mouseTranslation": {
+    "enabled": true,
+    "dpi": 1000,
+    "sensitivityX": 0.014,
+    "sensitivityY": 0.014,
+    "invertX": false,
+    "invertY": false,
+    "maxOutput": 1,
+    "noiseThreshold": 0,
+    "innerDeadzone": 0,
+    "outerDeadzone": 1,
+    "deadzoneMode": "radial",
+    "curve": "linear",
+    "curveStrength": 1,
+    "curvePoints": [],
+    "smoothing": 0,
+    "smoothingMode": "oneEuro",
+    "oneEuroBeta": 1,
+    "antiDeadzone": 0.12,
+    "antiDeadzoneShape": "circle",
+    "acceleration": 0,
+    "deceleration": 0,
+    "maxVelocity": 4000,
+    "adsSensitivityScale": 0.55,
+    "adsBinding": "BTN_RIGHT"
+   },
+   "keyboardMovement": {
+    "enabled": false,
+    "walkThreshold": 0.55,
+    "rampMs": 120,
+    "releaseMs": 80,
+    "diagonalShape": "circular",
+    "antiDeadzone": 0,
+    "turnAssist": 0,
+    "stickMerge": "strongest"
+   },
+   "stick": {
+    "mode": "tuned",
+    "restZone": 0.05
+   },
+   "deadZones": {
+    "leftInner": 0.08,
+    "leftOuter": 1,
+    "rightInner": 0.08,
+    "rightOuter": 1,
+    "mode": "radial",
+    "triggerThreshold": 0.02,
+    "hairTriggerLeft": 0,
+    "hairTriggerRight": 0
+   },
+   "curves": {
+    "leftStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1,
+     "points": []
+    },
+    "rightStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1,
+     "points": []
+    }
+   },
+   "smoothing": {
+    "leftStick": 0,
+    "rightStick": 0
+   },
+   "lighting": {
+    "mode": "solid",
+    "color": "0080ff",
+    "brightness": 100,
+    "speed": 20
+   },
+   "artwork": {
+    "kind": "mark"
+   },
+   "axisInvert": {
+    "lx": false,
+    "ly": false,
+    "rx": false,
+    "ry": false
+   },
+   "accessibilityActions": [
+    {
+     "id": "demo-fortnite-1",
+     "name": "Anti-recoil",
+     "enabled": false,
+     "trigger": {
+      "source": "rt",
+      "activation": "press",
+      "follows": "rt+"
+     },
+     "steps": [
+      {
+       "aim": {
+        "angle": 270,
+        "magnitude": 0.26,
+        "stick": "right"
+       },
+       "ms": 10000
+      }
+     ],
+     "holdMode": "run_while_held",
+     "activation": "ads",
+     "uninterruptible": false,
+     "varianceMs": 15,
+     "maxDurationMs": 30000,
+     "cooldownMs": 0,
+     "maxRepeats": 3,
+     "category": "Ready-made",
+     "categoryColor": "#58a6ff",
+     "group": "Aim",
+     "fromTemplate": "recoil",
+     "auto": {
+      "pack": "fortnite",
+      "item": "assault_rifles.striker_ar",
+      "on": true
+     }
+    },
+    {
+     "id": "demo-fortnite-2",
+     "name": "Aim assist booster",
+     "enabled": false,
+     "trigger": {
+      "source": "lt",
+      "activation": "press",
+      "follows": "lt+"
+     },
+     "steps": [
+      {
+       "aim": {
+        "angle": 0,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 45,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 90,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 135,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 180,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 225,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 270,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 315,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      }
+     ],
+     "holdMode": "repeat_while_held",
+     "activation": "always",
+     "uninterruptible": false,
+     "varianceMs": 0,
+     "maxDurationMs": 30000,
+     "cooldownMs": 0,
+     "maxRepeats": 1,
+     "category": "Ready-made",
+     "categoryColor": "#58a6ff",
+     "group": "Aim",
+     "fromTemplate": "aimboost",
+     "auto": {
+      "pack": "fortnite",
+      "item": "assault_rifles.striker_ar",
+      "on": true
+     }
+    },
+    {
+     "id": "demo-fortnite-3",
+     "name": "Aim assist booster",
+     "enabled": false,
+     "trigger": {
+      "source": "lt",
+      "activation": "press",
+      "follows": "lt+"
+     },
+     "steps": [
+      {
+       "aim": {
+        "angle": 0,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 45,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 90,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 135,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 180,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 225,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 270,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 315,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      }
+     ],
+     "holdMode": "repeat_while_held",
+     "activation": "always",
+     "uninterruptible": false,
+     "varianceMs": 0,
+     "maxDurationMs": 30000,
+     "cooldownMs": 0,
+     "maxRepeats": 1,
+     "category": "Ready-made",
+     "categoryColor": "#58a6ff",
+     "group": "Aim",
+     "fromTemplate": "aimboost",
+     "auto": {
+      "pack": "fortnite",
+      "item": "shotguns.thunder_shotgun",
+      "on": true
+     }
+    },
+    {
+     "id": "demo-fortnite-4",
+     "name": "Anti-recoil",
+     "enabled": false,
+     "trigger": {
+      "source": "rt",
+      "activation": "press",
+      "follows": "rt+"
+     },
+     "steps": [
+      {
+       "aim": {
+        "angle": 270,
+        "magnitude": 0.18,
+        "stick": "right"
+       },
+       "ms": 10000
+      }
+     ],
+     "holdMode": "run_while_held",
+     "activation": "ads",
+     "uninterruptible": false,
+     "varianceMs": 15,
+     "maxDurationMs": 30000,
+     "cooldownMs": 0,
+     "maxRepeats": 3,
+     "category": "Ready-made",
+     "categoryColor": "#58a6ff",
+     "group": "Aim",
+     "fromTemplate": "recoil",
+     "auto": {
+      "pack": "fortnite",
+      "item": "smgs.veiled_precision_smg",
+      "on": true
+     }
+    }
+   ],
+   "constraints": {
+    "disableButtons": [],
+    "maxStickMagnitude": 1,
+    "maxTrigger": 1
+   },
+   "output": {
+    "backend": "pico",
+    "rateHz": 250
+   },
+   "aiAdjustment": {
+    "enabled": false,
+    "maxMagnitude": 0.2
+   },
+   "vision": {
+    "assist": {
+     "activation": "ads",
+     "deadZone": 0.012,
+     "minConfidence": 0.35,
+     "playerAuthority": 0.7,
+     "smoothingMs": 60,
+     "strength": 0.6,
+     "verticalScale": 0.6,
+     "window": 0.12
+    },
+    "enabled": false,
+    "filters": {
+     "aimX": 0.5,
+     "aimY": 0.5,
+     "crosshairMaxArea": 0.004,
+     "crosshairRadius": 0.03,
+     "exclude": [],
+     "maxAreaFrac": 0.25,
+     "maxAspect": 3.5,
+     "minAreaFrac": 0.0002,
+     "minAspect": 0.12,
+     "minFill": 0.1
+    },
+    "regions": [
+     {
+      "id": "gun-by-name",
+      "kind": "match",
+      "rect": [
+       0.6,
+       0.815,
+       0.33,
+       0.047
+      ],
+      "acceptTop": 0.9,
+      "minHits": 3,
+      "match": {
+       "templates": [
+        {
+         "item": "assault_rifles.striker_ar",
+         "actions": [
+          "demo-fortnite-1",
+          "demo-fortnite-2"
+         ],
+         "label": "Striker AR"
+        },
+        {
+         "item": "shotguns.thunder_shotgun",
+         "actions": [
+          "demo-fortnite-3"
+         ],
+         "label": "Thunder Shotgun"
+        },
+        {
+         "item": "smgs.veiled_precision_smg",
+         "actions": [
+          "demo-fortnite-4"
+         ],
+         "label": "Veiled Precision SMG"
+        }
+       ]
+      }
+     }
+    ],
+    "reject": {},
+    "target": {
+     "preset": "red"
+    },
+    "tracking": {
+     "lockBonus": 0.25,
+     "lostAfterMs": 350,
+     "matchRadius": 0.12,
+     "minConfidence": 0.3,
+     "minHits": 2,
+     "staticAfterS": 3,
+     "staticEps": 0.0025
+    }
+   },
+   "game": "Fortnite",
+   "gamePack": {
+    "id": "fortnite",
+    "version": 1
+   },
+   "gunMemory": {
+    "slotKeys": {
+     "on": true,
+     "keys": [
+      {
+       "code": "pad:r1",
+       "act": "next"
+      },
+      {
+       "code": "pad:l1",
+       "act": "prev"
+      }
+     ]
+    }
+   },
+   "gameSettings": {
+    "ads": 0.8,
+    "curve": "exponential",
+    "deadzone": 8,
+    "deadzoneMax": 100,
+    "form": "fortnite",
+    "pad": {
+     "adv": "off",
+     "binds": {
+      "next": "rb",
+      "prev": "lb"
+     },
+     "curve": "exponential",
+     "dzR": 8,
+     "look": 5,
+     "lookAds": 4
+    },
+    "sensX": 5,
+    "sensY": 5,
+    "v": 2
+   }
+  },
+  "demo-nba": {
+   "schemaVersion": 3,
+   "id": "demo-nba",
+   "name": "NBA 2K26 MyCareer",
+   "description": "",
+   "console": "ps5",
+   "inputType": "controller",
+   "inputDevices": {
+    "allowlist": [],
+    "priority": [
+     "gamepad",
+     "mouse",
+     "keyboard"
+    ]
+   },
+   "bindings": [
+    {
+     "source": "KEY_W",
+     "target": "ly+"
+    },
+    {
+     "source": "KEY_S",
+     "target": "ly-"
+    },
+    {
+     "source": "KEY_A",
+     "target": "lx-"
+    },
+    {
+     "source": "KEY_D",
+     "target": "lx+"
+    },
+    {
+     "source": "KEY_SPACE",
+     "target": "south"
+    },
+    {
+     "source": "KEY_LEFTSHIFT",
+     "target": "l3"
+    },
+    {
+     "source": "KEY_R",
+     "target": "west"
+    },
+    {
+     "source": "KEY_E",
+     "target": "east"
+    },
+    {
+     "source": "KEY_C",
+     "target": "r3"
+    },
+    {
+     "source": "KEY_TAB",
+     "target": "select"
+    },
+    {
+     "source": "KEY_ESC",
+     "target": "start"
+    },
+    {
+     "source": "KEY_1",
+     "target": "dpad_left"
+    },
+    {
+     "source": "KEY_2",
+     "target": "dpad_up"
+    },
+    {
+     "source": "KEY_3",
+     "target": "dpad_right"
+    },
+    {
+     "source": "KEY_4",
+     "target": "dpad_down"
+    },
+    {
+     "source": "BTN_LEFT",
+     "target": "rt+"
+    },
+    {
+     "source": "BTN_RIGHT",
+     "target": "lt+"
+    },
+    {
+     "source": "BTN_MIDDLE",
+     "target": "r3"
+    },
+    {
+     "source": "BTN_SIDE",
+     "target": "l1"
+    },
+    {
+     "source": "BTN_EXTRA",
+     "target": "r1"
+    },
+    {
+     "source": "BTN_SOUTH",
+     "target": "south",
+     "mode": "hold"
+    }
+   ],
+   "mouseTranslation": {
+    "enabled": true,
+    "dpi": 1000,
+    "sensitivityX": 0.014,
+    "sensitivityY": 0.014,
+    "invertX": false,
+    "invertY": false,
+    "maxOutput": 1,
+    "noiseThreshold": 0,
+    "innerDeadzone": 0,
+    "outerDeadzone": 1,
+    "deadzoneMode": "radial",
+    "curve": "linear",
+    "curveStrength": 1,
+    "curvePoints": [],
+    "smoothing": 0,
+    "smoothingMode": "oneEuro",
+    "oneEuroBeta": 1,
+    "antiDeadzone": 0.12,
+    "antiDeadzoneShape": "circle",
+    "acceleration": 0,
+    "deceleration": 0,
+    "maxVelocity": 4000,
+    "adsSensitivityScale": 0.55,
+    "adsBinding": "BTN_RIGHT"
+   },
+   "keyboardMovement": {
+    "enabled": false,
+    "walkThreshold": 0.55,
+    "rampMs": 120,
+    "releaseMs": 80,
+    "diagonalShape": "circular",
+    "antiDeadzone": 0,
+    "turnAssist": 0,
+    "stickMerge": "strongest"
+   },
+   "stick": {
+    "mode": "tuned",
+    "restZone": 0.05
+   },
+   "deadZones": {
+    "leftInner": 0.08,
+    "leftOuter": 1,
+    "rightInner": 0,
+    "rightOuter": 1,
+    "mode": "radial",
+    "triggerThreshold": 0.02,
+    "hairTriggerLeft": 0,
+    "hairTriggerRight": 0
+   },
+   "curves": {
+    "leftStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1,
+     "points": []
+    },
+    "rightStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1.05,
+     "points": []
+    }
+   },
+   "smoothing": {
+    "leftStick": 0,
+    "rightStick": 0
+   },
+   "lighting": {
+    "mode": "solid",
+    "color": "00ff40",
+    "brightness": 80,
+    "speed": 30
+   },
+   "artwork": {
+    "kind": "mark"
+   },
+   "axisInvert": {
+    "lx": false,
+    "ly": false,
+    "rx": false,
+    "ry": false
+   },
+   "accessibilityActions": [],
+   "constraints": {
+    "disableButtons": [],
+    "maxStickMagnitude": 1,
+    "maxTrigger": 0.75
+   },
+   "output": {
+    "backend": "pico",
+    "rateHz": 250
+   },
+   "aiAdjustment": {
+    "enabled": false,
+    "maxMagnitude": 0.2
+   },
+   "vision": {
+    "enabled": false,
+    "target": {
+     "preset": "red"
+    },
+    "reject": {},
+    "filters": {
+     "minAreaFrac": 0.0002,
+     "maxAreaFrac": 0.25,
+     "minFill": 0.1,
+     "minAspect": 0.12,
+     "maxAspect": 3.5,
+     "crosshairRadius": 0.03,
+     "crosshairMaxArea": 0.004,
+     "aimX": 0.42,
+     "aimY": 0.5,
+     "exclude": []
+    },
+    "tracking": {
+     "minHits": 2,
+     "lostAfterMs": 350,
+     "matchRadius": 0.12,
+     "staticEps": 0.0025,
+     "staticAfterS": 3,
+     "lockBonus": 0.25,
+     "minConfidence": 0.3
+    },
+    "assist": {
+     "activation": "ads",
+     "strength": 0.6,
+     "window": 0.12,
+     "deadZone": 0.012,
+     "verticalScale": 0.6,
+     "playerAuthority": 0.7,
+     "smoothingMs": 60,
+     "minConfidence": 0.35
+    },
+    "regions": [
+     {
+      "id": "ammo",
+      "name": "Ammo counter",
+      "rect": [
+       0.78,
+       0.86,
+       0.18,
+       0.09
+      ],
+      "purpose": "ammo"
+     },
+     {
+      "id": "map",
+      "name": "Mini-map",
+      "rect": [
+       0.02,
+       0.03,
+       0.2,
+       0.26
+      ],
+      "purpose": "minimap"
+     }
+    ]
+   },
+   "game": "NBA 2K26",
+   "gamePack": {
+    "id": "nba-2k26",
+    "version": 1
+   },
+   "autoGreen": {
+    "enabled": true
+   }
+  },
+  "demo-apex": {
+   "schemaVersion": 3,
+   "id": "demo-apex",
+   "name": "Apex Legends Xbox",
+   "description": "",
+   "console": "xbox",
+   "inputType": "controller",
+   "inputDevices": {
+    "allowlist": [],
+    "priority": [
+     "gamepad",
+     "mouse",
+     "keyboard"
+    ]
+   },
+   "bindings": [
+    {
+     "source": "BTN_SOUTH",
+     "target": "south",
+     "mode": "hold"
+    },
+    {
+     "source": "BTN_EAST",
+     "target": "east"
+    },
+    {
+     "source": "BTN_WEST",
+     "target": "west"
+    },
+    {
+     "source": "BTN_NORTH",
+     "target": "north"
+    },
+    {
+     "source": "BTN_TL",
+     "target": "l1"
+    },
+    {
+     "source": "BTN_TR",
+     "target": "r1"
+    },
+    {
+     "source": "BTN_THUMBL",
+     "target": "l3"
+    },
+    {
+     "source": "BTN_THUMBR",
+     "target": "r3"
+    },
+    {
+     "source": "BTN_START",
+     "target": "start"
+    },
+    {
+     "source": "BTN_SELECT",
+     "target": "select"
+    },
+    {
+     "source": "BTN_MODE",
+     "target": "guide"
+    },
+    {
+     "source": "KEY_RECORD",
+     "target": "touchpad"
+    },
+    {
+     "source": "BTN_DPAD_UP",
+     "target": "dpad_up"
+    },
+    {
+     "source": "BTN_DPAD_DOWN",
+     "target": "dpad_down"
+    },
+    {
+     "source": "BTN_DPAD_LEFT",
+     "target": "east"
+    },
+    {
+     "source": "BTN_DPAD_RIGHT",
+     "target": "dpad_right"
+    },
+    {
+     "source": "rt",
+     "target": "rt+",
+     "mode": "hold"
+    }
+   ],
+   "mouseTranslation": {
+    "enabled": false,
+    "dpi": 1000,
+    "sensitivityX": 0.06,
+    "sensitivityY": 0.06,
+    "invertX": true,
+    "invertY": true,
+    "maxOutput": 1,
+    "noiseThreshold": 0,
+    "innerDeadzone": 0.5,
+    "outerDeadzone": 1,
+    "deadzoneMode": "radial",
+    "curve": "piecewise",
+    "curveStrength": 1,
+    "curvePoints": [],
+    "smoothing": 0.95,
+    "smoothingMode": "oneEuro",
+    "oneEuroBeta": 1,
+    "antiDeadzone": 0.12,
+    "antiDeadzoneShape": "circle",
+    "acceleration": 0,
+    "deceleration": 0,
+    "maxVelocity": 4000,
+    "adsSensitivityScale": 0.1,
+    "adsBinding": "BTN_RIGHT"
+   },
+   "keyboardMovement": {
+    "enabled": false,
+    "walkThreshold": 0.55,
+    "rampMs": 120,
+    "releaseMs": 80,
+    "diagonalShape": "circular",
+    "antiDeadzone": 0,
+    "turnAssist": 0,
+    "stickMerge": "strongest"
+   },
+   "stick": {
+    "mode": "tuned",
+    "restZone": 0.05
+   },
+   "deadZones": {
+    "leftInner": 0.08,
+    "leftOuter": 1,
+    "rightInner": 0.08,
+    "rightOuter": 1,
+    "mode": "radial",
+    "triggerThreshold": 0.02,
+    "hairTriggerLeft": 0,
+    "hairTriggerRight": 0
+   },
+   "curves": {
+    "leftStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1,
+     "points": []
+    },
+    "rightStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1,
+     "points": []
+    }
+   },
+   "smoothing": {
+    "leftStick": 0,
+    "rightStick": 0
+   },
+   "lighting": {
+    "mode": "solid",
+    "color": "0080ff",
+    "brightness": 100,
+    "speed": 20
+   },
+   "artwork": {
+    "kind": "mark"
+   },
+   "axisInvert": {
+    "lx": false,
+    "ly": false,
+    "rx": false,
+    "ry": false
+   },
+   "accessibilityActions": [
+    {
+     "id": "demo-apex-1",
+     "name": "Anti-recoil",
+     "enabled": false,
+     "trigger": {
+      "source": "rt",
+      "activation": "press",
+      "follows": "rt+"
+     },
+     "steps": [
+      {
+       "aim": {
+        "angle": 270,
+        "magnitude": 0.28,
+        "stick": "right"
+       },
+       "ms": 10000
+      }
+     ],
+     "holdMode": "run_while_held",
+     "activation": "ads",
+     "uninterruptible": false,
+     "varianceMs": 15,
+     "maxDurationMs": 30000,
+     "cooldownMs": 0,
+     "maxRepeats": 3,
+     "category": "Ready-made",
+     "categoryColor": "#58a6ff",
+     "group": "Aim",
+     "fromTemplate": "recoil",
+     "auto": {
+      "pack": "apex-legends",
+      "item": "assault_rifles.r_301_carbine",
+      "on": true
+     }
+    },
+    {
+     "id": "demo-apex-2",
+     "name": "Anti-recoil",
+     "enabled": false,
+     "trigger": {
+      "source": "rt",
+      "activation": "press",
+      "follows": "rt+"
+     },
+     "steps": [
+      {
+       "aim": {
+        "angle": 270,
+        "magnitude": 0.42,
+        "stick": "right"
+       },
+       "ms": 10000
+      }
+     ],
+     "holdMode": "run_while_held",
+     "activation": "ads",
+     "uninterruptible": false,
+     "varianceMs": 15,
+     "maxDurationMs": 30000,
+     "cooldownMs": 0,
+     "maxRepeats": 3,
+     "category": "Ready-made",
+     "categoryColor": "#58a6ff",
+     "group": "Aim",
+     "fromTemplate": "recoil",
+     "auto": {
+      "pack": "apex-legends",
+      "item": "smgs.r_99_smg",
+      "on": true
+     }
+    },
+    {
+     "id": "demo-apex-3",
+     "name": "Aim assist booster",
+     "enabled": false,
+     "trigger": {
+      "source": "lt",
+      "activation": "press",
+      "follows": "lt+"
+     },
+     "steps": [
+      {
+       "aim": {
+        "angle": 0,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 45,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 90,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 135,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 180,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 225,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 270,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 315,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      }
+     ],
+     "holdMode": "repeat_while_held",
+     "activation": "always",
+     "uninterruptible": false,
+     "varianceMs": 0,
+     "maxDurationMs": 30000,
+     "cooldownMs": 0,
+     "maxRepeats": 1,
+     "category": "Ready-made",
+     "categoryColor": "#58a6ff",
+     "group": "Aim",
+     "fromTemplate": "aimboost",
+     "auto": {
+      "pack": "apex-legends",
+      "item": "pistols.wingman",
+      "on": true
+     }
+    }
+   ],
+   "constraints": {
+    "disableButtons": [],
+    "maxStickMagnitude": 1,
+    "maxTrigger": 1
+   },
+   "output": {
+    "backend": "pico",
+    "rateHz": 250
+   },
+   "aiAdjustment": {
+    "enabled": false,
+    "maxMagnitude": 0.2
+   },
+   "vision": {
+    "assist": {
+     "activation": "ads",
+     "deadZone": 0.012,
+     "minConfidence": 0.35,
+     "playerAuthority": 0.7,
+     "smoothingMs": 60,
+     "strength": 0.6,
+     "verticalScale": 0.6,
+     "window": 0.12
+    },
+    "enabled": false,
+    "filters": {
+     "aimX": 0.5,
+     "aimY": 0.5,
+     "crosshairMaxArea": 0.004,
+     "crosshairRadius": 0.03,
+     "exclude": [],
+     "maxAreaFrac": 0.25,
+     "maxAspect": 3.5,
+     "minAreaFrac": 0.0002,
+     "minAspect": 0.12,
+     "minFill": 0.1
+    },
+    "regions": [
+     {
+      "id": "gun-by-name",
+      "kind": "match",
+      "rect": [
+       0.6,
+       0.815,
+       0.33,
+       0.047
+      ],
+      "acceptTop": 0.9,
+      "minHits": 3,
+      "match": {
+       "templates": [
+        {
+         "item": "assault_rifles.r_301_carbine",
+         "actions": [
+          "demo-apex-1"
+         ],
+         "label": "R-301 Carbine"
+        },
+        {
+         "item": "smgs.r_99_smg",
+         "actions": [
+          "demo-apex-2"
+         ],
+         "label": "R-99 SMG"
+        },
+        {
+         "item": "pistols.wingman",
+         "actions": [
+          "demo-apex-3"
+         ],
+         "label": "Wingman"
+        }
+       ]
+      }
+     }
+    ],
+    "reject": {},
+    "target": {
+     "preset": "red"
+    },
+    "tracking": {
+     "lockBonus": 0.25,
+     "lostAfterMs": 350,
+     "matchRadius": 0.12,
+     "minConfidence": 0.3,
+     "minHits": 2,
+     "staticAfterS": 3,
+     "staticEps": 0.0025
+    }
+   },
+   "game": "Apex Legends",
+   "gamePack": {
+    "id": "apex-legends",
+    "version": 1
+   },
+   "gunMemory": {
+    "slotKeys": {
+     "on": true,
+     "keys": [
+      {
+       "code": "pad:north",
+       "act": "toggle"
+      }
+     ]
+    }
+   },
+   "gameSettings": {
+    "ads": 0.6875,
+    "adsY": 0.625,
+    "curve": "classic",
+    "deadzone": 10,
+    "deadzoneMax": 100,
+    "form": "apex-legends",
+    "pad": {
+     "alc": "off",
+     "binds": {
+      "swap": "north"
+     },
+     "curve": "classic",
+     "look": 3,
+     "lookAds": 3,
+     "lookDz": "small"
+    },
+    "sensX": 160,
+    "sensY": 120,
+    "v": 2
+   }
+  },
+  "demo-siege": {
+   "schemaVersion": 3,
+   "id": "demo-siege",
+   "name": "Rainbow Six Siege",
+   "description": "",
+   "console": "ps5",
+   "inputType": "controller",
+   "inputDevices": {
+    "allowlist": [],
+    "priority": [
+     "gamepad",
+     "mouse",
+     "keyboard"
+    ]
+   },
+   "bindings": [
+    {
+     "source": "BTN_SOUTH",
+     "target": "south",
+     "mode": "hold"
+    },
+    {
+     "source": "BTN_EAST",
+     "target": "east"
+    },
+    {
+     "source": "BTN_WEST",
+     "target": "west"
+    },
+    {
+     "source": "BTN_NORTH",
+     "target": "north"
+    },
+    {
+     "source": "BTN_TL",
+     "target": "l1"
+    },
+    {
+     "source": "BTN_TR",
+     "target": "r1"
+    },
+    {
+     "source": "BTN_THUMBL",
+     "target": "l3"
+    },
+    {
+     "source": "BTN_THUMBR",
+     "target": "r3"
+    },
+    {
+     "source": "BTN_START",
+     "target": "start"
+    },
+    {
+     "source": "BTN_SELECT",
+     "target": "select"
+    },
+    {
+     "source": "BTN_MODE",
+     "target": "guide"
+    },
+    {
+     "source": "KEY_RECORD",
+     "target": "touchpad"
+    },
+    {
+     "source": "BTN_DPAD_UP",
+     "target": "dpad_up"
+    },
+    {
+     "source": "BTN_DPAD_DOWN",
+     "target": "dpad_down"
+    },
+    {
+     "source": "BTN_DPAD_LEFT",
+     "target": "east"
+    },
+    {
+     "source": "BTN_DPAD_RIGHT",
+     "target": "dpad_right"
+    },
+    {
+     "source": "rt",
+     "target": "rt+",
+     "mode": "hold"
+    }
+   ],
+   "mouseTranslation": {
+    "enabled": false,
+    "dpi": 1000,
+    "sensitivityX": 0.06,
+    "sensitivityY": 0.06,
+    "invertX": true,
+    "invertY": true,
+    "maxOutput": 1,
+    "noiseThreshold": 0,
+    "innerDeadzone": 0.5,
+    "outerDeadzone": 1,
+    "deadzoneMode": "radial",
+    "curve": "piecewise",
+    "curveStrength": 1,
+    "curvePoints": [],
+    "smoothing": 0.95,
+    "smoothingMode": "oneEuro",
+    "oneEuroBeta": 1,
+    "antiDeadzone": 0.12,
+    "antiDeadzoneShape": "circle",
+    "acceleration": 0,
+    "deceleration": 0,
+    "maxVelocity": 4000,
+    "adsSensitivityScale": 0.1,
+    "adsBinding": "BTN_RIGHT"
+   },
+   "keyboardMovement": {
+    "enabled": false,
+    "walkThreshold": 0.55,
+    "rampMs": 120,
+    "releaseMs": 80,
+    "diagonalShape": "circular",
+    "antiDeadzone": 0,
+    "turnAssist": 0,
+    "stickMerge": "strongest"
+   },
+   "stick": {
+    "mode": "tuned",
+    "restZone": 0.05
+   },
+   "deadZones": {
+    "leftInner": 0.08,
+    "leftOuter": 1,
+    "rightInner": 0.08,
+    "rightOuter": 1,
+    "mode": "radial",
+    "triggerThreshold": 0.02,
+    "hairTriggerLeft": 0,
+    "hairTriggerRight": 0
+   },
+   "curves": {
+    "leftStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1,
+     "points": []
+    },
+    "rightStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1,
+     "points": []
+    }
+   },
+   "smoothing": {
+    "leftStick": 0,
+    "rightStick": 0
+   },
+   "lighting": {
+    "mode": "solid",
+    "color": "0080ff",
+    "brightness": 100,
+    "speed": 20
+   },
+   "artwork": {
+    "kind": "mark"
+   },
+   "axisInvert": {
+    "lx": false,
+    "ly": false,
+    "rx": false,
+    "ry": false
+   },
+   "accessibilityActions": [
+    {
+     "id": "demo-siege-1",
+     "name": "Anti-recoil",
+     "enabled": false,
+     "trigger": {
+      "source": "rt",
+      "activation": "press",
+      "follows": "rt+"
+     },
+     "steps": [
+      {
+       "aim": {
+        "angle": 270,
+        "magnitude": 0.34,
+        "stick": "right"
+       },
+       "ms": 10000
+      }
+     ],
+     "holdMode": "run_while_held",
+     "activation": "ads",
+     "uninterruptible": false,
+     "varianceMs": 15,
+     "maxDurationMs": 30000,
+     "cooldownMs": 0,
+     "maxRepeats": 3,
+     "category": "Ready-made",
+     "categoryColor": "#58a6ff",
+     "group": "Aim",
+     "fromTemplate": "recoil",
+     "auto": {
+      "pack": "rainbow-six-siege",
+      "item": "attackers.ash",
+      "on": true
+     }
+    },
+    {
+     "id": "demo-siege-2",
+     "name": "Aim assist booster",
+     "enabled": false,
+     "trigger": {
+      "source": "lt",
+      "activation": "press",
+      "follows": "lt+"
+     },
+     "steps": [
+      {
+       "aim": {
+        "angle": 0,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 45,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 90,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 135,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 180,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 225,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 270,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      },
+      {
+       "aim": {
+        "angle": 315,
+        "magnitude": 0.07,
+        "stick": "right"
+       },
+       "ms": 30
+      }
+     ],
+     "holdMode": "repeat_while_held",
+     "activation": "always",
+     "uninterruptible": false,
+     "varianceMs": 0,
+     "maxDurationMs": 30000,
+     "cooldownMs": 0,
+     "maxRepeats": 1,
+     "category": "Ready-made",
+     "categoryColor": "#58a6ff",
+     "group": "Aim",
+     "fromTemplate": "aimboost",
+     "auto": {
+      "pack": "rainbow-six-siege",
+      "item": "attackers.ash",
+      "on": true
+     }
+    },
+    {
+     "id": "demo-siege-3",
+     "name": "Anti-recoil",
+     "enabled": false,
+     "trigger": {
+      "source": "rt",
+      "activation": "press",
+      "follows": "rt+"
+     },
+     "steps": [
+      {
+       "aim": {
+        "angle": 270,
+        "magnitude": 0.36,
+        "stick": "right"
+       },
+       "ms": 10000
+      }
+     ],
+     "holdMode": "run_while_held",
+     "activation": "ads",
+     "uninterruptible": false,
+     "varianceMs": 15,
+     "maxDurationMs": 30000,
+     "cooldownMs": 0,
+     "maxRepeats": 3,
+     "category": "Ready-made",
+     "categoryColor": "#58a6ff",
+     "group": "Aim",
+     "fromTemplate": "recoil",
+     "auto": {
+      "pack": "rainbow-six-siege",
+      "item": "defenders.jager",
+      "on": true
+     }
+    }
+   ],
+   "constraints": {
+    "disableButtons": [],
+    "maxStickMagnitude": 1,
+    "maxTrigger": 1
+   },
+   "output": {
+    "backend": "pico",
+    "rateHz": 250
+   },
+   "aiAdjustment": {
+    "enabled": false,
+    "maxMagnitude": 0.2
+   },
+   "vision": {
+    "assist": {
+     "activation": "ads",
+     "deadZone": 0.012,
+     "minConfidence": 0.35,
+     "playerAuthority": 0.7,
+     "smoothingMs": 60,
+     "strength": 0.6,
+     "verticalScale": 0.6,
+     "window": 0.12
+    },
+    "enabled": false,
+    "filters": {
+     "aimX": 0.5,
+     "aimY": 0.5,
+     "crosshairMaxArea": 0.004,
+     "crosshairRadius": 0.03,
+     "exclude": [],
+     "maxAreaFrac": 0.25,
+     "maxAspect": 3.5,
+     "minAreaFrac": 0.0002,
+     "minAspect": 0.12,
+     "minFill": 0.1
+    },
+    "regions": [],
+    "reject": {},
+    "target": {
+     "preset": "red"
+    },
+    "tracking": {
+     "lockBonus": 0.25,
+     "lostAfterMs": 350,
+     "matchRadius": 0.12,
+     "minConfidence": 0.3,
+     "minHits": 2,
+     "staticAfterS": 3,
+     "staticEps": 0.0025
+    }
+   },
+   "game": "Rainbow Six Siege",
+   "gamePack": {
+    "id": "rainbow-six-siege",
+    "version": 1
+   },
+   "gunMemory": {
+    "slotKeys": {
+     "on": true,
+     "keys": [
+      {
+       "code": "pad:north",
+       "act": "toggle"
+      }
+     ]
+    }
+   },
+   "gameSettings": {
+    "ads": 1,
+    "curve": "",
+    "deadzone": 10,
+    "deadzoneMax": 100,
+    "form": "rainbow-six-siege",
+    "pad": {
+     "ads": 50,
+     "binds": {
+      "swap": "north"
+     },
+     "dzR": 10,
+     "hs": 50,
+     "vs": 50
+    },
+    "sensX": 50,
+    "sensY": 50,
+    "v": 2
+   }
+  },
+  "demo-mw4-mnk": {
+   "schemaVersion": 3,
+   "id": "demo-mw4-mnk",
+   "name": "MW4 Mouse & Keyboard",
+   "description": "",
+   "console": "ps5",
+   "inputType": "mnk",
+   "inputDevices": {
+    "allowlist": [],
+    "priority": [
+     "gamepad",
+     "mouse",
+     "keyboard"
+    ]
+   },
+   "bindings": [
+    {
+     "source": "KEY_W",
+     "target": "ly+"
+    },
+    {
+     "source": "KEY_S",
+     "target": "ly-"
+    },
+    {
+     "source": "KEY_A",
+     "target": "lx-"
+    },
+    {
+     "source": "KEY_D",
+     "target": "lx+"
+    },
+    {
+     "source": "KEY_SPACE",
+     "target": "south"
+    },
+    {
+     "source": "KEY_LEFTSHIFT",
+     "target": "r3"
+    },
+    {
+     "source": "KEY_Q",
+     "target": "l1"
+    },
+    {
+     "source": "KEY_R",
+     "target": "r1"
+    },
+    {
+     "source": "KEY_G",
+     "target": "r1"
+    },
+    {
+     "source": "KEY_E",
+     "target": "west"
+    },
+    {
+     "source": "KEY_F",
+     "target": "dpad_right"
+    },
+    {
+     "source": "KEY_3",
+     "target": "dpad_up"
+    },
+    {
+     "source": "KEY_CAPSLOCK",
+     "target": "dpad_left"
+    },
+    {
+     "source": "KEY_C",
+     "target": "dpad_down"
+    },
+    {
+     "source": "KEY_ESC",
+     "target": "guide"
+    },
+    {
+     "source": "KEY_TAB",
+     "target": "touchpad"
+    },
+    {
+     "source": "KEY_LEFTALT",
+     "target": "start"
+    },
+    {
+     "source": "BTN_LEFT",
+     "target": "rt+"
+    },
+    {
+     "source": "BTN_RIGHT",
+     "target": "lt+"
+    },
+    {
+     "source": "BTN_MIDDLE",
+     "target": "north"
+    },
+    {
+     "source": "BTN_SIDE",
+     "target": "l3"
+    },
+    {
+     "source": "BTN_EXTRA",
+     "target": "east"
+    }
+   ],
+   "mouseTranslation": {
+    "acceleration": 0,
+    "adsBinding": "BTN_RIGHT",
+    "adsSensitivityScale": 1,
+    "aimVariant": "default",
+    "antiDeadzone": 0.12,
+    "antiDeadzoneShape": "circle",
+    "cm360": 12.19,
+    "curve": "linear",
+    "curvePoints": [],
+    "curveStrength": 1,
+    "deadzoneMode": "radial",
+    "deceleration": 0,
+    "dpi": 1000,
+    "enabled": true,
+    "innerDeadzone": 0,
+    "invertX": false,
+    "invertY": false,
+    "maxOutput": 1,
+    "maxVelocity": 4000,
+    "noiseThreshold": 0,
+    "oneEuroBeta": 1,
+    "outerDeadzone": 1,
+    "resolvedAimModel": {
+     "ads": {
+      "curve": "lut",
+      "dampMs": 0,
+      "deadzone": 0.114,
+      "exp": 1,
+      "points": [
+       [
+        0.0047,
+        0.0002
+       ],
+       [
+        0.0136,
+        0.0004
+       ],
+       [
+        0.0225,
+        0.0006
+       ],
+       [
+        0.0491,
+        0.0016
+       ],
+       [
+        0.1024,
+        0.0048
+       ],
+       [
+        0.1735,
+        0.0138
+       ],
+       [
+        0.2446,
+        0.0292
+       ],
+       [
+        0.3157,
+        0.0533
+       ],
+       [
+        0.4046,
+        0.1024
+       ],
+       [
+        0.4935,
+        0.1716
+       ],
+       [
+        0.5823,
+        0.2684
+       ],
+       [
+        0.6801,
+        0.3995
+       ],
+       [
+        0.7867,
+        0.5704
+       ],
+       [
+        0.8934,
+        0.7708
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "ramp": null,
+      "shape": "circle",
+      "vx": 505.8,
+      "vy": 171.8
+     },
+     "base": {
+      "ads": {
+       "vx": 505.8,
+       "vy": 171.8
+      },
+      "hip": {
+       "vx": 2120.7,
+       "vy": 720.4
+      }
+     },
+     "format": "zs-aim-model/1",
+     "fov": {
+      "adsLaw": {
+       "k": 1.32,
+       "law": "tanHalfPow"
+      },
+      "base": {
+       "ads": {
+        "vx": 505.8,
+        "vy": 171.8
+       },
+       "hip": {
+        "vx": 2120.7,
+        "vy": 720.4
+       }
+      },
+      "law": "tanHalf",
+      "measuredAt": 120,
+      "playerFov": 120
+     },
+     "gameSettings": [
+      {
+       "setting": "Horizontal Stick Sensitivity",
+       "value": "4.00"
+      },
+      {
+       "setting": "Vertical Stick Sensitivity",
+       "value": "4.00"
+      },
+      {
+       "setting": "Right Stick Min",
+       "value": "10"
+      },
+      {
+       "setting": "Right Stick Max",
+       "value": "100"
+      },
+      {
+       "setting": "Aim Response Curve Type",
+       "value": "Standard"
+      },
+      {
+       "setting": "ADS Sens. Multiplier (Low Zoom)",
+       "value": "1.00"
+      },
+      {
+       "setting": "Aim Assist",
+       "value": "Off"
+      },
+      {
+       "setting": "Field of View",
+       "value": "120"
+      }
+     ],
+     "generic": false,
+     "hip": {
+      "curve": "lut",
+      "dampMs": 0,
+      "deadzone": 0.114,
+      "exp": 1,
+      "points": [
+       [
+        0.0047,
+        0.0002
+       ],
+       [
+        0.0136,
+        0.0004
+       ],
+       [
+        0.0225,
+        0.0006
+       ],
+       [
+        0.0491,
+        0.0016
+       ],
+       [
+        0.1024,
+        0.0048
+       ],
+       [
+        0.1735,
+        0.0138
+       ],
+       [
+        0.2446,
+        0.0292
+       ],
+       [
+        0.3157,
+        0.0533
+       ],
+       [
+        0.4046,
+        0.1024
+       ],
+       [
+        0.4935,
+        0.1716
+       ],
+       [
+        0.5823,
+        0.2684
+       ],
+       [
+        0.6801,
+        0.3995
+       ],
+       [
+        0.7867,
+        0.5704
+       ],
+       [
+        0.8934,
+        0.7708
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "ramp": null,
+      "shape": "circle",
+      "vx": 2120.7,
+      "vy": 720.4
+     },
+     "name": "Call of Duty: Modern Warfare 4 (PS5) - measured 2026-11-13, sensitivity 4.00, FOV 120",
+     "needsCalibration": false,
+     "sens": {
+      "law": "linear",
+      "measuredAt": 4,
+      "playerSens": 4
+     },
+     "translator": "cod-mw4",
+     "use_cm": true
+    },
+    "sensitivityX": 0.014,
+    "sensitivityY": 0.014,
+    "smoothing": 0,
+    "smoothingMode": "oneEuro",
+    "translatorMigrated": "d394-1"
+   },
+   "keyboardMovement": {
+    "enabled": false,
+    "walkThreshold": 0.55,
+    "rampMs": 120,
+    "releaseMs": 80,
+    "diagonalShape": "circular",
+    "antiDeadzone": 0,
+    "turnAssist": 0,
+    "stickMerge": "strongest"
+   },
+   "stick": {
+    "mode": "tuned",
+    "restZone": 0.05
+   },
+   "deadZones": {
+    "leftInner": 0.08,
+    "leftOuter": 1,
+    "rightInner": 0.08,
+    "rightOuter": 1,
+    "mode": "radial",
+    "triggerThreshold": 0.02,
+    "hairTriggerLeft": 0,
+    "hairTriggerRight": 0
+   },
+   "curves": {
+    "leftStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1,
+     "points": []
+    },
+    "rightStick": {
+     "type": "linear",
+     "strength": 1,
+     "gain": 1,
+     "points": []
+    }
+   },
+   "smoothing": {
+    "leftStick": 0,
+    "rightStick": 0
+   },
+   "lighting": {
+    "mode": "solid",
+    "color": "0080ff",
+    "brightness": 100,
+    "speed": 20
+   },
+   "artwork": {
+    "kind": "mark"
+   },
+   "axisInvert": {
+    "lx": false,
+    "ly": false,
+    "rx": false,
+    "ry": false
+   },
+   "accessibilityActions": [
+    {
+     "id": "demo-mw4-mnk-1",
+     "name": "Anti-recoil",
+     "enabled": false,
+     "trigger": {
+      "source": "rt",
+      "activation": "press",
+      "follows": "rt+"
+     },
+     "steps": [
+      {
+       "aim": {
+        "angle": 270,
+        "magnitude": 0.3,
+        "stick": "right"
+       },
+       "ms": 10000
+      }
+     ],
+     "holdMode": "run_while_held",
+     "activation": "ads",
+     "uninterruptible": false,
+     "varianceMs": 15,
+     "maxDurationMs": 30000,
+     "cooldownMs": 0,
+     "maxRepeats": 3,
+     "category": "Ready-made",
+     "categoryColor": "#58a6ff",
+     "group": "Aim",
+     "fromTemplate": "recoil",
+     "auto": {
+      "pack": "cod-mw4",
+      "item": "assault_rifles.m4",
+      "on": true
+     }
+    },
+    {
+     "id": "demo-mw4-mnk-2",
+     "name": "Anti-recoil",
+     "enabled": false,
+     "trigger": {
+      "source": "rt",
+      "activation": "press",
+      "follows": "rt+"
+     },
+     "steps": [
+      {
+       "aim": {
+        "angle": 270,
+        "magnitude": 0.22,
+        "stick": "right"
+       },
+       "ms": 10000
+      }
+     ],
+     "holdMode": "run_while_held",
+     "activation": "ads",
+     "uninterruptible": false,
+     "varianceMs": 15,
+     "maxDurationMs": 30000,
+     "cooldownMs": 0,
+     "maxRepeats": 3,
+     "category": "Ready-made",
+     "categoryColor": "#58a6ff",
+     "group": "Aim",
+     "fromTemplate": "recoil",
+     "auto": {
+      "pack": "cod-mw4",
+      "item": "smgs.vel_46",
+      "on": true
+     }
+    },
+    {
+     "id": "demo-mw4-mnk-3",
+     "name": "Rapid fire",
+     "enabled": false,
+     "trigger": {
+      "source": "rt",
+      "activation": "press",
+      "follows": "rt+"
+     },
+     "steps": [
+      {
+       "press": [
+        "rt+"
+       ],
+       "ms": 50
+      },
+      {
+       "wait": 50
+      }
+     ],
+     "holdMode": "repeat_while_held",
+     "activation": "always",
+     "uninterruptible": false,
+     "varianceMs": 0,
+     "maxDurationMs": 30000,
+     "cooldownMs": 0,
+     "maxRepeats": 1,
+     "category": "Ready-made",
+     "categoryColor": "#e3b341",
+     "group": "Firing",
+     "fromTemplate": "turbo",
+     "auto": {
+      "pack": "cod-mw4",
+      "item": "pistols.sang_9mm",
+      "on": true
+     }
+    }
+   ],
+   "constraints": {
+    "disableButtons": [],
+    "maxStickMagnitude": 1,
+    "maxTrigger": 1
+   },
+   "output": {
+    "backend": "pico",
+    "rateHz": 250
+   },
+   "aiAdjustment": {
+    "enabled": false,
+    "maxMagnitude": 0.2
+   },
+   "vision": {
+    "assist": {
+     "activation": "ads",
+     "deadZone": 0.012,
+     "minConfidence": 0.35,
+     "playerAuthority": 0.7,
+     "smoothingMs": 60,
+     "strength": 0.6,
+     "verticalScale": 0.6,
+     "window": 0.12
+    },
+    "enabled": false,
+    "filters": {
+     "aimX": 0.5,
+     "aimY": 0.5,
+     "crosshairMaxArea": 0.004,
+     "crosshairRadius": 0.03,
+     "exclude": [],
+     "maxAreaFrac": 0.25,
+     "maxAspect": 3.5,
+     "minAreaFrac": 0.0002,
+     "minAspect": 0.12,
+     "minFill": 0.1
+    },
+    "regions": [
+     {
+      "id": "gun-by-name",
+      "kind": "match",
+      "rect": [
+       0.6,
+       0.815,
+       0.33,
+       0.047
+      ],
+      "acceptTop": 0.9,
+      "minHits": 3,
+      "match": {
+       "templates": [
+        {
+         "item": "assault_rifles.m4",
+         "actions": [
+          "demo-mw4-mnk-1"
+         ],
+         "label": "M4"
+        },
+        {
+         "item": "smgs.vel_46",
+         "actions": [
+          "demo-mw4-mnk-2"
+         ],
+         "label": "VEL 46"
+        },
+        {
+         "item": "pistols.sang_9mm",
+         "actions": [
+          "demo-mw4-mnk-3"
+         ],
+         "label": "SANG 9mm"
+        }
+       ]
+      }
+     }
+    ],
+    "reject": {},
+    "target": {
+     "preset": "red"
+    },
+    "tracking": {
+     "lockBonus": 0.25,
+     "lostAfterMs": 350,
+     "matchRadius": 0.12,
+     "minConfidence": 0.3,
+     "minHits": 2,
+     "staticAfterS": 3,
+     "staticEps": 0.0025
+    }
+   },
+   "game": "Call of Duty: Modern Warfare 4",
+   "gamePack": {
+    "id": "cod-mw4",
+    "version": 1
+   },
+   "gunMemory": {
+    "slotKeys": {
+     "on": true,
+     "keys": [
+      {
+       "code": "key:1",
+       "act": "select",
+       "slot": 0
+      },
+      {
+       "code": "key:2",
+       "act": "select",
+       "slot": 1
+      }
+     ]
+    }
+   },
+   "gameSettings": {
+    "ads": 1,
+    "curve": "standard",
+    "deadzone": 10,
+    "deadzoneMax": 100,
+    "form": "cod-mw4",
+    "pad": {
+     "ads": 1,
+     "aimAssist": "off",
+     "binds": {
+      "swap": "north"
+     },
+     "curve": "standard",
+     "dzMax": 100,
+     "dzMin": 10,
+     "fov": 120,
+     "hs": 4,
+     "vs": 4
+    },
+    "playerFov": 120,
+    "playerSens": 4,
+    "playerSensY": 4,
+    "requiredSet": {
+     "at": "2026-12-22",
+     "fp": "67cfe33e"
+    },
+    "sensX": 4,
+    "sensY": 4,
+    "v": 2
+   }
+  }
+ },
+ "profileOrder": [
+  "demo-warzone",
+  "demo-fortnite",
+  "demo-nba",
+  "demo-apex",
+  "demo-siege",
+  "demo-mw4-mnk"
+ ],
+ "activeId": "demo-warzone",
+ "padIdent": "054c:0ce6:demo",
+ "mnk": {
+  "devices": {
+   "ok": true,
+   "data": [
+    {
+     "ident": "usb0",
+     "name": "G502 HERO Gaming Mouse",
+     "kind": "mouse",
+     "role": "mouse",
+     "effectiveRole": "mouse",
+     "vendorId": "046d",
+     "productId": "c08b",
+     "connected": true,
+     "opened": true,
+     "suppressed": false,
+     "suppressedReason": null,
+     "reports": 0
+    },
+    {
+     "ident": "usb1",
+     "name": "G213 Prodigy Gaming Keyboard",
+     "kind": "keyboard",
+     "role": "keyboard",
+     "effectiveRole": "keyboard",
+     "vendorId": "046d",
+     "productId": "c336",
+     "connected": true,
+     "opened": true,
+     "suppressed": false,
+     "suppressedReason": null,
+     "reports": 0
+    }
+   ]
+  },
+  "activeId": "demo-mw4-mnk",
+  "mouseIdent": "usb0",
+  "kbdIdent": "usb1"
+ }
+}

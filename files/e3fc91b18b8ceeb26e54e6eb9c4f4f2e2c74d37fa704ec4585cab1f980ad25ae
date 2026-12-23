@@ -1,0 +1,358 @@
+/* zs-home.css - HOME and getting around: HOME, the menus, Configs, General,
+   the gun page (the app polish, area H, 2026-12-22). Loaded by phone.html
+   after zs-fixes.css; the shared kit and every other room's rules live in
+   their own sheets, and STYLE v1's pieces (.zp-*) in zs-polish.css.
+
+   ONE SECTION FOR EACH CHANGE, under its own heading, and nothing outside a
+   section: a change (H-04, H-05 ...) is one commit, and taking one back must
+   not touch the next one. Colours and radii are the kit's tokens (--zk-*). */
+
+/* == 1. a screen's title ================================================= */
+/* H-04: one small line under the title says what the settings count for:
+   "Settings for this config" on the config menu, "For every config" on
+   Global Settings. Title and line together are lower than the 44 px keys
+   beside them, so the header keeps its height. */
+html body .panel > .phead > .ptitle > .zh-scope {
+  font-size: 12px; line-height: 15px; font-weight: 500; color: var(--zk-dim);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+html body .panel > .phead > .ptitle > .zh-scope[hidden] { display: none; }
+html body #editor > .phead > .ptitle, html body .panel > .phead > .ptitle.has-scope { padding-bottom: 5px; }
+html body .panel > .phead > .ptitle.has-scope.has-pic {
+  display: grid; grid-template-columns: 30px minmax(0, auto); column-gap: 8px; text-align: left;
+}
+html body .panel > .phead > .ptitle.has-scope.has-pic > .dtpic { grid-row: 1 / span 2; align-self: center; }
+
+/* == 2. HOME ============================================================= */
+/* H-05: no config yet. The first one is made where Settings will be. */
+html body .hs-artfoot > #hsfirst, html body .hs-artfoot > #hsput { width: 100%; margin: 0; }
+/* H-19: THE EXO'S CARD HAS ONE COLOUR, its state: green Connected, amber
+   offline or in Pass-through Mode. The console, what you play with and the
+   app's link are plain words (they were violet, grey and spaced capitals). */
+html body .hs-link .lk .hd-state, html body .hs-link .lk .hd-meta { font-size: 13.5px; letter-spacing: 0; }
+html body .hs-link .lk .hd-mode:not(.nav) { color: var(--zk-text); font-weight: 600; }
+html body .hs-link .lk .hd-inp { color: var(--zk-text); font-weight: 500; }
+html body .hs-link .lk .hd-via { font-size: 12px; font-weight: 500; line-height: 1.35; letter-spacing: 0; text-transform: none; color: var(--zk-dim); }
+
+/* H-29: THE WEAPON CARD'S STATUS LINE is one line that is never cut in half:
+   the scripts first, then where you are (In match). What does not fit beside
+   the first part falls to a second line that is not shown. */
+html body .hs-gun .gst { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+html body .hs-gun.is-ok .gst { display: flex; flex-wrap: wrap; height: 1.35em; }
+html body .hs-gun.is-ok .gsa { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+html body .hs-gun.is-ok .gsb { white-space: pre; }
+
+/* H-30: HOME'S SMALL LABELS in normal letters (they were spaced capitals):
+   the weapon card's name and the name under each pressed button */
+html body .hs-gun .gl { font-size: 12.5px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--zk-dim); }
+html body .hs-key .kn { font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--zk-text); }
+
+/* H-43: A SMALL PHONE, OR LARGE TEXT ON A NORMAL ONE. Everything on HOME used
+   to shrink together, so the config's name lost its lower half and the
+   Assistant's row was cut off the EXO's card. Only the picture gives height
+   now, and what still does not fit scrolls. (Pass-through Mode writes on the
+   picture, so there it keeps its old height.) */
+html body #home:has(> .hs-art) { overflow-y: auto; }
+html body #home:has(> .hs-art) > * { flex-shrink: 0; }
+html body #home:has(> .hs-art) > .hs-art { flex-shrink: 1; min-height: 96px; }
+html body #home:has(> .hs-art) > .hs-art.navon { min-height: var(--zh-cover, 178px); }
+/* (part 3) The smallest phone (an iPhone SE with Display Zoom), and large
+   text on the next one: 28 px of the Assistant's row were still under the
+   edge. The line that names the game goes there: its picture says it (a
+   config without one keeps the line, and so does the sentence before the
+   first config). */
+@media (max-height: 600px) {
+  html body:not(.zs-short) #home:has(> .hs-art > .art > img):has(> .hs-art > .hs-artfoot > :is(#hscog, #hsput)) > .hs-name + .hs-sub:not(.hs-warn, .hs-tourn) { display: none; }
+  html body:not(.zs-short) #home:has(> .hs-art > .art > img):has(> .hs-art > .hs-artfoot > :is(#hscog, #hsput)) > .hs-name:has(+ .hs-sub:not(.hs-warn, .hs-tourn)) { padding-bottom: 6px; }
+  html body:not(.zs-short) #home:has(> .hs-art) > .hs-link { margin: 8px 0; }
+}
+@media (max-height: 700px) {
+  html body.a11y-text:not(.zs-short) #home:has(> .hs-art > .art > img):has(> .hs-art > .hs-artfoot > :is(#hscog, #hsput)) > .hs-name + .hs-sub:not(.hs-warn, .hs-tourn) { display: none; }
+  html body.a11y-text:not(.zs-short) #home:has(> .hs-art > .art > img):has(> .hs-art > .hs-artfoot > :is(#hscog, #hsput)) > .hs-name:has(+ .hs-sub:not(.hs-warn, .hs-tourn)) { padding-bottom: 6px; }
+}
+/* (part 2) The soft light behind HOME (zs-fixes.css, zsAmbB) drifts, and it
+   reached up to 40 px below HOME's edge. HOME cut that off before; since it
+   may scroll, every phone could scroll it a little way into nothing. The
+   light ends inside HOME now, wherever it drifts (test-home counts it). */
+html body #home::after { bottom: 4%; height: 54%; }
+html body.zs-short #home::after { bottom: 14%; height: 46%; }
+
+/* H-44: THE GUN'S NAME COMES FIRST: a small picture that does not fit beside
+   it leaves the card (it pushed "AK-27" down to "A..."). On a phone held
+   sideways the banner is narrower, so the words fit. Modern Warfare 4's and
+   Black Ops II's pictures come on black: only the gun shows, not the box. */
+html body .hs-gun .gnrow:has(.gn-pic) { flex-wrap: wrap; align-content: flex-start; height: 24px; overflow: hidden; }
+html body .hs-gun .gnrow:has(.gn-pic) > .gn { max-width: 100%; line-height: 24px; }
+html body.zs-short .hs-gun .gi { width: 64px !important; flex-basis: 64px !important; }
+html body .hs-gun .gn-pic[src*="/mw4_"], html body .hs-gun .gn-pic[src*="/bo2_"] { mix-blend-mode: lighten; filter: none; }
+/* H-72: with no gun to name, the card's big line is a sentence ("Weapon
+   detection unavailable"). It lost its end; it takes a second line now. */
+html body .hs-gun:not(.is-ok, .hs-ag) .gn { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+html body .hs-gun .gn-pic { border-radius: 5px; }   /* Fortnite's stand on their rarity's colour */
+
+/* H-50: HOME ON A PHONE HELD SIDEWAYS. The picture stands beside the EXO's
+   card, so all of HOME is there without scrolling (the EXO's card and the
+   Assistant were below the edge). With a restart card on it, or on a glass
+   narrower than two cards, it stays the one column that scrolls. */
+@media (min-width: 640px) {
+  html body.zs-wide.zs-short #home:has(> .hs-art):not(:has(> .hl-card, > .hl-warn)) {
+    /* (part 2) never the top: HOME lies under the see-through top bar and
+       its padding-top (zs-fixes.css, --zs-abh) keeps the content below it */
+    display: grid; column-gap: 14px; padding-bottom: 8px;
+    padding-left: max(18px, calc((100% - 880px) / 2)); padding-right: max(18px, calc((100% - 880px) / 2));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr;
+  }
+  html body.zs-wide.zs-short #home:has(> .hs-art) > * { grid-column: 1; }
+  html body.zs-wide.zs-short #home:has(> .hs-art):not(:has(> .hl-card, > .hl-warn)) > .hs-art { grid-row: 6; height: auto; min-height: 112px; }
+  /* (part 3) the words of Pass-through Mode stand on the picture: it keeps the
+     height they need, and what does not fit scrolls */
+  html body.zs-wide.zs-short #home:has(> .hs-art):not(:has(> .hl-card, > .hl-warn)) > .hs-art.navon { min-height: var(--zh-cover, 178px); }
+  html body.zs-wide.zs-short #home:has(> .hs-art):not(:has(> .hl-card, > .hl-warn)) > .hs-link { grid-column: 2; grid-row: 1 / span 6; align-self: center; margin: 0; }
+  /* H-73: "Set your in-game settings" stands over the EXO's card: over the
+     picture it pushed the config's name out of sight */
+  html body.zs-wide.zs-short #home:has(> .hs-art):not(:has(> .hl-card, > .hl-warn)) > .hs-req { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; }
+  html body.zs-wide.zs-short #home:has(> .hs-art):not(:has(> .hl-card, > .hl-warn)) > .hs-req ~ .hs-link { grid-row: 3 / span 4; }
+}
+html body.zs-short .hfoot > .hs-gun { flex: 0 1 300px; }
+/* (part 4) General began with a picture as high as the whole screen */
+html body.zs-short .ovban.photo .ovban-pic { aspect-ratio: auto; height: 130px; }
+/* the slim bar has no room above the title: the Demo sign stood on the words,
+   so it stands beside them there */
+html body.zs-short .zs-demo-badge { left: 25%; }
+/* two narrow cards: the Wi-Fi badge stood 2 px over its own ring. The same
+   three sizes it has on a small phone (core-wifi.js) */
+@media (max-width: 760px) {
+  html body.zs-wide.zs-short .hs-link .hd-wifi { gap: 3px; padding: 3px 5px 3px 4px; }
+  html body.zs-wide.zs-short .hs-link .hd-wifi .zw-cv2 { display: none; }
+  html body.zs-wide.zs-short .hs-link .hd-name .hd-nm { font-size: 14px; }
+}
+
+/* H-62: TWO CONTROLLERS: the count on their picture could not be read, its
+   number had the colour of its own circle. On the pill's green now, 12 px */
+html body .devpills .dp .dpn { right: -6px; top: -6px; min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; border-radius: 10px;
+  background: var(--st-ok); color: var(--ink-on-bright); font-size: 12px; font-weight: 700; line-height: 20px; }
+
+/* == 3. the More menu ==================================================== */
+/* H-12: one card, a row each (.zp-row); the old separate-card look of .mrow
+   stays for the owner's developer row only */
+html body .zp-rows > .zp-row.mrow { margin: 0; padding: 10px 14px; border-radius: 0; background: none; border-width: 0; }
+html body .zp-rows > .zp-row.mrow + .zp-row.mrow { border-top: 1px solid var(--zk-line); }
+html body .zp-rows > .zp-row.mrow:active, html body .zp-rows > .zp-row.mrow.zs-pressing { background: var(--zk-card3); }
+html body .zp-rows > .zp-row.mrow .zp-ico > .art { width: 44px; height: 44px; border-radius: 12px; }
+html body .zp-rows > .zp-row.mrow .zp-ico > img.ico3d { width: 26px; height: 26px; }
+
+/* == 4. the config menu ================================================== */
+/* H-35: a big door's name keeps the tails of its letters ("Mappings" lost
+   the lower half of its p and g: the line was lower than the letters) */
+html body #edmenu.edsimple > .item .lab { line-height: 1.35; }
+
+/* == 5. Configs ========================================================== */
+/* H-05: an EXO that holds no config: one picture, one sentence, one key */
+html body #dbody .zh-empty { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 56px 16px 24px; text-align: center; }
+html body #dbody .zh-empty > img { width: 96px; height: 96px; object-fit: contain; }
+html body #dbody .zh-empty > p { margin: 0; max-width: 280px; font-size: 16px; line-height: 1.45; color: var(--zk-text); }
+html body #dbody .zh-empty > .btn { width: 100%; max-width: 320px; margin: 0; }
+/* H-10: each row says what a tap does (Play), its settings key has its name,
+   and the heading carries the "?" and Reorder on one line */
+html body #dbody .zh-cfgh { gap: 0 6px; margin: 18px 0 8px; }
+/* H-42: the page starts at the same height as every other page */
+html body #dbody > .zh-cfgh:first-child { margin-top: 2px; }
+html body #dbody .zh-cfgh > .zp-h { flex: 0 1 auto; }
+html body #dbody .zh-cfgh > .qhrow { order: 1; }
+/* H-70: on one line with its heading: the words of both stand on it (the
+   heading does since the shared kit's own rule, Reorder hung 18 px lower) */
+html body #dbody .zh-cfgh > .btn { order: 2; flex: none; align-self: baseline; width: auto; min-height: 48px; margin: 0 -8px 0 auto; padding: 0 8px; }
+html body #dbody .zh-cfgh > .qhfold { order: 3; }
+html body .cfgrow .zh-play, html body .cfgrow .zh-now { display: inline-flex; align-items: center; align-self: flex-start; gap: 6px; margin-top: 6px;
+  font-size: 13.5px; font-weight: 650; line-height: 1; letter-spacing: 0; }
+html body .cfgrow .zh-play { height: 28px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--zk-line); background: var(--zk-card3); color: var(--zk-text); }
+html body .cfgrow .zh-now { min-height: 20px; color: var(--live-ink, #56d364); }
+html body .cfgrow .ib { position: relative; flex: none; width: 48px; height: 48px; margin: 0; padding: 0; border-radius: 12px; }
+html body .cfgrow .ib.zh-set { width: 64px; height: 56px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--zk-text); }
+html body .cfgrow .ib.zh-set::after { content: ""; position: absolute; inset: -6px 0; }
+html body .cfgrow .ib.zh-set > .cw { font-size: 12px; font-weight: 550; line-height: 1; letter-spacing: 0; }
+html body .cfgrow .ib.zh-set > img, html body .cfgrow .ib.zh-set > svg { width: 20px; height: 20px; }
+html body .cfgrow .ib:active, html body .cfgrow .ib.zs-pressing { background: var(--zk-card3); color: var(--zk-text); }
+html body.a11y-contrast .cfgrow .zh-play { border-color: var(--zk-text); }
+/* H-11: the list is one calm card: hairlines between rows, no colour bar down
+   the left, the playing one tinted; the key above it is the page's one main
+   button. H-33: the rows are the shared .zp-row (they were .cfg cards and
+   kept a rounded frame each inside the card), and the key, the search and
+   the list stand 12 px apart */
+html body #dbody .zh-cfgs { margin: 0; }
+html body #dbody .zh-cfgs > .cfgrow { min-height: 84px; padding: 12px 8px 12px 12px; }
+html body #dbody .zh-cfgs > .cfgrow[hidden], html body #dbody > .cfgnone[hidden],
+html body #dbody .zh-cfgs:not(:has(> .cfgrow:not([hidden]))) { display: none; }
+html body #dbody .zh-cfgs > .cfgrow[aria-current="true"] { background: var(--zp-on, #1f3350); }
+html body .cfgrow > .art { border-radius: 10px; }
+html body .cfgrow.clocked > .art { filter: grayscale(1); opacity: .6; }
+html body .cfgrow > .cn { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+html body .cfgrow > .cn > .name { font-size: 16px; font-weight: 650; line-height: 1.25; letter-spacing: 0; color: var(--zk-text);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+html body .cfgrow > .cn > .cpf { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 13.5px; color: var(--zk-dim); }
+html body.a11y-big #dbody .zh-cfgs > .cfgrow { min-height: 96px; }
+html body.a11y-big .cfgrow > .art { width: 128px !important; height: 60px !important; }
+html body.a11y-contrast #dbody .zh-cfgs > .cfgrow + .cfgrow { border-top-color: var(--zk-text); }
+html body.a11y-contrast #dbody .zh-cfgs > .cfgrow[aria-current="true"] { background: var(--zk-card2); }
+/* H-68: A NARROW LIST: a small phone, or large text on any phone. The picture
+   gives way to the name (with large controls 50 px were left for it on a small
+   phone, so "Warzone" broke in the middle), and while you sort, where two keys
+   stand in the row, it leaves altogether. */
+html body #dbody .zh-cfgs { container: zhcfgs / inline-size; }
+html body .cfgrow:has(.ib + .ib) > .art { width: 84px !important; height: 44px !important; }
+@container zhcfgs (max-width: 318px) {
+  html body .cfgrow > .art, html body.a11y-big .cfgrow > .art { width: 72px !important; height: 40px !important; }
+  html body .cfgrow .zh-now { white-space: nowrap; }
+  html body .cfgrow:has(.ib + .ib) > .art { display: none; }
+}
+/* H-34: no coloured stripe under a config's picture, here or in More: it
+   repeated the light's colour, which no list needs */
+html body .cfgrow > .art::after, html body .zp-ico > .art::after { display: none; }
+html body .cfgrow > span.art.fit, html body .zp-ico > span.art.fit { box-sizing: border-box; border-bottom: 0; }
+html body #dbody > #newcfg { margin: 4px 0 12px; }
+html body #dbody > .cfgfind { margin: 0 0 12px; }
+
+/* H-69: the two keys that move a config wear the app's own arrow, turned up
+   and down (they were typed characters) */
+html body .cfgrow .ib > .zp-go { background: var(--zk-text); }
+html body .cfgrow .ib > .zh-up { transform: rotate(-90deg); }
+html body .cfgrow .ib > .zh-down { transform: rotate(90deg); }
+
+/* H-63: NOTHING UNDER 12 PX on HOME and General (STYLE): the four keys under
+   the light, "Native M&K", and the words on the Pass-through cover */
+html body .ovid .ovact { padding: 0 2px; font-size: 12px; }
+html body .nk-badge, html body .hs-navcover .nc-or, html body .hs-navcover .hd-tcap, html body .hs-nav .nvt { font-size: 12px; }
+
+/* == 6. General ========================================================== */
+/* H-61: THE THREE VALUES WITH ARROWS (light colour, brightness, update rate)
+   line up: one width, the arrows under each other, each name above its row.
+   They stood at three different places, Brightness was named below its row,
+   and a stray thin line lay under the update rate. */
+html body .smcar:is(.ovcol, .ovbr, .ovrate) > .arr { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px;
+  padding: 0; color: var(--zk-accent); }
+html body .smcar:is(.ovcol, .ovbr, .ovrate) > .arr > .zp-go { background: currentColor; }
+html body .smcar:is(.ovcol, .ovbr, .ovrate) > .arr[data-d="-1"] > .zp-go { transform: scaleX(-1); }
+html body :is(#ov-idcard, .ovexo-br, #ov-ratecard) > .smcar { box-sizing: border-box; width: 264px; max-width: 100%; margin: 0 auto;
+  justify-content: space-between; gap: 4px; }
+html body #ov-idcard > .smcar, html body .ovexo-br > .smcar { padding-top: 4px; }
+html body .ovexo-br > .smcar > .smval { flex: 1 1 auto; min-width: 0; }
+html body #ov-ratecar > .fld { box-shadow: none; }
+html body #ov-ratecar .seg2 > button.on { flex: 1 1 auto; min-width: 0; }
+html body #ov-idcard :is(.ovexo-lab, .ovexo-cap) { margin: 10px 0 0; font-size: 13.5px; font-weight: 600; line-height: 1.3; color: var(--zk-dim); }
+html body.a11y-big .smcar:is(.ovcol, .ovbr, .ovrate) > .arr { width: 56px; height: 56px; }
+html body.a11y-big :is(#ov-idcard, .ovexo-br, #ov-ratecard) > .smcar { width: 288px; }
+
+/* H-16: "Game support: early" with its "?", one quiet line under the picture */
+html body .zp-head.zh-gs { margin: 2px 2px 4px; min-height: 40px; }
+html body .zp-head.zh-gs > .zp-h { flex: 0 1 auto; font-size: 13.5px; font-weight: 500; color: var(--zk-dim); }
+/* H-23: which update rate is the right one, on a line of its own */
+html body #rate-sub { font-size: 13.5px; }
+html body #rate-sub .rate-best { display: block; margin-top: 2px; color: var(--zk-text, var(--text)); }
+
+/* H-32: Console connection: one list, and one line about what to plug in */
+html body .ovpanel > .zp-head { margin-top: 4px; }
+html body .ovpanel > .zh-playline { margin: 0 2px 12px; font-size: 15px; line-height: 1.5; color: var(--zk-text); }
+
+/* H-38: "What you play with" has four answers. Side by side on a phone
+   "Auto · Controller" stood against its own frame: two rows of two */
+@media (max-width: 700px) {
+  html body #ov-conn .inputseg { display: grid; grid-template-columns: 1fr 1fr; }
+  html body #ov-conn .inputseg > button { min-width: 0; }
+}
+
+/* H-39: Native Mouse & Keyboard: a row, not a card in the card */
+html body .nk-row { display: flex; align-items: center; gap: 10px; }
+html body #ov-conn .nk-row { margin-top: 14px; padding-top: 6px; border-top: 1px solid var(--zk-line); }
+html body .nk-row > .nk-opt { flex: 1 1 auto; min-width: 0; width: auto; min-height: 56px; margin: 0; padding: 6px 0;
+  border: 0; border-radius: 0; background: none; justify-content: center; }
+html body .nk-row > .qhrow { flex: none; margin: 0; }
+html body .nk-row .nk-optt { font-size: 16px; font-weight: 650; }
+html body .nk-row .nk-opts { font-size: 13.5px; color: var(--zk-dim); }
+
+/* == 7. the EXO's and the plugged-in devices' sheets ===================== */
+/* H-37: the rows of "Your EXO" line up: the ones filled in later (Plugged in,
+   the last press) stood 2 px further out, and two kinds of line lay between */
+html body .zh-exo > .stat, html body .zh-exo > #bs-devs > .stat, html body .zh-exo > #bs-input > .stat {
+  padding: 12px 16px; border-top: 1px solid var(--zk-line); box-shadow: none; }
+html body .zh-exo > .stat:first-child { border-top: 0; }
+/* H-22: what is plugged in: one card, a row for each (they were cards) */
+html body .zh-devs > .devcard { margin: 0; padding: 12px 14px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+html body .zh-devs > .devcard + .devcard { border-top: 1px solid var(--zk-line); }
+html body .zh-devs > .devcard .lab { font-size: 16px; font-weight: 650; }
+html body .zh-devs > .devcard .hint { font-size: 13.5px; color: var(--zk-dim); }
+
+/* == 8. phones on their side, large text ================================= */
+/* H-67: LARGE CONTROLS REACH THESE SCREENS TOO. "Bigger touch targets" left
+   their own keys as they were: HOME's Settings was 42 px high, the three dots
+   46, General's camera and colour 44, the two arrows of Reorder 48. 48 px for
+   everybody now, 56 with large controls (STYLE v1). The words over the picture
+   in Pass-through Mode keep clear of the taller Settings key. */
+html body .hs-artfoot > .hs-cog { min-height: 48px; font-size: 15px; font-weight: 700; }
+html body .appbar #cog.cogbtn::after { inset: -6px; }   /* counted from inside the key's 1 px border */
+html body .ovban-photo, html body .ovcol .ovsw { width: 48px; height: 48px; }
+html body.a11y-big .hs-artfoot > .hs-cog { min-height: 56px; font-size: 16px; }
+html body.a11y-big .appbar #cog.cogbtn { width: 46px; height: 46px; min-width: 46px; min-height: 46px; }
+html body.a11y-big .ovban-photo, html body.a11y-big .ovcol .ovsw, html body.a11y-big .cfgrow .ib:not(.zh-set) { width: 56px; height: 56px; }
+html body.a11y-big .ovid .ovact { height: 62px; }
+html body.a11y-big .gf-pb { min-height: 60px; }
+html body.a11y-big .hs-navcover .nc-off { min-height: 56px; }
+/* H-74: THE LAST KEYS UNDER 48 PX HERE, as my pictures measured them: the
+   yellow in-game settings strip, "Gun training" and the cross in the search
+   field were 44 px, the Wi-Fi light's own area 43, the DPI box 46. */
+html body .hs-req, html body .hs-link .hd-wifi-hit, html body .gfl-sum, html body #ov-dpi-val { min-height: 48px; }
+html body .cfgfind .cfgfind-x { width: 48px; height: 48px; right: 0; }
+html body .cfgfind input.txt { padding-right: 50px; }
+html body.a11y-big .hs-req, html body.a11y-big .hs-link .hd-wifi-hit, html body.a11y-big .gfl-sum,
+html body.a11y-big #ov-dpi-val, html body.a11y-big .cfgfind input.txt, html body.a11y-big .cfgrow .ib.zh-set { min-height: 56px; }
+html body.a11y-big .hs-navcover { padding-bottom: 74px; }
+@container hsart (max-height: 250px) {
+  html body .hs-navcover { padding-bottom: 68px; }
+  html body.a11y-big .hs-navcover { padding-bottom: 78px; }
+}
+html body.a11y-big { --zh-cover: 196px; }
+
+/* H-73: PASS-THROUGH MODE ON A SHORT PICTURE. Its big words took two lines:
+   the first was cut off, and "or press Alt + ..." lay under Settings. One
+   line now, and the keys only where there is room for them (Global Settings
+   names them too). The strip above it keeps its last word on a second line. */
+@container hsart (max-height: 250px) {
+  html body .hs-navcover { padding-left: 10px; padding-right: 10px; }
+  html body .hs-navcover .nc-title { font-size: clamp(14px, 5.6cqi, 20px); line-height: 1.2; letter-spacing: 0; white-space: nowrap; }
+  html body .hs-navcover .nc-act { gap: 6px; }
+  html body .hs-navcover .nc-off { min-height: 48px; }
+  /* (part 2) when turning it off fails, the reason needs the room: the title,
+     the small line and the keys step back for it */
+  html body .hs-navcover:has(.nc-err) :is(.nc-title, .nc-sub, .nc-keys) { display: none; }
+}
+@container hsart (max-height: 222px) {
+  html body .hs-navcover .nc-keys { display: none; }
+}
+@media (max-width: 350px), (max-height: 500px) {
+  html body .hs-req .hs-req-t { white-space: normal; line-height: 1.25; }
+}
+
+/* L-41: PASS-THROUGH MODE WHERE THE SCREEN IS SHORT (a small phone, any phone
+   on its side), as the pictures of H-73 showed it. The yellow in-game settings
+   strip belongs to the config, and the config is paused: it steps back and
+   returns with it, so the EXO's card is whole again. On its side the config's
+   name lost its lower half (a grid row that may shrink), and the line that
+   names the game goes there, as on the smallest phone. */
+@media (max-height: 600px) {
+  html body #home:has(> .hs-art.navon) > .hs-req { display: none; }
+}
+@media (min-width: 640px) {
+  html body.zs-wide.zs-short #home:has(> .hs-art.navon):not(:has(> .hl-card, > .hl-warn)) { grid-template-rows: repeat(5, max-content) 1fr; }
+  html body.zs-wide.zs-short #home:has(> .hs-art.navon) > .hs-name + .hs-sub:not(.hs-warn, .hs-tourn) { display: none; }
+  html body.zs-wide.zs-short #home:has(> .hs-art.navon) > .hs-name:has(+ .hs-sub:not(.hs-warn, .hs-tourn)) { padding-bottom: 6px; }
+}
+/* why turning it off failed: 8 above, the key (48), 6 between, three lines (67),
+   then Settings and its room (68): the picture grows to 200 for that, 218 with
+   large controls */
+@container hsart (max-height: 250px) {
+  html body .hs-navcover .nc-err { padding: 6px 10px; line-height: 1.35; }
+}
+html body #home > .hs-art.navon:has(.nc-err) { --zh-cover: 200px; }
+html body.a11y-big #home > .hs-art.navon:has(.nc-err) { --zh-cover: 218px; }
+
+/* == end ================================================================= */

@@ -1,0 +1,165 @@
+/* zs-setup.css - the first run and everything around it: Set up a game, "You're
+   set up", Global Settings, updates, errors, empty and offline screens (the
+   app polish, area S, 2026-12-22). Loaded by phone.html after zs-home.css;
+   STYLE v1's pieces (.zp-*, button ranks) live in zs-polish.css. The connect
+   screens are in zs-brand.css section 7c (they stand before the app loads).
+
+   ONE SECTION FOR EACH CHANGE, under its own ID: a change is one commit, and
+   taking one back must not touch the next one. Colours and radii are the
+   kit's tokens (--zk-*, --zp-*). */
+
+/* == S-20: Set up a game =================================================== */
+/* The bar with the button to press. It stays at the bottom edge of the page,
+   under the thumb, while the answers above it scroll. (26 px is the page's own
+   space over the device bar, --dvb-h; the shadow covers what is left of it.) */
+html body .wz-foot { display: flex; align-items: center; gap: 8px; margin: 14px -18px 0; padding: 10px 18px 12px; }
+html body .wz-foot.stay { position: sticky; bottom: -26px; z-index: 5; margin-bottom: -26px;
+  background: linear-gradient(to bottom, transparent, var(--zk-ground) 14px); box-shadow: 0 8px 0 var(--zk-ground); }
+html body .wz-foot > .btn { margin: 0; }
+html body .wz-foot > .btn.primary { flex: 1 1 auto; width: auto; }
+html body .wz-foot > .btn.ghost { flex: none; width: auto; min-width: 88px; padding-left: 14px; padding-right: 14px; }
+/* "Change" beside the console the wizard filled in by itself */
+html body .wz-chg { margin: -6px 0 -6px 10px; min-height: 48px; min-width: 48px; padding: 6px 12px; border: 0; border-radius: 12px; background: none;
+  color: var(--zp-quiet); font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+html body .wz-chg:active { background: color-mix(in srgb, var(--zk-text) 8%, transparent); }
+html body .wz-chg:focus-visible { outline: 2px solid var(--zk-accent); outline-offset: -2px; }
+/* whose keys to copy: the other configs, each a key of its own */
+html body .wz-layhead { margin: 16px 0 6px; }
+html body .wz-laylist { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 14px 14px; }
+html body .wz-laylist > .btn { width: auto; min-height: 48px; margin: 0; }
+html body.a11y-contrast .wz-foot.stay { background: var(--zk-ground); border-top: 1px solid var(--zk-text); }
+
+/* == S-22: one question on each step ======================================= */
+html body .wz-ask { margin: 0 0 6px; }
+html body .zp-head.wz-ask > .zp-h { font-size: 20px; }
+/* the question gets the focus so a screen reader reads it; nothing to press, so no ring */
+html body .wz-ask > .zp-h:focus-visible { outline: none; box-shadow: none; }
+html body .wz-line { margin: -4px 0 12px; font-size: 14.5px; line-height: 1.4; color: var(--zk-dim); }
+html body.a11y-contrast .wz-line { color: var(--zk-text); }
+
+/* == S-23: "You're set up" ================================================= */
+/* done is green on every page; a config's pages turn --green into the app's
+   blue (phone.html, #dbody.zkaim), which is right for "chosen", not for "done" */
+html body .rd-hero, html body .rd-step { --green: #3fb950; }
+html body .zp-head.rd-hero { align-items: flex-start; gap: 0 12px; margin: 2px 0 16px; }
+html body .rd-hero > .rd-ok { flex: none; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--green) 20%, var(--zk-card2)); color: var(--green); }
+html body .zp-head.rd-hero > .zp-h { flex: 1 1 0; font-size: 20px; }
+html body .zp-head.rd-hero > .qhrow { margin: 8px 8px 0 0; }
+html body .rd-hero > .zp-h > .rd-hs { display: block; margin-top: 4px; font-size: 14.5px; font-weight: 450; line-height: 1.4; color: var(--zk-dim); }
+/* a step's number, and the tick it turns into */
+html body .zp-ico.rd-n { background: none; border: 2px solid var(--zk-dim); border-radius: 50%; width: 32px; height: 32px; margin: 0 6px;
+  box-sizing: border-box; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+html body .rd-step.done > .rd-n { border-color: transparent; background: color-mix(in srgb, var(--green) 20%, var(--zk-card2)); color: var(--green); }
+/* only the step to do next is lit */
+html body .rd-step.next { background: var(--zp-on); }
+html body .rd-step.next > .rd-n { border-color: var(--zk-accent); background: var(--zk-accent); color: var(--zk-ink); }
+html body .rd-step.next > .zp-txt > em { color: color-mix(in srgb, var(--zk-text) 82%, var(--zp-on)); }
+/* what to set in the game, under its step */
+html body .rd-list { padding: 2px 16px 12px 70px; font-size: 14.5px; }
+html body .rd-list .stat { padding: 7px 0; }
+html body.a11y-contrast .rd-hero .rd-hs { color: var(--zk-text); }
+
+/* == S-26: Global Settings, Your EXO ======================================= */
+/* the EXO at a glance: its picture, its name, does it answer, which version */
+html body .gdev { --green: #3fb950; display: flex; align-items: center; gap: 14px; margin: 0 0 12px; padding: 12px 14px; min-height: 0;
+  background: var(--zk-card); border: 1px solid var(--zk-line); border-radius: var(--zp-r-card); box-shadow: none; }
+html body .gdev .gdpic { flex: none; width: 60px; height: 60px; padding: 0; overflow: hidden; border: 0; border-radius: 12px; background: none; }
+html body .gdev .gdpic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+html body .gdev .gdt { flex: 1 1 auto; min-width: 0; }
+html body .gdev .gdn { display: block; font-size: 17px; font-weight: 650; line-height: 1.25; color: var(--zk-text); overflow-wrap: anywhere; }
+html body .gdev .gds { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 3px; font-size: 14.5px; line-height: 1.4; color: var(--zk-dim);
+  font-variant-numeric: tabular-nums; }
+html body .gdev .gdlink { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; color: var(--zk-amber); }
+html body .gdev .gdlink::before { content: ""; width: 9px; height: 9px; border-radius: 50%; box-sizing: border-box; border: 2px solid currentColor; }
+html body .gdev .gdlink.on { color: var(--green); }
+html body .gdev .gdlink.on::before { background: currentColor; }
+html body.a11y-contrast .gdev .gds { color: var(--zk-text); }
+
+/* == S-29: a message that the EXO is gone brings Reconnect ================= */
+html body .toast button { min-height: 48px; min-width: 48px; margin: -6px -8px -6px 0; padding: 0 12px; font-size: 15px; font-weight: 700; border-radius: 12px; }
+html body.a11y-big .toast button { min-height: 56px; }
+
+/* == S-30: Pass-through ===================================================== */
+/* title, "?" behind it, the state in words at the right; the opened answer
+   goes under the whole line */
+html body #g-nav { padding: 12px 16px 14px; }
+html body .zp-head.gnavh { margin: 0; min-height: 36px; }
+html body .gnavh > .gnavs { order: 1; margin-left: auto; font-size: 15px; line-height: 1.3; color: var(--zk-dim); }
+html body .gnavh > .qhfold { order: 2; }
+html body #g-nav > .gnavd { margin: 4px 0 12px; font-size: 14.5px; line-height: 1.45; color: var(--zk-dim); }
+/* it is on: the one loud line, in the zone's yellow, with what it does */
+html body #g-nav > .ptlive { margin: 0 0 12px; padding: 12px 14px; border-radius: var(--zp-r-ctl); background: var(--nav-y, #e3b341); color: var(--nav-y-ink, #1a1200);
+  font-size: 15px; line-height: 1.4; }
+html body #g-nav > .ptlive > b { display: block; font-size: 16px; font-weight: 700; }
+html body #g-nav > .ptlive > .ptsub { display: block; color: inherit; font-size: 14.5px; }
+/* one row for each place: hairlines, no box in the box */
+html body #g-nav > .ptrows { display: block; margin: 0 -16px -14px; }
+html body .ptrows > .ptrow { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 0; border-top: 1px solid var(--zk-line); border-radius: 0;
+  background: none; box-shadow: none; }
+html body .ptrows > .ptrow.on { background: var(--zp-on); }
+html body .ptrow > .pthead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 32px; }
+html body .ptrow .ptname { margin-right: auto; font-size: 16px; font-weight: 650; line-height: 1.25; color: var(--zk-text); }
+html body .ptrow > .ptsub { margin-top: -4px; font-size: 13.5px; line-height: 1.4; color: var(--zk-dim); }
+html body .ptrow > .ptact { display: flex; gap: 8px; }
+html body .ptrow > .ptact > .btn { flex: 1 1 0; min-width: 0; margin: 0; min-height: 48px; padding-left: 8px; padding-right: 8px; }
+/* the shortcut as keys */
+html body .ptkeys { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+html body .ptkeys .hd-cap { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; }
+html body .ptkeys .hd-cap svg { display: block; width: auto; height: 30px; }
+html body .ptkeys .hd-tcap { padding: 0 8px; border: 1px solid var(--zk-line); border-radius: 7px; font-size: 14px; font-weight: 650; color: var(--zk-text); }
+html body .ptkeys.ptnone { font-size: 14px; color: var(--zk-dim); }
+html body .ptplus { margin: 0 2px; font-size: 13px; color: var(--zk-dim); }
+/* its switch belongs to the card: a hairline over it */
+html body #g-navarm { border-top: 1px solid var(--zk-line); }
+html body.a11y-big .ptrow > .ptact > .btn { min-height: 56px; }
+html body.a11y-contrast :is(.gnavh > .gnavs, #g-nav > .gnavd, .ptrow > .ptsub, .ptkeys.ptnone) { color: var(--zk-text); }
+
+/* == S-31: While you play: one card, a hairline between its switches ======== */
+html body #g-zen > .grp-card > div + div { border-top: 1px solid var(--zk-line); }
+
+/* == S-32: Your EXO is not connected: the button under it ================== */
+html body .gdev:has(> .btn) { flex-wrap: wrap; }
+html body .gdev > .btn { flex: 1 0 100%; margin: 0; }
+
+/* == S-33: asked first, in a sheet ========================================= */
+html body .g-ask { margin: 0 0 18px; font-size: 16px; line-height: 1.5; color: var(--zk-text); }
+
+/* == S-34: Help is a list ================================================== */
+html body a.zp-row { text-decoration: none; }
+html body .zp-rows > .fld { border: 0; }
+html body .g-maker { display: flex; align-items: center; gap: 12px; margin: 14px 4px 4px; font-size: 13.5px; line-height: 1.4; color: var(--zk-dim); }
+html body .g-maker > img { flex: none; display: block; }
+html body .g-maker b { font-weight: 650; color: var(--zk-text); }
+
+/* == S-35: Accessibility =================================================== */
+html body #g-eased-card { padding: 12px 16px 16px; }
+html body .g-ezsay { margin: 2px 0 14px; font-size: 15px; line-height: 1.45; color: var(--zk-dim); }
+html body #g-eased-card > .btn { margin: 0; }
+html body.a11y-contrast .g-ezsay { color: var(--zk-text); }
+
+/* == S-40: the EXO is away, said inside a screen: one strip that gets it back */
+html body .zs-gone { margin: 0 0 12px; text-align: left; }
+html body .zs-gone > .zs-goneact { flex: none; margin-left: auto; font-size: 15px; font-weight: 700; }
+html body.a11y-contrast .zs-gone > .zp-txt > em { color: var(--zk-text); }
+
+/* == S-41: How I move: the "?" behind the title ============================ */
+html body .zp-head.mv-head { margin: 0 0 4px; }
+html body .zp-head.mv-head > .mv-t { flex: 0 1 auto; margin: 0; }
+
+/* == S-53: the button in a short message ("Reconnect", "Undo") was 34 px high,
+   with 8 seconds to hit it ================================================== */
+html body .toast button { min-height: 48px; min-width: 64px; margin: -6px -12px -6px 0; padding: 0 12px; font-size: 15px; }
+html body.a11y-big .toast button { min-height: 56px; }
+
+/* == S-59: the line under each answer ====================================== */
+/* It says what the answer means, and it was 12 px grey. A hint's size and ink. */
+html body .tile.fam > :is(.wzsub, .wzsay) { font-size: 13.5px; line-height: 1.4; color: var(--zk-dim); }
+html body .tile.fam > .wzsub { font-weight: 550; }
+html body.a11y-contrast .tile.fam > :is(.wzsub, .wzsay) { color: var(--zk-text); }
+
+/* == S-60: Connected controllers, with nothing plugged in ================== */
+html body .pair-none { padding: 14px var(--sp-3, 14px); }
+html body .pair-none > b { display: block; font-size: 15.5px; font-weight: 650; }
+html body .pair-none > em { display: block; margin-top: 4px; font-style: normal; font-size: 13.5px; line-height: 1.4; color: var(--zk-dim); }
+html body.a11y-contrast .pair-none > em { color: var(--zk-text); }

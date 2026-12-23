@@ -1,0 +1,93 @@
+/* zs-dongle-exo.css - the dongle pages in the EXO app's dark look (owner
+ * 2026-10-23: "like the EXO in terms of its colour theme ... the same glow").
+ * Loaded LAST on dongle.html and calibrator.html, after zs-dongle-theme.css.
+ *
+ * S-46 (2026-12-22): the EXO app has ONE look now (docs/DESIGN.md "One
+ * look"): dark grey surfaces, a hairline, one flat blue, no glow but the
+ * device's own light. So the navy ground, the lit cards and the glowing
+ * button of October are gone and the colours are zs-dongle-theme.css's own,
+ * which are the EXO's numbers. NOT linked to the EXO's stylesheets (the
+ * dongle folder shares no file with it - tools/test-dongle-isolation.js).
+ *
+ * One theme only: dark (owner 2026-10-23, "don't make a light theme").
+ */
+:root{
+  --x-card:var(--zs-card);
+  --x-card-shadow:none;
+  --x-btn:var(--ion);
+  --x-btn-ink:var(--ion-ink);
+  --x-btn-glow:none;
+  --x-icon-glow:none;
+  --x-icon-bg:var(--zs-control);
+}
+body{background:var(--zs-page);}
+
+/* ── the hub (dongle.html) ───────────────────────────────────────────── */
+.card, .choice{background:var(--x-card); box-shadow:var(--x-card-shadow);}
+.choice{border-radius:16px; position:relative; overflow:hidden;}
+.choice:active{background:var(--zs-raised);}
+/* titles and labels in sentence case, the "?" in the app's violet */
+h2, .chip, .plab, .choice .eb{text-transform:none; letter-spacing:0;}
+h2{font-size:15px;}
+.chip{font-size:13px;}
+.qbtn{color:#cbb4ff; border-color:rgba(163,113,247,.62);}
+.qbtn[aria-expanded="true"]{color:#cbb4ff; border-color:#a371f7;}
+.choice .ic, .devhead .glyph{background:var(--x-icon-bg); box-shadow:var(--x-icon-glow);}
+.btn.primary{background:var(--x-btn); color:var(--x-btn-ink); border-color:transparent; box-shadow:var(--x-btn-glow);}
+.btn.primary:disabled{background:var(--zs-control); color:var(--faint); border-color:var(--line); box-shadow:none;}
+
+/* ── the calibrator (Bootstrap) ──────────────────────────────────────── */
+.card{--bs-card-bg:transparent;}
+.btn-primary{background:var(--x-btn) !important; color:var(--x-btn-ink) !important;
+  border-color:transparent !important; box-shadow:var(--x-btn-glow);}
+.btn-primary:disabled{background:var(--zs-control) !important; color:var(--faint) !important; box-shadow:none;}
+.navbar.bg-body-tertiary{background:var(--zs-page) !important;}
+
+/* the header logo: the owner's white ZEROSTICK artwork */
+.zs-logo{height:48px; width:auto; max-width:100%;}
+
+/* EXO's lit ground, breathing (owner 2026-10-23: "cycle colours the whole
+   time"): three soft glows on a fixed layer behind everything. The layer's
+   hue turns once round the colour wheel every 30 s and the glows swell and
+   fade every 7 s. One composited layer (filter + opacity + transform), so
+   it costs the page no layout or repaint. Still for reduced motion. */
+html{background:var(--zs-page);}
+body{background:transparent !important; position:relative; isolation:isolate;}
+:root{
+  --x-glow:
+    radial-gradient(60% 40% at 50% 18%, rgba(88,166,255,.42) 0%, rgba(88,166,255,0) 70%),
+    radial-gradient(55% 38% at 92% 90%, rgba(47,217,206,.30) 0%, rgba(47,217,206,0) 70%),
+    radial-gradient(50% 35% at 8% 62%, rgba(163,113,247,.26) 0%, rgba(163,113,247,0) 70%);
+}
+body::before, #zsConnectOverlay::before{
+  content:""; position:fixed; inset:-15%; z-index:-1; pointer-events:none;
+  background:var(--x-glow);
+  will-change:filter, opacity, transform;
+}
+@media (prefers-reduced-motion:no-preference){
+  body::before, #zsConnectOverlay::before{animation:zs-hue 30s linear infinite, zs-breathe 7s ease-in-out infinite;}
+}
+@keyframes zs-hue{to{filter:hue-rotate(360deg);}}
+@keyframes zs-breathe{
+  0%,100%{opacity:.75; transform:scale(1);}
+  50%{opacity:1; transform:scale(1.06);}
+}
+.navbar.bg-body-tertiary{background:transparent !important;}
+/* the sticky top bars: frosted, so the glow shows through */
+#zsbar, #bar{background:rgba(27,29,32,.72) !important; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);}
+
+/* the Wi-Fi calibrator's connect screen (app-connect.js #zsConnectOverlay):
+   the same look as the Bluetooth one */
+#zsConnectOverlay{background:var(--zs-page) !important; isolation:isolate;}  /* opaque over the page, its own breathing glow */
+#zsConnectOverlay .card{background:var(--x-card); box-shadow:var(--x-card-shadow);}
+#zsConnectOverlay .hero img, #zsConnectOverlay .hero .art{box-shadow:var(--x-icon-glow);}
+#zsConnectOverlay .btn.primary{background:var(--x-btn); color:var(--x-btn-ink); border-color:transparent; box-shadow:var(--x-btn-glow);}
+#zsConnectOverlay .btn.primary:disabled{background:var(--zs-control); color:var(--faint); border-color:var(--line); box-shadow:none;}
+#zsConnectOverlay .dock{background:rgba(27,29,32,.72); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);}
+
+/* the calibrator's alerts (core.js pushAlert): dark, not Bootstrap's pale boxes */
+.alert-warning{background:#2a2110 !important; color:#ffd58a !important; border-color:#6b5420 !important;}
+.alert-danger{background:#2a1313 !important; color:#ffb4ae !important; border-color:#6b2a26 !important;}
+.alert-info{background:#10202e !important; color:#a9d4ff !important; border-color:#24486b !important;}
+.alert-success{background:#0f2417 !important; color:#9ff0b8 !important; border-color:#1f5a33 !important;}
+.alert .btn-close{filter:invert(1) grayscale(1) brightness(1.6);}
