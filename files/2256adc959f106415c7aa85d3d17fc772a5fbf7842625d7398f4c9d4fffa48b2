@@ -1,0 +1,443 @@
+{
+  "zerostickGamePack": 1,
+  "id": "overwatch",
+  "name": "Overwatch",
+  "aliases": [
+    "Overwatch 2",
+    "OW2",
+    "OW"
+  ],
+  "version": 3,
+  "status": "calibrated",
+  "aiScripts": false,
+  "art": {
+    "wide": "overwatch.jpg",
+    "tall": "overwatch-tall.jpg",
+    "panel": "overwatch-panel.jpg"
+  },
+  "aimPreset": null,
+  "aimModel": {
+    "format": "zs-aim-model/1",
+    "id": "overwatch",
+    "name": "Overwatch 2 (Linear Ramp)",
+    "needsCalibration": false,
+    "sources": [
+      {
+        "what": "D394: imported 2026-10-15 from an outside source; not measured by us."
+      },
+      {
+        "what": "Turn speeds as that source lists them, not measured by us (deg/s at full stick, at the gameSettings values): hip 521, aiming 521 on PS5; Xbox Series hip 522, aiming 522."
+      },
+      {
+        "what": "Up/down speed is a PRIOR, not in the imported data: pitch = 1 x yaw hip, 1 x aiming (Horizontal and Vertical Sensitivity set to the same value)."
+      },
+      {
+        "what": "Dead zone 0.1 is a PRIOR, not in the imported data (GIMX PS4 Overwatch calibration, circular dead zone 13/127)."
+      },
+      {
+        "what": "Curve shape is a PRIOR, not in the imported data (the game names this curve Linear)."
+      },
+      {
+        "what": "D565 research 2026-11-01: Blizzard publishes no turn rate, exponent or zone split. Dual-Zone = slow for most of the travel, fast at the rim (Blizzard 2016 patch, via Destructoid, Medium); the ~90 % inner zone is a community figure (Medium), its 0.55 gain a guess; Exponential Ramp ~ stick^2 (Low); Linear Ramp 1:1, all three share the top speed (Medium). No dead-zone slider exists (Medium).",
+        "url": "https://us.forums.blizzard.com/en/overwatch/t/controller-settings-brief-guide-for-new-players/727561"
+      }
+    ],
+    "gameSettings": [
+      {
+        "setting": "Aim Technique",
+        "value": "Linear Ramp"
+      },
+      {
+        "setting": "Horizontal Sensitivity",
+        "value": "Highest"
+      },
+      {
+        "setting": "Vertical Sensitivity",
+        "value": "Highest"
+      },
+      {
+        "setting": "Relative Aim Sensitivity While Zoomed",
+        "value": "Highest"
+      },
+      {
+        "setting": "Aim Ease In",
+        "value": "0"
+      },
+      {
+        "setting": "Aim Smoothing",
+        "value": "0"
+      }
+    ],
+    "stickHz": 60,
+    "hip": {
+      "deadzone": 0.1,
+      "deadzoneShape": "radial",
+      "curve": {
+        "type": "linear"
+      },
+      "turnRate": {
+        "yaw": 521,
+        "pitch": 521
+      },
+      "ramp": null,
+      "dampingMs": 0,
+      "turnRateByConsole": {
+        "playstation": {
+          "yaw": 521,
+          "pitch": 521
+        },
+        "xbox": {
+          "yaw": 522,
+          "pitch": 522
+        }
+      }
+    },
+    "ads": {
+      "inherit": "hip",
+      "turnRate": {
+        "yaw": 521,
+        "pitch": 521
+      },
+      "turnRateByConsole": {
+        "playstation": {
+          "yaw": 521,
+          "pitch": 521
+        },
+        "xbox": {
+          "yaw": 522,
+          "pitch": 522
+        }
+      }
+    }
+  },
+  "aimVariants": [
+    {
+      "key": "dual-zone",
+      "label": "Dual-Zone",
+      "setting": "Aim Technique",
+      "aimModel": {
+        "format": "zs-aim-model/1",
+        "id": "overwatch",
+        "name": "Overwatch 2 (Dual-Zone)",
+        "needsCalibration": false,
+        "sources": [
+          {
+            "what": "D394: imported 2026-10-15 from an outside source; not measured by us."
+          },
+          {
+            "what": "Turn speeds as that source lists them, not measured by us (deg/s at full stick, at the gameSettings values): hip 601, aiming 601 on PS5; Xbox Series hip 601, aiming 601."
+          },
+          {
+            "what": "Up/down speed is a PRIOR, not in the imported data: pitch = 1 x yaw hip, 1 x aiming (Horizontal and Vertical Sensitivity set to the same value)."
+          },
+          {
+            "what": "Dead zone 0.1 is a PRIOR, not in the imported data (GIMX PS4 Overwatch calibration, circular dead zone 13/127)."
+          },
+          {
+            "what": "Curve shape is a PRIOR, not in the imported data (Dual-Zone: a slow inner zone over about 90 % of travel, then a jump to full (community description); the inner gain is a guess)."
+          },
+          {
+            "what": "D565 research 2026-11-01: Blizzard publishes no turn rate, exponent or zone split. Dual-Zone = slow for most of the travel, fast at the rim (Blizzard 2016 patch, via Destructoid, Medium); the ~90 % inner zone is a community figure (Medium), its 0.55 gain a guess; Exponential Ramp ~ stick^2 (Low); Linear Ramp 1:1, all three share the top speed (Medium). No dead-zone slider exists (Medium).",
+            "url": "https://us.forums.blizzard.com/en/overwatch/t/controller-settings-brief-guide-for-new-players/727561"
+          }
+        ],
+        "gameSettings": [
+          {
+            "setting": "Aim Technique",
+            "value": "Dual-Zone"
+          },
+          {
+            "setting": "Horizontal Sensitivity",
+            "value": "Highest"
+          },
+          {
+            "setting": "Vertical Sensitivity",
+            "value": "Highest"
+          },
+          {
+            "setting": "Relative Aim Sensitivity While Zoomed",
+            "value": "Highest"
+          },
+          {
+            "setting": "Aim Ease In",
+            "value": "0"
+          },
+          {
+            "setting": "Aim Smoothing",
+            "value": "0"
+          }
+        ],
+        "stickHz": 60,
+        "hip": {
+          "deadzone": 0.1,
+          "deadzoneShape": "radial",
+          "curve": {
+            "type": "points",
+            "points": [
+              [
+                0.9,
+                0.55
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          },
+          "turnRate": {
+            "yaw": 601,
+            "pitch": 601
+          },
+          "ramp": null,
+          "dampingMs": 0,
+          "turnRateByConsole": {
+            "playstation": {
+              "yaw": 601,
+              "pitch": 601
+            },
+            "xbox": {
+              "yaw": 601,
+              "pitch": 601
+            }
+          }
+        },
+        "ads": {
+          "inherit": "hip",
+          "turnRate": {
+            "yaw": 601,
+            "pitch": 601
+          },
+          "turnRateByConsole": {
+            "playstation": {
+              "yaw": 601,
+              "pitch": 601
+            },
+            "xbox": {
+              "yaw": 601,
+              "pitch": 601
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "exponential-ramp",
+      "label": "Exponential Ramp",
+      "setting": "Aim Technique",
+      "aimModel": {
+        "format": "zs-aim-model/1",
+        "id": "overwatch",
+        "name": "Overwatch 2 (Exponential Ramp)",
+        "needsCalibration": false,
+        "sources": [
+          {
+            "what": "D394: imported 2026-10-15 from an outside source; not measured by us."
+          },
+          {
+            "what": "Turn speeds as that source lists them, not measured by us (deg/s at full stick, at the gameSettings values): hip 521, aiming 521 on PS5; Xbox Series hip 521, aiming 521."
+          },
+          {
+            "what": "Up/down speed is a PRIOR, not in the imported data: pitch = 1 x yaw hip, 1 x aiming (Horizontal and Vertical Sensitivity set to the same value)."
+          },
+          {
+            "what": "Dead zone 0.1 is a PRIOR, not in the imported data (GIMX PS4 Overwatch calibration, circular dead zone 13/127)."
+          },
+          {
+            "what": "Curve shape is a PRIOR, not in the imported data (an \"exponential\" stick curve; no exponent is published, 2 is the usual one)."
+          },
+          {
+            "what": "D565 research 2026-11-01: Blizzard publishes no turn rate, exponent or zone split. Dual-Zone = slow for most of the travel, fast at the rim (Blizzard 2016 patch, via Destructoid, Medium); the ~90 % inner zone is a community figure (Medium), its 0.55 gain a guess; Exponential Ramp ~ stick^2 (Low); Linear Ramp 1:1, all three share the top speed (Medium). No dead-zone slider exists (Medium).",
+            "url": "https://us.forums.blizzard.com/en/overwatch/t/controller-settings-brief-guide-for-new-players/727561"
+          }
+        ],
+        "gameSettings": [
+          {
+            "setting": "Aim Technique",
+            "value": "Exponential Ramp"
+          },
+          {
+            "setting": "Horizontal Sensitivity",
+            "value": "Highest"
+          },
+          {
+            "setting": "Vertical Sensitivity",
+            "value": "Highest"
+          },
+          {
+            "setting": "Relative Aim Sensitivity While Zoomed",
+            "value": "Highest"
+          },
+          {
+            "setting": "Aim Ease In",
+            "value": "0"
+          },
+          {
+            "setting": "Aim Smoothing",
+            "value": "0"
+          }
+        ],
+        "stickHz": 60,
+        "hip": {
+          "deadzone": 0.1,
+          "deadzoneShape": "radial",
+          "curve": {
+            "type": "power",
+            "exp": 2
+          },
+          "turnRate": {
+            "yaw": 521,
+            "pitch": 521
+          },
+          "ramp": null,
+          "dampingMs": 0,
+          "turnRateByConsole": {
+            "playstation": {
+              "yaw": 521,
+              "pitch": 521
+            },
+            "xbox": {
+              "yaw": 521,
+              "pitch": 521
+            }
+          }
+        },
+        "ads": {
+          "inherit": "hip",
+          "turnRate": {
+            "yaw": 521,
+            "pitch": 521
+          },
+          "turnRateByConsole": {
+            "playstation": {
+              "yaw": 521,
+              "pitch": 521
+            },
+            "xbox": {
+              "yaw": 521,
+              "pitch": 521
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "linear-ramp",
+      "label": "Linear Ramp",
+      "setting": "Aim Technique",
+      "aimModel": {
+        "format": "zs-aim-model/1",
+        "id": "overwatch",
+        "name": "Overwatch 2 (Linear Ramp)",
+        "needsCalibration": false,
+        "sources": [
+          {
+            "what": "D394: imported 2026-10-15 from an outside source; not measured by us."
+          },
+          {
+            "what": "Turn speeds as that source lists them, not measured by us (deg/s at full stick, at the gameSettings values): hip 521, aiming 521 on PS5; Xbox Series hip 522, aiming 522."
+          },
+          {
+            "what": "Up/down speed is a PRIOR, not in the imported data: pitch = 1 x yaw hip, 1 x aiming (Horizontal and Vertical Sensitivity set to the same value)."
+          },
+          {
+            "what": "Dead zone 0.1 is a PRIOR, not in the imported data (GIMX PS4 Overwatch calibration, circular dead zone 13/127)."
+          },
+          {
+            "what": "Curve shape is a PRIOR, not in the imported data (the game names this curve Linear)."
+          },
+          {
+            "what": "D565 research 2026-11-01: Blizzard publishes no turn rate, exponent or zone split. Dual-Zone = slow for most of the travel, fast at the rim (Blizzard 2016 patch, via Destructoid, Medium); the ~90 % inner zone is a community figure (Medium), its 0.55 gain a guess; Exponential Ramp ~ stick^2 (Low); Linear Ramp 1:1, all three share the top speed (Medium). No dead-zone slider exists (Medium).",
+            "url": "https://us.forums.blizzard.com/en/overwatch/t/controller-settings-brief-guide-for-new-players/727561"
+          }
+        ],
+        "gameSettings": [
+          {
+            "setting": "Aim Technique",
+            "value": "Linear Ramp"
+          },
+          {
+            "setting": "Horizontal Sensitivity",
+            "value": "Highest"
+          },
+          {
+            "setting": "Vertical Sensitivity",
+            "value": "Highest"
+          },
+          {
+            "setting": "Relative Aim Sensitivity While Zoomed",
+            "value": "Highest"
+          },
+          {
+            "setting": "Aim Ease In",
+            "value": "0"
+          },
+          {
+            "setting": "Aim Smoothing",
+            "value": "0"
+          }
+        ],
+        "stickHz": 60,
+        "hip": {
+          "deadzone": 0.1,
+          "deadzoneShape": "radial",
+          "curve": {
+            "type": "linear"
+          },
+          "turnRate": {
+            "yaw": 521,
+            "pitch": 521
+          },
+          "ramp": null,
+          "dampingMs": 0,
+          "turnRateByConsole": {
+            "playstation": {
+              "yaw": 521,
+              "pitch": 521
+            },
+            "xbox": {
+              "yaw": 522,
+              "pitch": 522
+            }
+          }
+        },
+        "ads": {
+          "inherit": "hip",
+          "turnRate": {
+            "yaw": 521,
+            "pitch": 521
+          },
+          "turnRateByConsole": {
+            "playstation": {
+              "yaw": 521,
+              "pitch": 521
+            },
+            "xbox": {
+              "yaw": 522,
+              "pitch": 522
+            }
+          }
+        }
+      }
+    }
+  ],
+  "notes": "Overwatch (Blizzard), called Overwatch 2 until 2026-02-10. No pack picture yet: art is null, so the app draws our own banner (no official artwork was fetched for it, 2026-10-10). Its heroes and their weapons are in game-data/overwatch/. D394 (2026-10-15): the aim translator (aimModel, aimVariants) is imported from an outside source, not measured by us; the record is dashboard/game-translators/overwatch.json.",
+  "smartActions": [],
+  "config": {},
+  "inputs": {
+    "controller": {
+      "calibrated": false,
+      "why": "No measured stick settings for Overwatch are in the repo yet. This block sets nothing, so a controller config starts on the same neutral 1:1 stick every new config gets.",
+      "config": {}
+    },
+    "mnk": {
+      "calibrated": false,
+      "why": "The mouse translator for Overwatch comes with the game (aimModel, D394): its turn speeds are imported from an outside source (not measured by us), its dead zone and curve shape are priors. Nothing else in this block is tuned yet.",
+      "config": {}
+    },
+    "stick_mouse": {
+      "calibrated": false,
+      "why": "The mouse translator for Overwatch comes with the game (aimModel, D394): its turn speeds are imported from an outside source (not measured by us), its dead zone and curve shape are priors. Nothing else in this block is tuned yet.",
+      "config": {}
+    }
+  }
+}
