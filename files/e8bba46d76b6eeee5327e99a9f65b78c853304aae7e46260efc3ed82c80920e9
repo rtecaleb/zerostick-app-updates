@@ -1,0 +1,921 @@
+/* zs-polish.css - one look for the whole app (D1660, 2026-12-22).
+ *
+ * The last sheet, on purpose. Six sheets grew under it in four months, each
+ * right for its day; this one says what the whole app agreed on:
+ *   dark, quiet surfaces and ONE blue light. Colour is a signpost: a
+ *   feature's own picture, a state, and the one thing to press next.
+ *   Frames, card edges, labels and numbers are grey and white.
+ * docs/DESIGN.md "One look" has the rules in words. tools/test-polish-look.js
+ * pins them.
+ *
+ * EVERY CHANGE HAS ITS OWN SLOT, named by its ID in APP-POLISH-REPORT.md, so
+ * one that the owner does not like is taken out by reverting one commit.
+ *
+ * `:root:not(#z#z#z)` is only weight. No element is called z: it lets a rule
+ * here win over the older sheets (some reach two ids and !important) without
+ * repeating their paths. Use it in this file only.
+ */
+
+/* ==== TOKENS AND BUILDING BLOCKS ============================================
+   .zp-rows   one card holding rows with hairlines between them
+   .zp-row    a row: .zp-ico (44 px tile), .zp-txt (b + em), .zp-val, .zp-go
+   .zp-pick   a row that is a choice (+ .on)
+   .zp-ai     highlight level 2: a still violet hairline (AI Scripts, the Lab)
+   .zp-next   highlight level 3: the one "do this next" strip (+ .warn)
+   .zp-head   a title and its "?" on one line; the opened text falls under it */
+html body, html body .gnavzone, html body .gfzone {
+  --zp-on: color-mix(in srgb, var(--zk-accent) 27%, var(--zk-card2));
+  --zp-on-edge: color-mix(in srgb, var(--zk-accent) 72%, transparent);
+  --zp-quiet: color-mix(in srgb, var(--zk-accent) 45%, var(--zk-text));
+}
+html body {
+  --zp-r-card: 16px; --zp-r-ctl: 12px; --zp-r-main: 14px;
+  --zp-ai: #a371f7; --zp-ai-ink: #cbb4ff;
+}
+html body .zp-rows { background: var(--zk-card); border: 1px solid var(--zk-line); border-radius: var(--zp-r-card);
+  overflow: hidden; margin: 0 0 12px; }
+html body .zp-row { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px;
+  margin: 0; padding: 10px 14px; box-sizing: border-box; background: none; border: 0; border-radius: 0;
+  color: var(--zk-text); font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+html body .zp-rows > .zp-row + .zp-row, html body .zp-rows > * + .zp-row { border-top: 1px solid var(--zk-line); }
+html body .zp-row:active, html body .zp-row.zs-pressing { background: var(--zk-card3); }
+html body .zp-row:focus-visible { outline: 2px solid var(--zk-accent); outline-offset: -3px; border-radius: 12px; }
+html body .zp-row[disabled], html body .zp-row[aria-disabled="true"] { opacity: .55; cursor: default; }
+html body .zp-ico { flex: none; width: 44px; height: 44px; border-radius: 12px; overflow: hidden; display: flex;
+  align-items: center; justify-content: center; background: var(--zk-card2); color: var(--zk-text); }
+html body .zp-ico > img.zp-pic { width: 100%; height: 100%; object-fit: cover; display: block; }
+html body .zp-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+html body .zp-txt > b { font-size: 16px; font-weight: 650; line-height: 1.25; letter-spacing: 0; }
+html body .zp-txt > em { font-style: normal; font-size: 13.5px; font-weight: 450; line-height: 1.35; color: var(--zk-dim); }
+html body .zp-val { flex: none; max-width: 45%; font-size: 15px; color: var(--zk-dim); text-align: right;
+  font-variant-numeric: tabular-nums; }
+html body .zp-go { flex: none; width: 9px; height: 16px; background: var(--zk-dim);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 16'%3E%3Cpath d='M1.4 1.4 7.6 8l-6.2 6.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 16'%3E%3Cpath d='M1.4 1.4 7.6 8l-6.2 6.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* a choice: the ring that fills. Shape and fill, never colour alone */
+html body .zp-row.zp-pick::after { content: ""; flex: none; width: 24px; height: 24px; border-radius: 50%; box-sizing: border-box;
+  border: 2px solid var(--zk-dim); }
+html body .zp-row.zp-pick.on { background: var(--zp-on); }
+html body .zp-row.zp-pick.on::after { border: 7px solid var(--zk-accent); background: var(--zk-ink); }
+/* level 2: only AI Scripts' door and the Anti-Recoil Lab. Still, never moving */
+html body .zp-row.zp-ai { border: 1.5px solid color-mix(in srgb, var(--zp-ai) 62%, transparent); border-radius: var(--zp-r-card);
+  background: color-mix(in srgb, var(--zp-ai) 9%, var(--zk-card)); }
+/* level 3: the one thing to do next */
+html body .zp-next { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; box-sizing: border-box;
+  margin: 0 0 12px; padding: 10px 14px; border-radius: var(--zp-r-card); border: 1px solid var(--zp-on-edge);
+  background: var(--zp-on); color: #fff; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.3; text-align: left; cursor: pointer; }
+html body .zp-next > .zp-go { background: currentColor; }
+html body .zp-next.warn { border-color: color-mix(in srgb, var(--zk-amber) 62%, transparent);
+  background: color-mix(in srgb, var(--zk-amber) 14%, var(--zk-card)); color: var(--zk-text); }
+/* a title with its "?" */
+html body .zp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin: 0 0 8px; min-height: 44px; }
+html body .zp-head > .zp-h { flex: 0 1 auto; min-width: 0; font-size: 17px; font-weight: 650; line-height: 1.25; letter-spacing: 0; color: var(--zk-text); }
+html body .zp-head > .qhrow { flex: none; margin: 0; }
+html body .zp-head > .qhfold { flex: 1 0 100%; margin: 4px 0 8px; }
+/* large controls, more contrast, less transparency */
+html body.a11y-big .zp-row { min-height: 72px; }
+html body.a11y-big .zp-next { min-height: 64px; }
+html body.a11y-contrast .zp-rows, html body.a11y-contrast .zp-next { border-color: var(--zk-text); }
+html body.a11y-contrast .zp-row.zp-pick.on, html body.a11y-contrast .zp-next { background: var(--zk-card2); }
+/* ==== end of the building blocks ============================================ */
+
+
+
+/* ==== L-01 ==== BUTTON RANKS: main, normal, quiet, danger
+   ------------------------------------------------------------------ */
+
+/* Today a "normal" and a "quiet" button were painted the same, "+ Add"
+   buttons wore the main button's blue, and "Delete" was the loudest thing on
+   its screen. Now the paint says the rank:
+     main    filled blue, one per screen          #06172e on #58a6ff  7.1:1
+     normal  a raised dark key, white words       #eef1f4 on #2d3036 11.9:1
+     quiet   words only, still a full-size target
+     danger  a dark key with red words; filled red only for the last yes */
+/* a key speaks in the app's type: a few were left in the browser's own (Arial) */
+:where(button, input, select, textarea) { font-family: inherit; }
+:root:not(#z#z#z) body .btn { min-height: 48px; border-radius: var(--zp-r-ctl); letter-spacing: 0; text-shadow: none; }
+:root:not(#z#z#z) body .btn.sm { min-height: 44px; }
+:root:not(#z#z#z) body .btn.primary { min-height: 52px; border-radius: var(--zp-r-main); font-size: 16px; font-weight: 700;
+  background: var(--zk-accent) !important; color: var(--zk-ink) !important; border: 0 !important; box-shadow: none !important; }
+:root:not(#z#z#z) body .btn.primary.sm { min-height: 44px; font-size: 14.5px; border-radius: var(--zp-r-ctl); }
+:root:not(#z#z#z) body .btn.primary:active, :root:not(#z#z#z) body .btn.primary.zs-pressing {
+  background: color-mix(in srgb, var(--zk-accent) 82%, #000) !important; }
+/* one blue for "press this next" in every room: the frame's page is violet, its main button is not */
+:root:not(#z#z#z) body .gfzone .btn.primary:not(:disabled):not([aria-disabled="true"]) { background: #58a6ff !important; color: #06172e !important; }
+/* not possible right now: a flat key with readable words, never a pale blue */
+:root:not(#z#z#z) body .btn.primary:disabled, :root:not(#z#z#z) body .btn.primary[aria-disabled="true"] {
+  background: var(--zk-card3) !important; color: var(--zk-dim) !important; opacity: 1; }
+/* normal */
+:root:not(#z#z#z) body .btn:not(.primary):not(.danger):not(.ghost):not(.caution) {
+  background: var(--zk-card3) !important; border: 1px solid color-mix(in srgb, var(--zk-text) 14%, var(--zk-line)) !important;
+  color: var(--zk-text); box-shadow: none !important; }
+:root:not(#z#z#z) body .btn:not(.primary):not(.danger):not(.ghost):not(.caution):active,
+:root:not(#z#z#z) body .btn:not(.primary):not(.danger):not(.ghost):not(.caution).zs-pressing { filter: brightness(1.18); }
+/* a normal button that is switched on is tinted, like a chosen tab */
+:root:not(#z#z#z) body .btn.on:not(.primary):not(.danger) { background: var(--zp-on) !important; border-color: var(--zp-on-edge) !important; color: #fff; }
+/* quiet: the words are the button */
+:root:not(#z#z#z) body .btn.ghost:not(.on), :root:not(#z#z#z) body .sanewadv .sanewrow > .btn:not(.primary):not(.danger):not(.ghost):not(.caution) { background: none !important; border-color: transparent !important; box-shadow: none !important;
+  color: var(--zp-quiet) !important; font-weight: 600; }
+:root:not(#z#z#z) body .btn.ghost:not(.on):active, :root:not(#z#z#z) body .btn.ghost:not(.on).zs-pressing {
+  background: color-mix(in srgb, var(--zk-text) 8%, transparent) !important; color: var(--zk-text) !important; }
+/* danger: the first press only asks, so it need not shout */
+:root:not(#z#z#z) body .btn.danger { background: var(--zk-card3) !important; color: #ff9890 !important; box-shadow: none !important;
+  border: 1px solid color-mix(in srgb, var(--zk-danger) 48%, var(--zk-line)) !important; font-weight: 650; }
+/* ...filled red: the last yes ("Forget", "Delete" beside its Cancel), the second tap, and Stop while the EXO is moving something */
+:root:not(#z#z#z) body .btn.danger[data-armed="1"], :root:not(#z#z#z) body .btn.danger[id$="yes"],
+:root:not(#z#z#z) body .btn.danger[id$="stop"], :root:not(#z#z#z) body .sapair > .btn.danger {
+  background: var(--zk-danger) !important; border-color: transparent !important; color: var(--zk-danger-ink) !important; font-weight: 700; }
+:root:not(#z#z#z) body .btn.caution { background: var(--zk-card3) !important; color: var(--zk-amber) !important; box-shadow: none !important;
+  border: 1px solid color-mix(in srgb, var(--zk-amber) 45%, var(--zk-line)) !important; }
+/* the little red x: the same, a dark key with a red glyph */
+:root:not(#z#z#z) body .ib.danger { background: var(--zk-card3) !important; color: #ff9890 !important; box-shadow: none !important;
+  border: 1px solid color-mix(in srgb, var(--zk-danger) 48%, var(--zk-line)) !important; }
+/* Calibration, at the foot of Aim: a door, not the thing to press there. It
+   wore a pearl gradient (D482); now it is a normal key with its own icon */
+:root:not(#z#z#z) body .pcal-foot .btn.pcal-open { background: var(--zk-card3) !important; color: var(--zk-text) !important; font-size: 15.5px; font-weight: 650;
+  border: 1px solid color-mix(in srgb, var(--zk-text) 14%, var(--zk-line)) !important; box-shadow: none !important; text-shadow: none !important; }
+:root:not(#z#z#z) body .pcal-foot .btn.pcal-open::before { display: none; }
+:root:not(#z#z#z) body .pcal-foot .btn.pcal-open svg { color: var(--zk-accent) !important; }
+/* "+ Add something" adds to a list, it is not the screen's one main button */
+:root:not(#z#z#z) body .addbtn { background: var(--zk-card3) !important; color: var(--zk-text) !important; box-shadow: none !important;
+  border: 1px solid color-mix(in srgb, var(--zk-text) 14%, var(--zk-line)) !important; border-radius: var(--zp-r-ctl); font-weight: 600; }
+:root:not(#z#z#z) body .addbtn svg { color: var(--zk-accent); fill: currentColor; }
+/* two keys side by side stand level (the kit pushed the second one down) */
+:root:not(#z#z#z) body :is(.safoot, .sapair, .saxbar) > .btn { margin: 0; }
+/* the PC window has a mouse pointer: a key under it lightens a little */
+@media (hover: hover) and (pointer: fine) {
+  :root:not(#z#z#z) body :is(.btn, .addbtn, .ib):not(:disabled):not([aria-disabled="true"]):hover { filter: brightness(1.1); }
+  :root:not(#z#z#z) body .btn.ghost:not(.on):hover { background: color-mix(in srgb, var(--zk-text) 6%, transparent) !important; }
+  :root:not(#z#z#z) body .zp-row:not([disabled]):not([aria-disabled="true"]):not(.on):hover { background-color: color-mix(in srgb, var(--zk-text) 5%, var(--zk-card)); }
+}
+/* large controls: 56 px and more */
+:root:not(#z#z#z) body.a11y-big .btn { min-height: 58px; }
+:root:not(#z#z#z) body.a11y-big .btn.sm { min-height: 56px; }
+/* more contrast: every key has a real edge */
+:root:not(#z#z#z) body.a11y-contrast .btn:not(.primary), :root:not(#z#z#z) body.a11y-contrast .addbtn { border-color: var(--zk-text) !important; box-shadow: none !important; }
+/* "Controller | Switch" above a list is a key like any other */
+:root:not(#z#z#z) body :is(.aimswitch, .samapswitch) { min-height: 48px; }
+:root:not(#z#z#z) body.a11y-big :is(.aimswitch, .samapswitch) { min-height: 56px; }
+
+/* L-01 ends here.
+   ------------------------------------------------------------------ */
+
+
+
+/* ==== L-02 ==== ONE KIND OF TAB
+   ------------------------------------------------------------------ */
+
+/* Five drawings of the same thing (filled blue parts, icon tabs with an
+   underline, a strip cut off by both screen edges, a blue outlined pair)
+   became one: a dark trough inset like every card, 48 px parts, the chosen
+   one tinted blue with white bold words and a thin edge. Filled blue is left
+   to the main button alone.   #ffffff on the tint (#2b4159)  10.4:1
+   (.ovrate .seg2 is a hidden writer behind the update rate's arrows.) */
+:root:not(#z#z#z) body :is(.seg2:not(.ovrate .seg2), .sabseg, .zkseg, .zktabs, .zkstickpick, .pb-seg) {
+  background: var(--zk-card2) !important; border: 1px solid var(--zk-line) !important; border-radius: 14px !important;
+  padding: 3px; gap: 3px; box-shadow: none !important; }
+:root:not(#z#z#z) body :is(.seg2:not(.ovrate .seg2), .subtabs, .sabseg, .zkseg, .zktabs, .zkstickpick, .pb-seg) > button {
+  min-height: 46px; border: 0 !important; border-radius: 11px !important; background: none !important; box-shadow: none !important;
+  color: var(--zk-dim) !important; font-size: 14px; font-weight: 600; letter-spacing: 0; line-height: 1.2; text-shadow: none; }
+:root:not(#z#z#z) body :is(.seg2:not(.ovrate .seg2), .subtabs, .sabseg, .zkseg, .zktabs, .zkstickpick, .pb-seg) > button:is(.on, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]) {
+  background: var(--zp-on) !important; color: #fff !important; font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--zp-on-edge) !important; }
+:root:not(#z#z#z) body :is(.seg2, .subtabs, .sabseg, .zkseg, .zktabs, .zkstickpick, .pb-seg) > button:active { filter: brightness(1.2); }
+/* five parts and more share the width by their words, in a slightly smaller type */
+:root:not(#z#z#z) body :is(.seg2:not(.ovrate .seg2), .subtabs, .sabseg, .zkseg, .zktabs, .pb-seg) > button:is(:nth-child(5), :nth-child(6), :nth-child(7)),
+:root:not(#z#z#z) body :is(.seg2:not(.ovrate .seg2), .subtabs, .sabseg, .zkseg, .zktabs, .pb-seg) > button:has(~ button:nth-child(5)) { flex: 1 1 auto; padding: 0 5px; font-size: 13px; }
+/* the update rate's value sits in the box between its two arrows: it is a value, not a key */
+:root:not(#z#z#z) body .ovrate .seg2 button.on { background: none !important; border: 0 !important; box-shadow: none !important; color: var(--zk-text) !important; font-size: 16px; font-weight: 700; }
+/* the tabs at the top of a page stay in sight while it scrolls. At rest there
+   is only the trough; when the page moves under them (13-wiring.js says so,
+   .stuck) a strip of the page's own ground comes in behind, edge to edge,
+   so no words show through. No glass blur: it would be painted again on
+   every frame of a scroll (D448, the owner felt it) */
+:root:not(#z#z#z) body .subtabs { top: -17px; margin: 0 -18px 8px; padding: 12px 22px; gap: 3px; border: 0 !important; border-radius: 0 !important;
+  background: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; transition: background-color .16s linear; }
+:root:not(#z#z#z) body .subtabs.stuck { background: var(--zk-ground) !important; }
+:root:not(#z#z#z) body .dbody > .subtabs { margin-top: -8px; }
+:root:not(#z#z#z) body .subtabs::before { content: ""; display: block !important; position: absolute; z-index: 0; left: 18px; right: 18px;
+  top: 8px; bottom: 8px; border: 1px solid var(--zk-line); border-radius: 14px; background: var(--zk-card2); box-shadow: none !important;
+  pointer-events: none; }
+/* 3 px at the sides: "Accessibility" still fits at the largest text on a 360 px phone */
+:root:not(#z#z#z) body .subtabs > button { position: relative; z-index: 1; flex: 1 1 auto; min-width: 0; padding: 8px 3px; }
+:root:not(#z#z#z) body .zs-tabghost { background: var(--zp-on-edge); border-radius: 11px; }
+/* the aim tabs: the little picture beside its word, not above it */
+:root:not(#z#z#z) body .zktabs > .zktab { flex-direction: row; gap: 8px; }
+:root:not(#z#z#z) body .zktabs > .zktab svg { flex: none; width: 20px; height: 20px; }
+/* round filter chips stay chips; the chosen one looks like every chosen part */
+:root:not(#z#z#z) body .aa-rchip { min-height: 44px; }
+:root:not(#z#z#z) body .aa-rchip .aa-rn { color: inherit; opacity: .8; }
+:root:not(#z#z#z) body :is(.safil > button:is(.on, [aria-selected="true"]), .aa-rchip.on) {
+  background: var(--zp-on) !important; color: #fff !important; border-color: var(--zp-on-edge) !important; box-shadow: none !important; }
+:root:not(#z#z#z) body .safil > button:is(.on, [aria-selected="true"]) b { color: inherit; opacity: .85; }
+/* the small tick of a chosen tile is white like its name: it took the tile's own colour (purple on Mouse) */
+:root:not(#z#z#z) body .tile.on::after { color: #fff; font-size: 14px; }
+/* large controls, more contrast */
+:root:not(#z#z#z) body.a11y-big :is(.seg2:not(.ovrate .seg2), .subtabs, .sabseg, .zkseg, .zktabs, .zkstickpick, .pb-seg) > button { min-height: 56px; }
+:root:not(#z#z#z) body.a11y-contrast :is(.seg2:not(.ovrate .seg2), .sabseg, .zkseg, .zktabs, .zkstickpick, .pb-seg),
+:root:not(#z#z#z) body.a11y-contrast .subtabs::before { border-color: var(--zk-text) !important; }
+:root:not(#z#z#z) body.a11y-contrast :is(.seg2:not(.ovrate .seg2), .subtabs, .sabseg, .zkseg, .zktabs, .zkstickpick, .pb-seg) > button { color: var(--zk-text) !important; }
+:root:not(#z#z#z) body.a11y-contrast :is(.seg2:not(.ovrate .seg2), .subtabs, .sabseg, .zkseg, .zktabs, .zkstickpick, .pb-seg) > button:is(.on, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]) {
+  background: var(--zk-text) !important; color: var(--zk-ground) !important; box-shadow: none !important; }
+
+/* L-02 ends here.
+   ------------------------------------------------------------------ */
+
+
+
+/* ==== L-03 ==== CARDS WITHOUT A COLOURED LINE
+   ------------------------------------------------------------------ */
+
+/* Blue on every card's top edge, yellow in Pass-through Mode, cyan, red and
+   violet bars down the left: colour that said nothing. A card is a charcoal
+   face with one thin grey line all round and 16 px corners. What still wears
+   a colour: a row that is broken (red), the row that is chosen or playing
+   (tinted blue), AI Scripts' door and the Lab (violet). */
+:root:not(#z#z#z) body :is(.grp-card, .zkcard, .aimch, .samapch, .acc, .item, .card, .satpl, .gdev, .vizbox, .cfg:not(:where(.zh-cfgs > .cfg)), .drow, .hero, .st-adv, .st-card, .sxcard, .sahero, .tile.fam) {
+  border-top-width: 1px !important; border-left-width: 1px !important; border-radius: var(--zp-r-card) !important; }
+:root:not(#z#z#z) body :is(.grp-card, .zkcard, .aimch, .samapch, .acc, .item, .card, .satpl, .gdev, .vizbox, .drow, .hero, .st-adv, .st-card, .sxcard, .sahero, .tile.fam:not(.on)):not([data-key="danger"]):not(.trdev) {
+  border-color: var(--zk-line) !important; }
+:root:not(#z#z#z) body :is(.grp-card, .zkcard, .acc, .vizbox, .cfg, .tile.fam, .st-adv) { background-image: none !important; }
+:root:not(#z#z#z) body :is(.grp-card, .zkcard, .acc, .st-adv, .st-card, .sxcard) { background-color: var(--zk-card); }
+/* a fold in a list is a row of it: a hairline above, no frame of its own */
+:root:not(#z#z#z) body :is(.zp-rows > .acc, #aa-classes .acc) { border: 0 !important; border-radius: 0 !important; background-color: transparent; box-shadow: none !important; }
+:root:not(#z#z#z) body :is(.zp-rows > * + .acc, #aa-classes .acc + .acc) { border-top: 1px solid var(--zk-line) !important; }
+/* a card inside a card is a part of it: a hairline, no second box */
+:root:not(#z#z#z) body .trsec-body .grp-card { border-radius: 0 !important; background-color: transparent; }
+/* a button's or a script's row is a line of its card, not a box in the box:
+   a hairline above it. A mapping you changed is white, one the EXO leaves
+   alone is quiet; neither is "chosen" */
+:root:not(#z#z#z) body .lrow.inrow { border: 0 !important; border-top: 1px solid var(--zk-line) !important; border-radius: 0; background-color: transparent; padding-left: 14px; padding-right: 14px; }
+:root:not(#z#z#z) body .safoldbody > .lrow.inrow:first-child { border-top: 0 !important; }
+:root:not(#z#z#z) body .lrow.inrow:active, :root:not(#z#z#z) body .lrow.inrow.zs-pressing { background-color: var(--zk-card3); }
+:root:not(#z#z#z) body .samap .inrow .satgt .intn { font-size: 15.5px; font-weight: 600; }
+:root:not(#z#z#z) body .samap .inrow.hasseq .satgt .intn { font-size: 16px; font-weight: 650; }
+/* the picture of a button is the button: no second frame round it */
+:root:not(#z#z#z) body .sacell:not(.nosrc) { border: 1px solid var(--zk-line); border-radius: 12px; background: var(--zk-card2); }
+/* lists: the bar in front of a script, a family's name, a preview */
+:root:not(#z#z#z) body .lrow.saitem:not(.sabroken) { border-left: 0 !important; padding-left: 16px; }
+:root:not(#z#z#z) body .samore { border: 1px solid var(--zk-line) !important; }
+:root:not(#z#z#z) body .sapreview { border-left: 0; padding-left: 0; }
+/* the config that is playing is the chosen one (the list on Configs has its own rows) */
+:root:not(#z#z#z) body .cfg:not(:where(.zh-cfgs > .cfg)) { border-color: var(--zk-line) !important; background-color: var(--zk-card) !important; }
+:root:not(#z#z#z) body .cfg:not(:where(.zh-cfgs > .cfg))[aria-current="true"] { border-color: var(--zp-on-edge) !important; background-color: color-mix(in srgb, var(--zk-accent) 9%, var(--zk-card)) !important; }
+/* a sheet's head is the sheet: no blue band and no two blue lines in it */
+:root:not(#z#z#z) body .ov-connwrap .sheet .shead { background: none; border-bottom: 0; }
+:root:not(#z#z#z) body .ovpanel-cap { background: none; border-bottom: 1px solid var(--zk-line); font-size: 14px; color: var(--zk-dim); }
+/* the choices of the first start: the picture keeps its colour, the frame does not */
+:root:not(#z#z#z) body .tile.fam { background-color: var(--zk-card) !important; }
+:root:not(#z#z#z) body .tile.fam.on { border-color: var(--zp-on-edge) !important; background-color: var(--zp-on) !important; }
+/* Calibration (Advanced): the red sentence at the top is the warning; the
+   cards under it are ordinary cards again */
+:root:not(#z#z#z) body .tr-adv { border-top-color: var(--zk-line); }
+:root:not(#z#z#z) body .tr-adv .trcard-title, :root:not(#z#z#z) body .tr-adv .sh { color: var(--zk-text) !important; }
+:root:not(#z#z#z) body.a11y-contrast :is(.grp-card, .zkcard, .aimch, .samapch, .acc, .item, .card, .satpl, .gdev, .vizbox, .drow, .hero, .st-adv, .st-card, .sxcard, .sahero, .cfg, .tile.fam, .lrow.inrow) { border-color: var(--zk-dim) !important; }
+:root:not(#z#z#z) body.a11y-contrast :is(.cfg[aria-current="true"], .tile.fam.on) { border-color: var(--zk-text) !important; box-shadow: inset 0 0 0 1px var(--zk-text); }
+
+/* L-03 ends here.
+   ------------------------------------------------------------------ */
+
+
+
+/* ==== L-04 ==== LABELS AND NUMBERS ARE PLAIN WORDS
+   ------------------------------------------------------------------ */
+
+/* Spaced capitals over the cards, spaced labels inside them, blue typewriter
+   numbers: three voices in one card. Now: sentence case, no spacing, and a
+   number is white, in the app's own type, with its unit. */
+/* over a group of cards */
+:root:not(#z#z#z) body :is(.sh, .pkh, .grp, .zksec, .st-h) { font-size: 14.5px; font-weight: 650; line-height: 1.3; letter-spacing: 0 !important;
+  text-transform: none; color: var(--zk-dim) !important; }
+:root:not(#z#z#z) body :is(.sh, .pkh)::after { display: none; }
+:root:not(#z#z#z) body :is(.sh, .pkh, .grp) button.gact { font-size: 14px; letter-spacing: 0; text-transform: none; }
+:root:not(#z#z#z) body .grp span.gact { font-size: 12.5px; letter-spacing: 0; text-transform: none; }
+/* the same in the rooms that brought their own: "Rarity", "One-time setup", "Example", "Move the frame one pixel" */
+:root:not(#z#z#z) body :is(.aa-freye, .aa-lsub, .aa-rarhd, .aa-pksh, .gb-eye, .rl-regs-h, .samapsub, .onb-k, .gtr-h, .bkmh) { font-size: 14.5px; font-weight: 650; line-height: 1.3; letter-spacing: 0; text-transform: none; color: var(--zk-dim); }
+:root:not(#z#z#z) body :is(.gf-fl, .gf-cl, .gf-fig figcaption, .hs-gun .gl, .hs-key .kn, .aimdev i, .saheye, .sabcap, .sxstephd b, .bigstat span, .gkey i) { letter-spacing: 0; text-transform: none; }
+:root:not(#z#z#z) body :is(.gf-fl, .gf-cl, .gf-fig figcaption) { font-size: 14px; font-weight: 600; color: var(--zk-text); }
+:root:not(#z#z#z) body .samapsub { padding: 14px 14px 8px; }
+:root:not(#z#z#z) body #edmenu .edgrp { font-size: 13px; line-height: 14px; font-weight: 650; letter-spacing: 0 !important; text-transform: none; color: var(--zk-dim) !important; }
+:root:not(#z#z#z) body #edmenu > .edgrp::after { display: none; }
+/* the name of a setting */
+:root:not(#z#z#z) body .flab, :root:not(#z#z#z) body #dbody.zkaim :is(.zkcard, .xcard) .fld .flab { font-size: 15.5px; font-weight: 600; line-height: 1.3;
+  letter-spacing: 0 !important; text-transform: none; color: var(--zk-text); }
+:root:not(#z#z#z) body .flab em, :root:not(#z#z#z) body #dbody.zkaim :is(.zkcard, .xcard) .fld .flab em { font-size: 13.5px; font-weight: 450; line-height: 1.35;
+  letter-spacing: 0; text-transform: none; color: var(--zk-dim); }
+/* a hint is a sentence: it starts like one, whoever wrote it */
+:root:not(#z#z#z) body .flab em::first-letter { text-transform: uppercase; }
+/* a small heading inside a card */
+:root:not(#z#z#z) body :is(.smtitle, .xsec, .zksub), :root:not(#z#z#z) body #dbody.zkaim :is(.zkcard, .xcard) :is(.smtitle, .xsec) { font-size: 15px; font-weight: 650;
+  letter-spacing: 0 !important; text-transform: none; color: var(--zk-text); }
+:root:not(#z#z#z) body :is(.zkcap, .zkglab, .zkinv span) { font-size: 13px; font-weight: 550; letter-spacing: 0; text-transform: none; color: var(--zk-dim); }
+/* numbers */
+:root:not(#z#z#z) body :is(.flab .rv, .stp .sv, .stp input.svedit, .zkv, .zkpct, .smval), :root:not(#z#z#z) body #dbody.zkaim .stp .sv {
+  font-family: inherit; font-weight: 650; letter-spacing: 0; color: var(--zk-text); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+:root:not(#z#z#z) body .flab .rv { font-size: 15.5px; }
+:root:not(#z#z#z) body .zkv { font-size: 15px; }
+/* the dot that meant "this one is kept on your EXO": every setting has it, so it says nothing */
+:root:not(#z#z#z) body .livedot { display: none; }
+/* small tags speak, they do not shout */
+:root:not(#z#z#z) body :is(.saherok, .sxch, .saxcurt i, .aa-outtxt em, .st-adv-tag, .cstate) { letter-spacing: 0; text-transform: none; }
+:root:not(#z#z#z) body.a11y-contrast :is(.sh, .pkh, .grp, .zksec, .st-h, .zkcap, .zkglab, .flab em) { color: var(--zk-text) !important; }
+
+/* L-04 ends here.
+   ------------------------------------------------------------------ */
+
+
+
+/* ==== L-05 ==== "?" SITS ON THE LINE IT EXPLAINS
+   ------------------------------------------------------------------ */
+
+/* The ring: the owner's violet (2026-10-14), thinner and smaller. It answers
+   when asked; it does not call. 24 px drawn, 48 px for the finger. */
+:root:not(#z#z#z) body .qh { width: 24px; height: 24px; font-size: 12.5px; font-weight: 700; line-height: 1; letter-spacing: 0; text-transform: none; border: 1px solid color-mix(in srgb, var(--purple) 60%, transparent) !important; background: none !important; }
+:root:not(#z#z#z) body .qh::after { inset: -13px; }        /* counted from inside its 1 px border: 22 + 26 = 48 (L-38) */
+:root:not(#z#z#z) body .qh[aria-expanded="true"] { border-color: var(--purple) !important; background: rgba(163,113,247,.22) !important; }
+/* on the line it explains (help-place.js puts it there) */
+:root:not(#z#z#z) body .qhrow.qhin { display: inline-flex; flex: none; justify-content: flex-start; position: relative; top: -1px; margin: -4px 0 -4px 8px; vertical-align: middle; }
+:root:not(#z#z#z) body .flab > .qhrow.qhin:has(+ .rv) { margin-right: auto; }
+:root:not(#z#z#z) body .zp-tie { white-space: nowrap; }
+:root:not(#z#z#z) body .zp-withq { display: flex; align-items: center; gap: 14px; }
+:root:not(#z#z#z) body .zp-withq > :first-child { flex: 1 1 auto; min-width: 0; }
+:root:not(#z#z#z) body .zp-withq > .qhrow.qhin { margin: 0 8px 0 0; }
+/* a long title leaves room for its "?" on its first line; one with a picture in front fills the line */
+:root:not(#z#z#z) body .zp-head { align-content: center; }
+:root:not(#z#z#z) body .zp-head > :is(.zp-h, .qhrow) { align-self: baseline; }
+:root:not(#z#z#z) body .zp-head > .zp-h:has(~ .qhrow) { max-width: calc(100% - 40px); }
+:root:not(#z#z#z) body .zp-head:has(> i, > img, > svg, > .zp-ico) > .zp-h { flex: 1 1 0; max-width: none; }
+/* a "?" with no words of its own to stand on keeps its corner */
+:root:not(#z#z#z) body .qhrow[data-qhp="alone"] { margin-top: 6px; }
+/* the answer: a violet slot, so it is clear where it opened (owner, 2026-12-23) */
+:root:not(#z#z#z) body .note.qhfold { background: color-mix(in srgb, var(--purple) 20%, var(--zk-card2)) !important; border: 1px solid color-mix(in srgb, var(--purple) 45%, transparent) !important; border-radius: 12px !important; box-shadow: none !important; margin: 6px 0 12px; padding: 12px 14px !important; color: var(--zk-text) !important; font-size: 14px; line-height: 1.5; text-align: left; text-transform: none; letter-spacing: 0; font-weight: 400; }
+:root:not(#z#z#z) body .grp-card > .note.qhfold { margin: 2px 14px 12px; }
+:root:not(#z#z#z) body .note.qhfold::before { display: none; }
+:root:not(#z#z#z) body .zm-row .lab { display: inline; }
+
+/* L-05 ends here.
+   ------------------------------------------------------------------ */
+
+
+
+/* ==== L-06 ==== SLIDERS: A FILLED PART, AND MINUS AND PLUS
+   ------------------------------------------------------------------ */
+
+/* The kit (ZS.rng) puts a minus and a plus at both ends, so nobody has to
+   drag. The way up to the knob is filled: you see the amount, not just a dot.
+   The fill is the knob's own border picture reaching left; an engine that
+   does not know that shows the plain rail. */
+:root:not(#z#z#z) { --zp-step: 48px; }
+:root:not(#z#z#z) body { --zp-rail: color-mix(in srgb, var(--zk-text) 26%, var(--zk-card2)); }
+:root:not(#z#z#z) body.a11y-big { --zp-step: 56px; }
+:root:not(#z#z#z) body .zp-rng { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; }
+:root:not(#z#z#z) body .fld.col > .zp-rng { margin-top: 6px; }
+:root:not(#z#z#z) body .zp-rng > input[type=range] { flex: 1 1 0; min-width: 0; width: auto; margin: 0; }
+:root:not(#z#z#z) body .zp-step { flex: none; width: var(--zp-step); height: var(--zp-step); padding: 0; border-radius: var(--zp-r-ctl); border: 1px solid var(--zk-line); background: var(--zk-card3); color: var(--zk-text);
+  font-family: inherit; font-size: 24px; font-weight: 500; line-height: 1; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+:root:not(#z#z#z) body .zp-step:active { background: color-mix(in srgb, var(--zk-accent) 24%, var(--zk-card3)); }
+:root:not(#z#z#z) body .zp-rng:has(> input:disabled) > .zp-step { opacity: .4; }
+:root:not(#z#z#z) body input[type=range]:is(.rng, .zk-rng, .saturborng) { -webkit-appearance: none; appearance: none; height: 48px !important; border-radius: 6px !important; overflow: hidden; box-shadow: none !important; cursor: pointer;
+  background: linear-gradient(var(--zp-rail), var(--zp-rail)) 50% 50% / calc(100% - 4px) 6px no-repeat !important; }
+:root:not(#z#z#z) body input[type=range]:is(.rng, .zk-rng, .saturborng)::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 28px !important; height: 28px !important; border-radius: 50%; border: 0; background: var(--zk-text) !important; box-shadow: none !important; transform: none !important;
+  border-image: linear-gradient(90deg, var(--zk-accent) 50%, transparent 0) 0 1 / calc(50% - 3px) 100vw / 0 100vw; }
+:root:not(#z#z#z) body input[type=range]:is(.rng, .zk-rng, .saturborng):active::-webkit-slider-thumb { background: #fff !important; }
+/* a slider with zero in the middle: no filled side, a mark at the middle */
+:root:not(#z#z#z) body input[type=range][min^="-"]:is(.rng, .zk-rng, .saturborng) { background: linear-gradient(var(--zk-dim), var(--zk-dim)) 50% 50% / 2px 16px no-repeat, linear-gradient(var(--zp-rail), var(--zp-rail)) 50% 50% / calc(100% - 4px) 6px no-repeat !important; }
+:root:not(#z#z#z) body input[type=range][min^="-"]:is(.rng, .zk-rng, .saturborng)::-webkit-slider-thumb { border-image: none; }
+:root:not(#z#z#z) body input[type=range]:is(.rng, .zk-rng, .saturborng)::-moz-range-thumb { width: 28px !important; height: 28px !important; border-radius: 50%; border: 0; background: var(--zk-text) !important; box-shadow: none !important; }
+:root:not(#z#z#z) body input[type=range]:is(.rng, .zk-rng, .saturborng)::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--zk-accent); }
+/* the controller's own cards: name and number on one line, the slider under it */
+:root:not(#z#z#z) body .zkrow:has(> .zp-rng) { flex-wrap: wrap; row-gap: 4px; padding: 6px 0; }
+:root:not(#z#z#z) body .zkrow > .zp-rng { order: 3; flex: 1 0 100%; }
+:root:not(#z#z#z) body .zkrow:has(> .zp-rng) > .zkl { flex: 1 1 auto; }
+:root:not(#z#z#z) body .zkcurverow > .zp-rng { flex: 1 1 0; }
+:root:not(#z#z#z) body .sxstkrow > .zp-rng { flex: 1 1 0; }
+/* a script that is one number (Rapid fire's speed, a pull): its row shows the
+   name, the switch and the arrow; the number and its slider have the whole
+   width under them, so a finger has room between the two keys */
+:root:not(#z#z#z) body .lrow.inrow:has(.saturbo) { flex-wrap: wrap; row-gap: 2px; }
+:root:not(#z#z#z) body .lrow.inrow:has(.saturbo) > .satgt { display: contents; }
+:root:not(#z#z#z) body .lrow.inrow:has(.saturbo) > .satgt > .intn { flex: 1 1 0; min-width: 0; }
+:root:not(#z#z#z) body .lrow.inrow:has(.saturbo) > .rt { order: 1; }
+:root:not(#z#z#z) body .lrow.inrow:has(.saturbo) > .satgt > :is(.saturbo, .sarowtags, .sarowwarn, em) { order: 2; flex: 1 0 100%; min-width: 0; }
+:root:not(#z#z#z) body .lrow.inrow.saoffrow:has(.saturbo) > .satgt > * { opacity: .55; }
+:root:not(#z#z#z) body .saturbol { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--zk-dim); }
+:root:not(#z#z#z) body .saturbol b { font-size: 15.5px; font-weight: 650; color: var(--zk-text); font-variant-numeric: tabular-nums; }
+/* the number box with a minus and a plus: the same white signs as the slider's keys */
+:root:not(#z#z#z) body .stp button, :root:not(#z#z#z) body #dbody.zkaim .stp button { color: var(--zk-text); }
+
+/* L-06 ends here.
+   ------------------------------------------------------------------ */
+
+
+
+/* ==== L-07 ==== THE TOP BAR: "SAVED" IS NOT A BUTTON
+   ------------------------------------------------------------------ */
+
+/* When nothing has to be saved there is nothing to press, so "Saved" is two
+   quiet words with a tick, no box. It becomes the red Save key (the owner's,
+   D257) only when there is something to save. A tap still answers. */
+:root:not(#z#z#z) body .panel > .phead > .savechip:not(.dirty):not(.saving) { background: none; border-color: transparent; box-shadow: none;
+  color: var(--zk-dim); font-size: 13.5px; font-weight: 550; padding: 0 4px; }
+:root:not(#z#z#z) body .panel > .phead > .savechip.saved { color: var(--zk-text); }
+:root:not(#z#z#z) body .panel > .phead > .savechip.saved .svg-i { color: #3ddc84; font-size: 14px; }
+:root:not(#z#z#z) body .panel > .phead > .savechip.dirty { border-radius: var(--zp-r-ctl); font-size: 15px; padding: 0 14px; }
+:root:not(#z#z#z) body.a11y-contrast .panel > .phead > .savechip:not(.dirty):not(.saving) { color: var(--zk-text); }
+
+/* L-07 ends here.
+   ------------------------------------------------------------------ */
+
+
+
+/* ==== L-08 ==== THE BOTTOM BAR IS ONE LINE
+   ------------------------------------------------------------------ */
+
+/* Two rows and about 130 px of every settings page, mostly empty. One line
+   now: what is plugged in (picture and name; two or more: pictures only),
+   then what you press and what the console gets. Every page wins 50 px. */
+:root:not(#z#z#z) { --dvb-h: 46px; }
+:root:not(#z#z#z) body.zs-short { --dvb-h: 46px; }
+:root:not(#z#z#z) body .devbar { flex-direction: row; align-items: center; gap: 12px; padding: 7px 14px; border-top: 1px solid var(--zk-line); box-shadow: none; }
+:root:not(#z#z#z) body.zs-app .devbar { padding-bottom: max(7px, env(safe-area-inset-bottom, 0px)); }
+:root:not(#z#z#z) body .devbar > .dvb-devs { flex: 0 0 auto; max-width: 66%; min-width: 0; gap: 6px; }
+:root:not(#z#z#z) body .devbar > .dvb-act { flex: 1 1 0; min-width: 0; }
+:root:not(#z#z#z) body .devbar .dvb-chip { padding: 0; min-height: 30px; gap: 6px; border: 0; background: none !important; }
+:root:not(#z#z#z) body .devbar .dvb-chip .dvb-art .dvb-pic { width: 34px; height: 26px; }
+:root:not(#z#z#z) body .devbar .dvb-meta b { font-size: 13px; font-weight: 550; color: var(--zk-text); }
+:root:not(#z#z#z) body .devbar .dvb-meta i { font-size: 11px; }
+:root:not(#z#z#z) body .devbar :is(.dvb-empty, .dvb-idle) { font-size: 12.5px; opacity: 1; color: var(--zk-dim); }
+/* what you press, then what it becomes. The four bars give way first, so
+   nothing runs out at the right while a key with a long name is held */
+:root:not(#z#z#z) body .devbar > .dvb-act { gap: 8px; overflow: hidden; }
+:root:not(#z#z#z) body .devbar .dvb-key { flex: none; font-size: 12px; padding: 3px 8px; }
+:root:not(#z#z#z) body .devbar .dvb-stick { flex: 0 1 auto; min-width: 0; gap: 4px; font-size: 11px; }
+:root:not(#z#z#z) body .devbar .dvb-bar { flex: 0 1 26px; width: 26px; min-width: 8px; }
+@media (max-width: 374px) {
+  :root:not(#z#z#z) body .dvb-devs:has(+ .dvb-act > .dvb-stick) .dvb-meta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* two devices and more: their pictures say it, the names stay for a screen reader */
+@media (max-width: 479px) {
+  :root:not(#z#z#z) body .devbar .dvb-list:has(> .dvb-chip + .dvb-chip) .dvb-meta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* Pass-through Mode takes the whole line, still yellow, but it does not pulse.
+   (The devices look at the strip beside them, not .devbar into itself: this
+   strip is drawn up to 30 times a second, see L-43.) */
+:root:not(#z#z#z) body .devbar > .dvb-devs:has(+ .dvb-act.navmode) { display: none; }
+:root:not(#z#z#z) body .devbar > .dvb-act.navmode { margin: 0; padding: 3px 10px; min-height: 34px; box-sizing: border-box; animation: none; box-shadow: inset 0 0 0 1px rgba(227,179,65,.62); }
+:root:not(#z#z#z) body .dvb-navttl { letter-spacing: .02em; }
+
+/* L-08 ends here.
+   ------------------------------------------------------------------ */
+
+
+
+/* ==== L-09 ==== THE MENU DOORS ARE QUIET
+   ------------------------------------------------------------------ */
+
+/* Five doors in five metals (D438) all shouted. The picture says which door
+   it is; the frame is the same thin line for all. Only AI Scripts keeps a
+   breath of violet: that is where the EXO does something no controller can.
+   Heights, order, the pictures' soft edges (asked four times) and the light
+   behind the menu when a door is pressed stay as they were. */
+:root:not(#z#z#z) body #edmenu > .item { border: 1px solid var(--zk-line) !important; border-radius: var(--zp-r-card) !important; box-shadow: none !important; background-image: none !important; }
+:root:not(#z#z#z) body #edmenu > .item.has-pic { background-image: linear-gradient(90deg, #000 0, #000 calc(var(--picw, 96px) * .45),
+  color-mix(in srgb, #000 55%, transparent) var(--picw, 96px), transparent calc(var(--picw, 96px) + 110px)) !important; }
+:root:not(#z#z#z) body #edmenu.edsimple > .item.has-pic { background-image: linear-gradient(90deg, #000 0, #000 18%, color-mix(in srgb, #000 55%, transparent) 40%, transparent 68%) !important; }
+:root:not(#z#z#z) body #edmenu > .item[data-room="auto"] { border-color: color-mix(in srgb, var(--zp-ai) 62%, transparent) !important;
+  background-color: color-mix(in srgb, var(--zp-ai) 9%, var(--zk-card)) !important; }
+:root:not(#z#z#z) body #edmenu > .item:active, :root:not(#z#z#z) body #edmenu > .item.zs-pressing { background-color: var(--zk-card3) !important; box-shadow: none !important; }
+:root:not(#z#z#z) body #edmenu > .item .lab { letter-spacing: 0; font-weight: 650; }
+:root:not(#z#z#z) body #edmenu.edsimple > .item .lab { font-size: 19px; letter-spacing: 0; }
+:root:not(#z#z#z) body #edmenu > .item .hint { color: var(--zk-dim); }
+/* the config's picture gives 16 px, so the Advanced door under it is in sight on a 844 px phone */
+:root:not(#z#z#z) body #edmenu.edsimple > .edstat { min-height: 164px; }
+/* it stands under the heading "Advanced" and its line says "PC" */
+:root:not(#z#z#z) body #edmenu .item.studio-wm .st-row-tag { display: none; }
+:root:not(#z#z#z) body.a11y-contrast #edmenu > .item { border-color: var(--zk-dim) !important; background-image: none !important; }
+
+/* L-09 ends here.
+   ------------------------------------------------------------------ */
+
+
+
+/* ==== L-10 ==== SMALL ICONS ARE FLAT
+   ------------------------------------------------------------------ */
+
+/* Chrome pictures, neon pictures and drawn lines stood side by side. The
+   small icons are the same licensed pictures (D91), painted flat in the
+   text's colour. An icon keeps its own colour only where the colour is the
+   message: ok, warning, record, a light. The owner's mouse and keyboard art
+   and the console marks are never painted. */
+:root:not(#z#z#z) body img.ico3d:not(.mkbpic):not([class*="ico3d-light"]):not(.ico3d-ok):not(.ico3d-on):not(.ico3d-warn):not(.ico3d-warning):not(.ico3d-record):not(.ico3d-battery-low):not(.ico3d-question-red):not(.ico3d-playstation):not(.ico3d-xbox):not(.ico3d-switch):not(.ico3d-mouse):not(.ico3d-keycap) {
+  filter: brightness(0) invert(.92) !important; }
+/* the little tiles in front of Aim's cards: one neutral tile, not green, blue and violet */
+:root:not(#z#z#z) body .zkic { color: var(--zk-text) !important; background: var(--zk-card2) !important; border: 1px solid var(--zk-line); }
+/* ...and in front of a fold: the same 44 px tile as in the lists */
+:root:not(#z#z#z) body .acc > .ah > .aicon { width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--zk-card2); color: var(--zk-text); }
+:root:not(#z#z#z) body :is(.btn.primary, .newcfg, .zp-next) img.ico3d:not(.mkbpic) { filter: brightness(0) !important; }
+:root:not(#z#z#z) body :is(.btn.primary:disabled, .btn.primary[aria-disabled="true"]) img.ico3d:not(.mkbpic) { filter: brightness(0) invert(.62) !important; }
+:root:not(#z#z#z) body .btn.danger img.ico3d:not(.mkbpic) { filter: brightness(0) invert(.72) sepia(.55) saturate(6) hue-rotate(318deg) !important; }
+
+/* L-10 ends here.
+   ------------------------------------------------------------------ */
+
+
+
+/* ==== L-11 ==== THE DOOR PICTURES ARE ONE FAMILY
+   ------------------------------------------------------------------ */
+
+
+/* L-11 ends here.
+   ------------------------------------------------------------------ */
+
+
+
+/* ==== L-12 ==== THE LIGHT BEHIND A ROOM
+   ------------------------------------------------------------------ */
+
+/* The soft light behind a room keeps its colour, but Aim's yellow turned
+   olive on the grey ground and pink filled half the screen. One step
+   calmer, and Aim's light is the amber of its picture. */
+:root:not(#z#z#z) body .screen { --amb-ka: 26%; --amb-kb: 22%; }
+:root:not(#z#z#z) body.zs-oled .screen { --amb-ka: 20%; --amb-kb: 15%; }
+:root:not(#z#z#z) body #detail:has(> #dbody[data-tint="aim"]) { --amb-room: #ff8a3c; --amb-ka: 19%; }
+:root:not(#z#z#z) body #detail:has(> #dbody[data-tint="smart"]), :root:not(#z#z#z) body #detail:has(> #dbody[data-tint="auto"]) { --amb-room: var(--zp-ai); }
+
+/* L-12 ends here.
+   ------------------------------------------------------------------ */
+
+
+
+/* ==== L-13 ==== The Script Maker's coloured slabs are gone
+   ------------------------------------------------------------------ */
+
+/* Purple, blue and coral slabs (zs-flat.css 21 and 24) became rows of one
+   list (M-12), so their colours are deleted there. The Lab's button on a
+   gun's own page keeps the violet edge, as quiet as the Lab's row. */
+:root:not(#z#z#z) body #sa-recoilws { background: color-mix(in srgb, var(--zp-ai) 10%, var(--zk-card3)) !important; color: var(--zk-text) !important; box-shadow: none !important;
+  border: 1.5px solid color-mix(in srgb, var(--zp-ai) 62%, transparent) !important; }
+
+/* L-13 ends here.
+   ------------------------------------------------------------------ */
+
+
+
+/* ==== L-14 ==== (free)
+   ------------------------------------------------------------------ */
+
+
+/* L-14 ends here.
+   ------------------------------------------------------------------ */
+
+
+
+/* ==== L-15 ==== ONE ARROW
+   ------------------------------------------------------------------ */
+
+/* Two arrows stood side by side in one list: a typed "›" in five sizes and
+   the drawn one of the new rows. The drawn one everywhere; where a part
+   opens in place it turns down, as before. */
+:root:not(#z#z#z) body :is(.chev, .safoldchev, .wl-cardchev, .sxtimechev, .xchev, .tradv-chev, .gtr-chev, .gs-foldchev, .gfl-chev, .gf-chev, .gb-chev, .dp-chev, .zkchev, .aa-outgo, .zw-cv, .wzgo, .hs-req-cv, .trdev-chev, .hs-cog > .cv, .rt > .arrow) {
+  display: inline-block; flex: none; width: 9px; min-width: 9px; height: 16px; min-height: 0; padding: 0; font-size: 0 !important; line-height: 0; align-self: center; background: var(--zk-dim);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 16'%3E%3Cpath d='M1.4 1.4 7.6 8l-6.2 6.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 16'%3E%3Cpath d='M1.4 1.4 7.6 8l-6.2 6.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+:root:not(#z#z#z) body .acc[data-key="danger"] > .ah .chev { background: #ff9890; }
+:root:not(#z#z#z) body.a11y-contrast :is(.chev, .zp-go, .safoldchev, .rt > .arrow) { background: var(--zk-text); }
+
+/* L-15 ends here.
+   ------------------------------------------------------------------ */
+
+
+
+/* ==== L-16 ==== (free)
+   ------------------------------------------------------------------ */
+
+/* ==== L-46 ==== HOME FITS UNDER THE STATUS BAR, WITH LARGE TEXT TOO
+   ------------------------------------------------------------------ */
+
+/* H-43 fitted HOME on small phones without the bar every real phone has at
+   its top. With it, 3 to 10 px of the Assistant's row stayed under the edge on
+   an iPhone SE and a small Galaxy with the largest text, and the whole row on
+   a 360 x 640 phone. Only the picture gives height, so it may give more: down
+   to an even 10 px round the one key on it. A phone with room shows it as
+   large as before. */
+:root:not(#z#z#z) body:not(.zs-short) #home > .hs-art:not(.navon) { min-height: 70px; }
+:root:not(#z#z#z) body.a11y-big:not(.zs-short) #home > .hs-art:not(.navon) { min-height: 78px; }
+/* 360 px with the largest text is narrower inside than the smallest phone
+   (310 px). The Wi-Fi light took a line of its own there and the Assistant's
+   sentence broke for one word: 50 px. The light stands alone now, as D1814
+   does on the smallest phone (its colour, its box and its spoken name stay),
+   and the row's edges give the sentence the 8 px it lacked. */
+@media (max-width: 374px) {
+  :root:not(#z#z#z) body.a11y-xl .hs-link .hd-wifi .zw-ck { display: none; }
+  :root:not(#z#z#z) body.a11y-xl .hs-link .zsh-row { gap: 8px; padding-left: 10px; padding-right: 2px; }
+}
+/* the card's edges as on the smallest phone (H-43) */
+@media (max-height: 700px) {
+  :root:not(#z#z#z) body.a11y-xl:not(.zs-short) #home > .hs-link { margin: 8px 0; }
+}
+
+/* L-46 ends here.
+   ------------------------------------------------------------------ */
+
+/* L-16 ends here.
+   ------------------------------------------------------------------ */
+
+
+
+/* ==== L-17 ==== (free)
+   ------------------------------------------------------------------ */
+
+/* ==== L-47 ==== THE WEAPON CARD KEEPS ITS HEIGHT
+   ------------------------------------------------------------------ */
+
+/* With no gun to name, the card's big line is a sentence ("Looking for your
+   weapon", H-72). It took a second line on most phones, so all of HOME moved
+   by 21 px each time the gun went away or came back, in the middle of a match.
+   The small label over it says nothing the sentence does not, so it gives its
+   line (a screen reader still says it), a sentence is a little smaller than a
+   gun's name, and every card is as high as one with a sentence of two lines. */
+:root:not(#z#z#z) body .hs-gun:not(.hs-ag) { min-height: 81px; }
+:root:not(#z#z#z) body .hs-gun:not(.is-ok, .hs-ag) .gn { font-size: 16px; }
+:root:not(#z#z#z) body .hs-gun:not(.is-ok, .hs-ag) .gl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* L-47 ends here.
+   ------------------------------------------------------------------ */
+
+/* L-17 ends here.
+   ------------------------------------------------------------------ */
+
+
+
+/* ==== L-18 ==== (free)
+   ------------------------------------------------------------------ */
+
+/* ==== L-48 ==== WHAT IS PLUGGED IN IS NEVER CUT ON HOME
+   ------------------------------------------------------------------ */
+
+/* "PS5 Mode, Mouse & Keyboard" lost its end with large text and on the
+   smallest phone. What is plugged in takes the next line now, in one piece. */
+:root:not(#z#z#z) body .hs-link .lk .hd-meta { white-space: normal; }
+:root:not(#z#z#z) body .hs-link .lk .hd-meta .hd-inp { display: inline-block; }
+
+/* L-48 ends here.
+   ------------------------------------------------------------------ */
+
+/* L-18 ends here.
+   ------------------------------------------------------------------ */
+
+
+/* ==== L-37 ==== A LONG MESSAGE IS A CARD, NOT A HUGE PILL
+   ------------------------------------------------------------------ */
+
+/* one line still looks like a pill; four lines ("Your EXO is not connected.
+   What you change here ...") lost their corners to the round ends */
+:root:not(#z#z#z) body .toast { border-radius: 26px; }
+
+/* L-37 ends here.
+   ------------------------------------------------------------------ */
+
+
+
+/* ==== L-31 ==== THE LONG PAGES, WHOLE
+   ------------------------------------------------------------------ */
+
+/* Seen on the long pages, whole. */
+/* General, Console connection: the arrow of L-15, and no line under the last row */
+:root:not(#z#z#z) body .ovconn-box > .arrow { display: block; flex: none; width: 9px; height: 16px; font-size: 0; line-height: 0; background: var(--zk-dim);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 16'%3E%3Cpath d='M1.4 1.4 7.6 8l-6.2 6.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 16'%3E%3Cpath d='M1.4 1.4 7.6 8l-6.2 6.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+:root:not(#z#z#z) body .ovconn-input > .fld { border-bottom: 0; box-shadow: none; }
+/* a list under a card keeps its distance (Accessibility: "Our accessibility statement") */
+:root:not(#z#z#z) body .grp-card + .zp-rows { margin-top: 12px; }
+/* Factory reset is not a neighbour of a switch: a shaky thumb needs the room */
+:root:not(#z#z#z) body #g-freset { margin-top: 28px; }
+/* Quick scripts on a gun's page: four tiles stand two and two, as in the list of guns, and the drawn one is as flat as the others */
+:root:not(#z#z#z) body .saquickrow:has(> :nth-child(4)) { grid-template-columns: repeat(2, 1fr); }
+:root:not(#z#z#z) body .saquickrow > .btn.saquick > svg, :root:not(#z#z#z) body .gb-mini > svg { color: var(--zk-text); }
+
+/* L-31 ends here.
+   ------------------------------------------------------------------ */
+
+
+/* ==== L-27 ==== NOTHING IS CUT, SQUEEZED OR ALONE ON A LINE
+   ------------------------------------------------------------------ */
+
+/* Seen on pictures of the whole app at 320, 360 and 393 px. */
+/* "Showing Mouse & Keyboard": the words start at the left, on one line where they fit */
+:root:not(#z#z#z) body :is(.aimswitch, .samapswitch) { text-align: left; }
+:root:not(#z#z#z) body :is(.aimswitch, .samapswitch) > b { flex: 1 1 auto; min-width: 0; line-height: 1.25; }
+:root:not(#z#z#z) body :is(.aimswitch, .samapswitch) > span { flex: none; margin-left: 0; }
+/* a ready-made script: no ruled line under its small picture (a leftover of
+   the old cards), and "already on X key" starts under the name */
+:root:not(#z#z#z) body .card > .ci { padding-bottom: 0; border-bottom: 0; box-shadow: none; }
+:root:not(#z#z#z) body .card.satpl > .cn { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+:root:not(#z#z#z) body .card.satpl > .cn > .satpon { margin-left: 0; }
+/* "Hold X and swipe to keep turning" is a sentence, not a tag that loses its end */
+:root:not(#z#z#z) body .inrow .satgt > em.sataem { flex: 1 0 100%; min-width: 0; padding: 0; border: 0; border-radius: 0; white-space: normal; font-size: 13.5px; font-weight: 500; line-height: 1.35; }
+/* Quick scripts: its "?" is level with its name and its arrow */
+:root:not(#z#z#z) body .acc.gb-row > .qhrow { top: 0; height: 56px; align-items: center; }
+/* the Lab: two rows of buttons never touch, also with a closed explanation between them */
+:root:not(#z#z#z) body .rw-row ~ .rw-row { margin-top: 8px; }
+/* "Strength wobble": its words have the whole width, the tick and the number stand under them */
+:root:not(#z#z#z) body .fld:has(> .rw-vmag-row) { flex-wrap: wrap; row-gap: 8px; }
+:root:not(#z#z#z) body .fld:has(> .rw-vmag-row) > .salab { flex: 1 1 100%; }
+:root:not(#z#z#z) body .fld > .rw-vmag-row { flex: 1 1 100%; justify-content: space-between; }
+/* the two ways out of a button's panel: the words take a second line, not an end cut off */
+:root:not(#z#z#z) body .saunbindfoot > .btn { white-space: normal; line-height: 1.15; }
+/* the smallest phones: six page names, and a gun class with its count, fit side by side */
+@media (max-width: 345px) {
+  :root:not(#z#z#z) body .sasimple .sabseg.sabseg.sabseg.sabseg > button:nth-child(n) { padding: 0 2px; font-size: 12.5px; }
+  :root:not(#z#z#z) body .acc.aa-cls .aa-clspic { width: 58px; }
+}
+
+/* L-27 ends here.
+   ------------------------------------------------------------------ */
+
+
+/* ==== L-28 ==== THE LAST LOOK
+   ------------------------------------------------------------------ */
+
+/* What the finished pictures still showed. */
+/* two even lines instead of a long one and a word alone under it: the second
+   line of doors and rows, headings. Everywhere else: no word alone at the end */
+body { text-wrap: pretty; }
+:root:not(#z#z#z) body :is(#edmenu > .item .hint, .zp-txt > *, .zp-h, .saplan .st, .gsreq-h, .ttx > *) { text-wrap: balance; }
+/* one kind of minus and plus: the room's colour made them look chosen */
+@media not (prefers-contrast: more) {
+  :root:not(#z#z#z) body:not(.a11y-contrast) [data-tint] .stp button { border-width: 0; border-color: var(--zs2-cut); background-image: linear-gradient(180deg, var(--zs2-ctl-a), var(--zs2-ctl-b)); }
+  :root:not(#z#z#z) body:not(.a11y-contrast) [data-tint] .stp button:first-child { border-right-width: 1px; }
+  :root:not(#z#z#z) body:not(.a11y-contrast) [data-tint] .stp button:last-child { border-left-width: 1px; }
+}
+/* "Speed 13 taps a second (fast)": the word is not a second value */
+:root:not(#z#z#z) body .flab > .safeath { margin-left: 2px; color: var(--zk-dim); font-size: 13.5px; font-weight: 500; }
+:root:not(#z#z#z) body .flab > .safeath:not(:empty)::before { content: "("; }
+:root:not(#z#z#z) body .flab > .safeath:not(:empty)::after { content: ")"; }
+/* the bolt of Quick scripts is flat like every small icon (L-10) */
+:root:not(#z#z#z) body .gb-ico { color: var(--zk-text); }
+/* "Recognise guns too": its sentence belongs to the switch, no line between them */
+:root:not(#z#z#z) body .aa-kind > .fld { border-bottom: 0; box-shadow: none; padding-bottom: 2px; }
+/* a "?" never falls onto a line of its own under its label (help-place.js must
+   not cut a label's words: they name the saved setting). It takes no width,
+   and the words keep its place free */
+:root:not(#z#z#z) body .fld:not(.col) > .flab:has(> .qhrow.qhin:last-child, > .qhrow.qhin + em:last-child) { padding-right: 34px; }
+:root:not(#z#z#z) body .fld:not(.col) > .flab > .qhrow.qhin:is(:last-child, :has(+ em:last-child)) { width: 0; margin-right: -8px; }
+:root:not(#z#z#z) body .fld:not(.col) > .flab > .qhrow.qhin:is(:last-child, :has(+ em:last-child)) > .qh { flex: none; }
+:root:not(#z#z#z) body .fld:not(.col) > .flab > .qhrow.qhin + em:last-child { margin-right: -34px; }
+/* the same for a sentence that is not a title (the update sheet). The :where()
+   comes first on purpose: without it the browser asks every element of the app
+   what stands behind it, and remembers that it did (L-43) */
+:root:not(#z#z#z) body .zp-head > :where(.zp-head > *):not(.qhrow):has(+ .qhrow) { max-width: calc(100% - 40px); }
+/* the small line under a control belongs to it: no line between the two */
+:root:not(#z#z#z) body .fld:has(+ .trfoot, + .qhfold + .trfoot) { border-bottom: 0; box-shadow: none; padding-bottom: 6px; }
+/* a gun class: its name stays whole, the count beside it breaks first */
+:root:not(#z#z#z) body .acc.aa-cls > .ah > .aa-clsname { flex: 0 1 auto; }
+:root:not(#z#z#z) body .acc.aa-cls > .ah > .aa-clscount { flex: 0 1000 auto; }
+/* five page names of a chooser in one line, like the six of a button's panel */
+:root:not(#z#z#z) body .sabseg:has(> button:nth-child(5)) { gap: 4px; flex-wrap: nowrap; }
+:root:not(#z#z#z) body .sabseg:has(> button:nth-child(5):last-child) > button { flex: 1 1 auto; min-width: 0; padding: 0 3px; font-size: 13px; white-space: nowrap; }
+/* the smallest phones: "Showing Mouse & Keyboard" on one line. The two pictures
+   of it stand on HOME and in the bar below */
+@media (max-width: 345px) {
+  :root:not(#z#z#z) body :is(.aimswitch, .samapswitch) { gap: 6px; padding-left: 12px; padding-right: 12px; }
+  :root:not(#z#z#z) body :is(.aimswitch, .samapswitch) > .mkbhead { display: none; }
+}
+/* the developer's command line has the app's own edge */
+:root:not(#z#z#z) body #g-dbg { border: 1px solid var(--zk-line); background: var(--zk-card2); color: var(--zk-text); }
+
+/* L-28 ends here.
+   ------------------------------------------------------------------ */
+
+
+/* ==== L-34 ==== LARGE TEXT, LARGE CONTROLS, THE SMALLEST PHONES
+   ------------------------------------------------------------------ */
+
+/* Seen on pictures of a 360 px phone with extra large text and large controls,
+   and at 320 px. At the normal size only a sheet's close key grows a little. */
+/* the pages of a button's panel: two rows of three ("Butt…, Mo…, A…" before) */
+:root:not(#z#z#z) body:is(.a11y-text, .a11y-big) .sabseg.sabseg.sabseg.sabseg:has(> button:nth-child(5)) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:root:not(#z#z#z) body:is(.a11y-text, .a11y-big) .sabseg.sabseg.sabseg.sabseg:has(> button:nth-child(5)) > button:nth-child(n) { padding: 0 4px; font-size: 14px; }
+/* a script's setting: its name never lies under its keys. Where the two do not
+   fit side by side the keys take the next line ("Started by", "How hard it pulls down") */
+:root:not(#z#z#z) body .fld:not(.col):has(> .salab + :is(.pbtn, .stp)) { flex-wrap: wrap; row-gap: 10px; }
+:root:not(#z#z#z) body .fld:not(.col) > .salab:has(+ .pbtn) { flex: 1 1 70px; }
+:root:not(#z#z#z) body .fld:not(.col) > .salab:has(+ .stp) { flex: 1 1 100px; }
+:root:not(#z#z#z) body .fld:not(.col) > .salab + :is(.pbtn, .stp) { margin-left: auto; }
+/* "Behaves" stands over its answer, which stays on one line */
+:root:not(#z#z#z) body:is(.a11y-text, .a11y-big) .sapill:has(> i) { display: inline-grid; grid-template-columns: auto auto; column-gap: 8px; row-gap: 0; text-align: left; }
+:root:not(#z#z#z) body:is(.a11y-text, .a11y-big) .sapill > i { grid-column: 1 / -1; font-size: 12px; line-height: 1.2; }
+:root:not(#z#z#z) body:is(.a11y-text, .a11y-big) .sapill > i + b { white-space: nowrap; }
+/* a row with a picture: a value that would squeeze the words stands under them */
+:root:not(#z#z#z) body.a11y-text .zp-row:has(> .zp-ico):has(> .zp-txt > em):has(> .zp-val) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; row-gap: 2px; }
+:root:not(#z#z#z) body.a11y-text .zp-row:has(> .zp-txt > em) > .zp-ico + .zp-txt { grid-area: 1 / 2; }
+:root:not(#z#z#z) body.a11y-text .zp-row:has(> .zp-txt > em) > .zp-ico { grid-row: 1 / span 2; }
+:root:not(#z#z#z) body.a11y-text .zp-row:has(> .zp-ico):has(> .zp-txt > em) > .zp-val { grid-area: 2 / 2; justify-self: start; max-width: 100%; text-align: left; }
+:root:not(#z#z#z) body.a11y-text .zp-row:has(> .zp-ico):has(> .zp-txt > em) > .zp-go { grid-area: 1 / 3 / span 2; }
+@media (max-width: 345px) {
+  :root:not(#z#z#z) body .zp-row:has(> .zp-ico):has(> .zp-txt > em):has(> .zp-val) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; row-gap: 2px; }
+  :root:not(#z#z#z) body .zp-row:has(> .zp-txt > em) > .zp-ico + .zp-txt { grid-area: 1 / 2; }
+  :root:not(#z#z#z) body .zp-row:has(> .zp-txt > em) > .zp-ico { grid-row: 1 / span 2; }
+  :root:not(#z#z#z) body .zp-row:has(> .zp-ico):has(> .zp-txt > em) > .zp-val { grid-area: 2 / 2; justify-self: start; max-width: 100%; text-align: left; }
+  :root:not(#z#z#z) body .zp-row:has(> .zp-ico):has(> .zp-txt > em) > .zp-go { grid-area: 1 / 3 / span 2; }
+}
+/* the way back and a sheet's close key: they answer on more than 48 px (the
+   space around the drawn key counts too); with large controls they are 56 px */
+:root:not(#z#z#z) body .panel > .phead > .pback { position: relative; overflow: visible; }
+:root:not(#z#z#z) body .panel > .phead > .pback::after { content: ""; position: absolute; inset: -8px -8px -4px -12px; }
+:root:not(#z#z#z) body .sheet .shead .sclose { width: 48px; height: 48px; }
+:root:not(#z#z#z) body.a11y-big .panel > .phead > .pback { width: 56px; min-width: 56px; max-width: 56px; height: 56px; min-height: 56px; }
+:root:not(#z#z#z) body.a11y-big .panel > .phead > .ptitle { padding-bottom: 18px; }
+:root:not(#z#z#z) body.a11y-big .panel > .phead > .ptitle.has-pic { padding-bottom: 13px; }
+:root:not(#z#z#z) body.a11y-big :is(#editor > .phead > .ptitle, .panel > .phead > .ptitle.has-scope) { padding-bottom: 11px; }
+:root:not(#z#z#z) body.a11y-big .panel > .phead > .savechip { min-height: 56px; }
+:root:not(#z#z#z) body.a11y-big .sheet .shead .sclose { width: 56px; height: 56px; }
+/* HOME, large text: "WI-FI" stays inside its ring; where there is no room at
+   all the sign takes the next line */
+:root:not(#z#z#z) body.a11y-text .hs-link .lk { gap: 8px; }
+:root:not(#z#z#z) body.a11y-text .hs-link .hd-name { flex-wrap: wrap; gap: 4px 5px; }
+/* the strip at the bottom, large text: while a stick moves its four bars get
+   the room of the controller's name (R2 fell off the right edge) */
+@media (max-width: 479px) {
+  :root:not(#z#z#z) body.a11y-text .dvb-devs:has(+ .dvb-act > .dvb-stick) .dvb-meta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* the keys of a button's panel, large text: "Options" is written out */
+:root:not(#z#z#z) body.a11y-text .sabgrow { gap: 5px; }
+:root:not(#z#z#z) body.a11y-text .sabgrow .sabkey { padding: 2px 0; }
+:root:not(#z#z#z) body.a11y-text .sabgrow .sabkey > i { font-size: 11.5px; }
+/* a sentence with a quiet button beside it ("Use the newer one"): where the
+   sentence would stand in six short lines, the button takes the next line */
+:root:not(#z#z#z) body .lrow:has(> .src.say + .btn.ghost) { flex-wrap: wrap; }
+:root:not(#z#z#z) body .lrow > .src.say:has(+ .btn.ghost) { flex: 1 1 170px; }
+:root:not(#z#z#z) body .lrow > .src.say + .btn.ghost { margin-left: auto; }
+
+/* L-34 ends here.
+   ------------------------------------------------------------------ */
+
+
+/* ==== L-36 ==== THREE SMALL THINGS
+   ------------------------------------------------------------------ */
+
+/* on a wide screen the yellow NOTE is as wide as the cards under it */
+:root:not(#z#z#z) body.zs-wide .inmis-slot { padding-left: max(18px, calc((100% - var(--zs-read)) / 2)); padding-right: max(18px, calc((100% - var(--zs-read)) / 2)); }
+/* the smallest phones: four short choices in one line ("Off" of Sync to game
+   stood alone in a second one). Four long ones still take two lines */
+@media (max-width: 345px) {
+  :root:not(#z#z#z) body .seg2:not(.ovrate .seg2) > button:is(:nth-child(4):last-child, :has(~ button:nth-child(4):last-child)) { flex: 1 1 auto; min-width: 0; padding: 0 6px; }
+}
+
+/* L-36 ends here.
+   ------------------------------------------------------------------ */
+
+
+/* ==== L-44 ==== EVERY ROOM HAS ITS OWN COLOUR AGAIN
+   ------------------------------------------------------------------ */
+
+/* The owner, 2026-12-23: the grey doors (L-09) were harder to find than the
+   coloured ones. A room is found by its colour before its name is read. So
+   each door wears one colour, a step softer than before the polish, and the
+   room behind it wears the same one: the line under its title, its small
+   icon tiles and its light. Solid blue stays the main button's alone. */
+:root:not(#z#z#z) body { --rc-overview: #6f9bff; --rc-aim: #ff9f45; --rc-bindings: #3ccf85; --rc-auto: #b07cff;
+  --rc-translation: #ecc94b; --rc-smart: #f062c0; --rc-studio: #46c8d0; --rc-autogreen: #36f55a; }
+:root:not(#z#z#z) body #edmenu > .item[data-room="overview"] { --room: var(--rc-overview); }
+:root:not(#z#z#z) body #edmenu > .item[data-room="aim"] { --room: var(--rc-aim); }
+:root:not(#z#z#z) body #edmenu > .item[data-room="bindings"] { --room: var(--rc-bindings); }
+:root:not(#z#z#z) body #edmenu > .item[data-room="auto"] { --room: var(--rc-auto); }
+:root:not(#z#z#z) body #edmenu > .item[data-room="translation"] { --room: var(--rc-translation); }
+:root:not(#z#z#z) body #edmenu > .item[data-room="smart"] { --room: var(--rc-smart); }
+:root:not(#z#z#z) body #edmenu > .item:is([data-room="studio"], .studio-wm) { --room: var(--rc-studio); }
+:root:not(#z#z#z) body #edmenu > .item[data-room]:not(.edadv) { border-color: color-mix(in srgb, var(--room) 58%, transparent) !important;
+  background-color: color-mix(in srgb, var(--room) 15%, var(--zk-card)) !important; }
+:root:not(#z#z#z) body #edmenu > .item[data-room]:not(.edadv):is(:active, .zs-pressing) { background-color: color-mix(in srgb, var(--room) 26%, var(--zk-card)) !important; }
+:root:not(#z#z#z) body.a11y-contrast #edmenu > .item[data-room]:not(.edadv) { border-color: var(--room) !important; background-color: var(--zk-card) !important; }
+/* Translation's stick glows in its door's gold, not in General's blue */
+:root:not(#z#z#z) body :is(#edmenu .item[data-room="translation"] .ico-pic, #detail:has(> #dbody[data-room="translation"]) .dtpic) { filter: hue-rotate(198deg) saturate(1.25) brightness(1.35); }
+
+/* the room itself */
+:root:not(#z#z#z) body #detail:has(> #dbody[data-tint="overview"]) { --rc: var(--rc-overview); }
+:root:not(#z#z#z) body #detail:has(> #dbody[data-tint="aim"]) { --rc: var(--rc-aim); }
+:root:not(#z#z#z) body #detail:has(> #dbody[data-tint="bindings"]) { --rc: var(--rc-bindings); --amb-room: var(--rc-bindings); }
+:root:not(#z#z#z) body #detail:has(> #dbody[data-tint="auto"]) { --rc: var(--rc-auto); --amb-room: var(--rc-auto); }
+:root:not(#z#z#z) body #detail:has(> #dbody[data-room="translation"]) { --rc: var(--rc-translation); --amb-room: var(--rc-translation); --amb-ka: 17%; }
+:root:not(#z#z#z) body #detail:has(> #dbody[data-tint="smart"]) { --rc: var(--rc-smart); --amb-room: var(--rc-smart); --amb-ka: 19%; }
+:root:not(#z#z#z) body #detail > .phead { border-bottom: 1px solid color-mix(in srgb, var(--rc, transparent) 60%, transparent) !important; }
+:root:not(#z#z#z) body #detail > #dbody .zkic { color: var(--rc, var(--zk-text)) !important; background: color-mix(in srgb, var(--rc, var(--zk-card2)) 16%, var(--zk-card2)) !important; border-color: color-mix(in srgb, var(--rc, var(--zk-line)) 34%, transparent); }
+:root:not(#z#z#z) body #detail > #dbody .acc > .ah > .aicon { background: color-mix(in srgb, var(--rc, var(--zk-card2)) 18%, var(--zk-card2)); color: var(--rc, var(--zk-text)); }
+:root:not(#z#z#z) body #detail > #dbody[data-tint="smart"] .zp-rows .zp-ico { background: color-mix(in srgb, var(--rc-smart) 14%, var(--zk-card2)); }
+
+/* L-44 ends here.
+   ------------------------------------------------------------------ */
+
+
+/* ==== L-45 ==== A COLOURED DOOR CAN BE READ
+   ------------------------------------------------------------------ */
+
+/* On the colours of L-44 the grey second line fell to 4.0 : 1 (Auto green,
+   Translation) and 4.3 (Aim, Mappings, EXO Studio); tired eyes need 4.5. The
+   same line, half way to white, on every door, also while a finger is on it. */
+:root:not(#z#z#z) body #edmenu > .item[data-room]:not(.edadv) .hint { color: color-mix(in srgb, var(--zk-text) 50%, var(--zk-dim)); }
+/* the room behind Auto green wears its door's green, like all the others */
+:root:not(#z#z#z) body #detail:has(> #dbody[data-tint="autogreen"]) { --rc: var(--rc-autogreen); }
+
+/* L-45 ends here.
+   ------------------------------------------------------------------ */
