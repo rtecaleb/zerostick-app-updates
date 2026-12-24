@@ -1,0 +1,94 @@
+# Where the attachment lists come from
+
+For `cod-mw4/attachments.json` and `cod-warzone/attachments.json`, read
+2026-12-24 (Season 1 Reloaded, latest patch 14 December). Both are made by
+`dashboard/tools/build-attachments.js` from
+`dashboard/tools/data/cod-mw4-attachments-raw.json`. Names and compatibility
+only; no descriptions were copied.
+
+## Lists
+
+1. **ggranked** (robots.txt allows everyone), one page per gun:
+   `https://ggranked.com/games/call-of-duty-modern-warfare-4/meta/weapons/<gun>`
+   and the same under `call-of-duty-warzone`. Each page carries the gun's whole
+   Gunsmith list, slot by slot. All 31 guns were read in both games, and
+   the lists are the same.
+2. **COD Loadout** (says it is open to all reading), a file of 615 names with
+   the guns they were seen on, taken from CODMunity, DMZ Codex, DMZ Radar,
+   wzranked and ggranked in October:
+   <https://codloadout.gitlab.io/data/mw4-community-attachments.json>. It is
+   partly built on ggranked, so it is a second reading, not a fully separate one.
+
+Of 1,576 gun-and-attachment pairs on the 28 launch guns, 1,563 are in both. The
+13 only in the first (it is newer): .50 GS TT Iron Guard Kit; Axion Bipod;
+Cronen Squall's three combs; FiNN LMG ChainSAW Grip; Kastov 762 Hanbit 74u 206mm
+and STOVL 206mm Agro; PPSh-41's five 7.62 Tokarev rounds.
+
+**`complete: false`**: Cronen Osprey, CSG-35 and JAK 12. They came with Season 1
+and only ggranked lists their attachments.
+
+**Left out**, in the older file only and not on the gun's current list: 22 names
+on the M4 (20 of them the Han 86's own, plus Meiko 30CAL-SP and 60 Round Mag); .300 BLK High Velocity (Axion), .45 Auto High
+Velocity (Krait P68), Skeleton Grip (Cronen Squall), Assault Stock (Kastov 762).
+
+## Apex Attachments
+
+Names and blocked slots of the 28 launch ones: read off Activision's weapon
+cards (the pictures below). ggranked says "Axion Reaver", "MAR-9E1" and "M16"
+where Activision and the guides say Axion Clearcut, MAR-9 Auto and M16 Burst;
+the second set is used. The six added in Season 1 are from
+<https://games.gg/call-of-duty-modern-warfare-4/guides/all-apex-attachments/>.
+JAK Barrage is not settled: that page says it blocks Laser, another guide says
+Magazine, Laser and Ammunition. Only Laser is listed.
+
+## Pictures
+
+All of them show Activision's art. Activision holds the rights; no licence was
+given to us, and none is claimed here.
+
+**28 from Activision itself:** the Apex Attachment picture on each launch weapon card,
+x 644-1333, y 709-1045 of 1920 x 1080, scaled to 160 x 78 WebP.
+Address: `https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-<n>.webp`
+
+| n | file |
+|---|---|
+| 009 | han-x20-skybreaker.webp |
+| 010 | m4-hurricane.webp |
+| 011 | hyeon-hyperburst.webp |
+| 012 | patriot-xmr-volt.webp |
+| 013 | kastov-arc.webp |
+| 014 | oden-sentinel.webp |
+| 015 | axion-clearcut.webp |
+| 016 | cronen-maelstrom.webp |
+| 017 | iso-trace.webp |
+| 018 | vel-46-snap.webp |
+| 019 | wz-55-striga-rampage.webp |
+| 020 | ppsh-41-ember.webp |
+| 021 | x-58-void.webp |
+| 022 | rezi-12-enforcer.webp |
+| 023 | warlord-lumen.webp |
+| 024 | finn-adverse.webp |
+| 025 | type-73-assault.webp |
+| 026 | apoc-338-praetor.webp |
+| 027 | mar-9-auto.webp |
+| 028 | oris-8-6-razor.webp |
+| 029 | mosin-harpoon.webp |
+| 030 | kg-7-drillcharge.webp |
+| 031 | astaroth-57-infiltrator.webp |
+| 032 | signal-inferno.webp |
+| 033 | sang-breach.webp |
+| 034 | krait-p68-commando.webp |
+| 035 | gs-magna.webp |
+| 036 | mojave-lawless.webp |
+
+**The other 673 attachments, from ggranked.com**, a fan database (its robots.txt
+allows everyone), fetched 2026-12-24. They are the game's own renders of the
+attachments; ggranked is not the owner of the art. The owner allowed this as an
+exception to the publisher-only rule (D1915). 625 different files were fetched
+from `https://ggranked.com/images/games/call-of-duty-modern-warfare-4/attachments/`;
+the file name for each attachment is in
+`dashboard/tools/data/cod-mw4-attachment-pictures.json`. Each was trimmed and
+scaled to at most 160 x 96, WebP with transparency. `<id>--<gun>.webp` is the
+same attachment where it looks different on that gun.
+
+To change one: put `<id>.webp` in `attachments/` and run `build-attachments.js`.
