@@ -1,0 +1,289 @@
+/* zs-aim.css - Aim, Aim Assist, Translation, Calibration, DPI and the
+   in-game settings sheet (the app polish, area A, 2026-12-22). Loaded by
+   phone.html after zs-layout.css. The shared kit and every other room's
+   rules live in their own sheets, and STYLE v1's pieces (.zp-*) in
+   zs-polish.css, which still has the last word.
+
+   ONE SECTION FOR EACH CHANGE, under its own heading, and nothing outside a
+   section: a change (A-23, A-24 ...) is one commit, and taking one back must
+   not touch the next one. Colours and radii are the kit's tokens (--zk-*). */
+
+/* == A-23 Aim Assist: 12 px between its parts ============================= */
+html body #dbody .acc + .zp-rows { margin-top: 12px; }
+
+/* == A-24 Smoothing's two arrows are full keys, in line with the slider above
+   It stood 16 px in from the rest of its card, its box filled half the width
+   and its arrows were 36 px letters. Now the same three parts as a slider:
+   a 48 px key, the value, a 48 px key. */
+html body #dbody.zkaim .zkcard .smblk { padding: 8px 0 0; }
+html body #dbody.zkaim :is(.zkcard, .xcard) .smcar { display: flex; align-items: stretch; justify-content: flex-start; gap: 8px; padding: 6px 0 0; }
+html body #dbody.zkaim :is(.zkcard, .xcard) .smcar .arr { flex: none; width: 48px; min-width: 48px; min-height: 48px; padding: 0; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--zk-line); border-radius: 12px; background: var(--zk-card3); color: var(--zk-text); }
+html body #dbody.zkaim :is(.zkcard, .xcard) .smcar .arr > .zp-go { background: currentColor; }
+html body #dbody.zkaim :is(.zkcard, .xcard) .smcar .arr[data-d="-1"] > .zp-go { transform: scaleX(-1); }
+html body #dbody.zkaim :is(.zkcard, .xcard) .smcar .smval { flex: 1 1 0; min-width: 0; min-height: 48px; display: flex; align-items: center; justify-content: center; padding: 4px 10px;
+  border-radius: 12px; font-size: 15.5px; font-weight: 650; line-height: 1.25; text-align: center; }
+html body #dbody.zkaim :is(.zkcard, .xcard) .smcap { margin-top: 8px; font-size: 13.5px; line-height: 1.4; }
+html body.a11y-big #dbody.zkaim :is(.zkcard, .xcard) .smcar :is(.arr, .smval) { min-height: 56px; }
+html body.a11y-big #dbody.zkaim :is(.zkcard, .xcard) .smcar .arr { width: 56px; min-width: 56px; }
+
+/* == A-25 Calibration's cards: nothing touches the edge or the line above it
+   The rows of "Set these in the game" stand in a box of their own, so the
+   card's side padding (a direct-child rule) never reached them: labels and
+   numbers sat on the card's frame. */
+html body #dbody :is(.trcard-title, .trkb-title) { padding: 14px 16px 10px; font-size: 17px; font-weight: 650; line-height: 1.25; letter-spacing: 0; color: var(--zk-text); }
+html body #dbody #tr-gamesettings > .stat { padding-left: 16px; padding-right: 16px; }
+html body #dbody #tr-gsreq-open { display: flex; width: calc(100% - 32px); margin: 12px 16px 14px; }
+
+/* == A-26 ================================================================ */
+
+/* == A-27 ================================================================ */
+
+/* == A-28 Calibration starts at the top of its page ======================
+   The red head was made for a group far down on Translation: 54 px of air
+   and a red rule above it. On its own page neither has anything to divide. */
+html body #dbody .tr-adv { margin-top: 0; padding-top: 4px; border-top: 0; }
+html body #dbody .tr-advhead { align-items: center; margin: 0 2px 14px; }
+html body #dbody .tr-advhead > .tr-advsay { flex: 1 1 auto; min-width: 0; margin: 0; }
+html body #dbody .tr-advhead > .qhrow { flex: none; margin: 0; }
+
+/* == A-29 Translation: three parts under small plain headings ============
+   Walking, Looking and aiming, Triggers and timing. A part starts with a
+   hairline and 20 px of air; nothing folds. */
+html body #dbody .trsec .trsub { border-top: 1px solid var(--zk-line, var(--line)); margin-top: 14px; padding-top: 18px; }
+html body #dbody .trsec .mnktag + .trsub { border-top: 0; margin-top: 0; padding-top: 6px; }
+html body #dbody .trsec .trsub-h + .trsync { border-top: 0; }
+html body #dbody .trsec .trsub-h { margin: 0 16px 2px; font-size: 14.5px; font-weight: 650; line-height: 1.3;
+  letter-spacing: 0; color: var(--zk-dim, var(--muted)); }
+html body.a11y-contrast #dbody .trsec .trsub-h { color: var(--zk-text, var(--text)); }
+
+/* == A-30 Translation: the "?" stands behind the words it explains =======
+   sections/11-kbmove-behavior.js puts it into the setting's own name line;
+   the opened words keep the card's margin. */
+html body #dbody .trsec .qhfold { margin: 4px 16px 12px; }
+html body #dbody .trsec .trkeys { padding: 14px 16px 0; }
+html body #dbody .trsec .trfoot { padding-bottom: 10px; }
+
+/* == A-31 Right stick look: Off to 100% in one row ======================
+   Five parts at the kit's 64 px each pushed "100%" onto a second line by
+   itself. */
+html body #dbody .seg2[data-simpick] { flex-wrap: nowrap; }
+html body #dbody .seg2[data-simpick] > button { flex: 1 1 0; min-width: 0; padding-left: 2px; padding-right: 2px; }
+
+/* == A-32 ================================================================ */
+
+/* == A-33 ================================================================ */
+
+/* == A-34 ================================================================ */
+
+/* == A-35 a row that cannot be used now, and says why ====================
+   Its reason stays readable; only its name steps back. */
+html body .zp-row.zp-why[disabled] { opacity: 1; }
+html body .zp-row.zp-why[disabled] .zp-txt > b { color: var(--zk-dim, var(--muted)); }
+
+/* == A-36 Joystick + Mouse: the key that changes the half you are on ==== */
+html body .aimswitch { min-height: 48px; }
+html body.a11y-big .aimswitch { min-height: 56px; }
+
+/* == A-37 the live stick's words ========================================= */
+html body .zklegend span[hidden] { display: none; }
+html body .zklegend span { font-size: 13px; }
+
+/* == A-38 ================================================================ */
+
+/* == A-39 ================================================================ */
+
+/* == A-40 ================================================================ */
+
+/* == A-42 Match Your Game: the game, then what changes ================== */
+html body #dbody .gpfld { padding: 6px 16px 16px; }
+html body #dbody .gpfld > select.sel { width: 100%; min-height: 48px; margin: 0; }
+html body #dbody .gpfld > .xsub { margin: 10px 0 0; padding: 0; text-align: left; font-size: 14px; }
+html body #dbody .gptab { width: 100%; border-collapse: collapse; font-size: 15px; }
+html body #dbody .gptab :is(th, td) { padding: 12px 6px; text-align: right; vertical-align: top; font-weight: 450;
+  color: var(--zk-dim); font-variant-numeric: tabular-nums; }
+html body #dbody .gptab :is(th, td):first-child { padding-left: 16px; text-align: left; color: var(--zk-text); }
+html body #dbody .gptab :is(th, td):last-child { padding-right: 16px; }
+html body #dbody .gptab thead th { padding-top: 10px; padding-bottom: 6px; font-size: 13px; }
+html body #dbody .gptab tbody tr > * { border-top: 1px solid var(--zk-line); }
+html body #dbody .gptab .new { color: var(--zk-text); font-weight: 650; }
+html body #dbody .gptab .same > *, html body #dbody .gptab .same > :first-child { color: var(--zk-dim); font-weight: 450; }
+html body #dbody .gptab em { display: block; font-style: normal; font-size: 13px; font-weight: 450; color: var(--zk-dim); }
+html body.a11y-big #dbody .gpfld > select.sel { min-height: 56px; }
+
+/* == A-45 Mouse DPI (card, sheets, the setup step): one height, one line ==
+   The two keys under it stood 6 px apart in height and place; the numbers
+   were 44 px high and the chosen one was painted like a button to press. */
+html body .dp-two { align-items: stretch; }
+html body .dp-two > .btn { flex: 1 1 0; min-width: 0; margin: 0; min-height: 48px; }
+html body .dp-presets button { min-height: 48px; }
+html body .dp-presets button.on { background: var(--zp-on, #26436a); border-color: var(--zp-on-edge, #4a84c4); color: #fff; }
+html body.a11y-big .dp-two > .btn, html body.a11y-big .dp-presets button { min-height: 56px; }
+html body .dp-list { background: var(--zk-card); border: 1px solid var(--zk-line); }
+html body .dp-row { min-height: 56px; }
+html body .dp-row .dp-rt em { font-size: 13.5px; }
+
+/* == A-46 Calibration: the game's own curve setting, as choice rows ===== */
+html body #dbody .trvar { margin: 12px 0 0; border-top: 1px solid var(--zk-line); }
+html body #dbody .trvar-h { padding: 12px 16px 8px; }
+html body #dbody .trvar-h > b { display: block; font-size: 15px; font-weight: 650; color: var(--zk-text); }
+html body #dbody .trvar-h > em { display: block; margin-top: 2px; font-style: normal; font-size: 13.5px; color: var(--zk-dim); }
+html body #dbody .trvar > .zp-row { min-height: 52px; padding: 8px 16px; border-top: 1px solid var(--zk-line); }
+html body.a11y-big #dbody .trvar > .zp-row { min-height: 60px; }
+
+/* == A-48 The last small keys of these pages are a thumb tall =========== */
+html body #dbody .xcard .xquantbtn, html body #dbody .xact .xacthd,
+html body #dbody .zkcopy button, html body .inmis-slot .btn.sm.inmis-go,
+html body .mr-set .dp-presets button, html body #pcal .pb-seg button,
+html body #pcal .pb-ftgrid input { min-height: 48px; }
+html body #dbody .zkcopy button { font-size: 14.5px; }
+html body .mr-more { min-width: 48px; min-height: 48px; }
+html body.a11y-big #dbody .xcard .xquantbtn, html body.a11y-big #dbody .xact .xacthd,
+html body.a11y-big #dbody .zkcopy button, html body.a11y-big .inmis-slot .btn.sm.inmis-go,
+html body.a11y-big .mr-set .dp-presets button, html body.a11y-big #pcal .pb-seg button { min-height: 56px; }
+html body.a11y-big .mr-more { min-width: 56px; min-height: 56px; }
+
+/* == A-49 The measured curve's legend: drawn marks, not typed ones ====== */
+html body #dbody .msk { display: inline-block; vertical-align: middle; width: 18px; height: 0; margin: 0 6px 2px 14px; border-top: 2px solid var(--zk-accent); }
+html body #dbody .msk.msk-dot { width: 8px; height: 8px; margin-left: 0; border: 0; border-radius: 50%; background: var(--zk-accent); }
+html body #dbody .msk.msk-now { border-top: 2px dashed var(--zk-dim); }
+
+/* == A-52 "Choose what counts as aiming": one row on both ADS pages ===== */
+html body #dbody .aimbtnrow { margin: 8px 0 0; padding-left: 0; padding-right: 0; border-top: 1px solid var(--zk-line); text-align: left; }
+html body #dbody .xact .aimbtnrow { border-bottom: 1px solid var(--zk-line); }
+html body #dbody .aimbtnrow .zp-txt > em b { color: var(--zk-text); font-weight: 600; }
+
+/* == A-55 Second lines are 13.5 px, nothing you have to read is under 12 = */
+html body #dbody.zkaim .zkcard :is(.smcap, .xfoot), html body #dbody :is(.zknote, .zkmuted, .zkswtxt em, .xcm, .cg-help, .cg-read),
+html body :is(.dp-tries em, .dp-hint, .mr-who, .gs-foot), html body .dp-fld .salab em,
+html body .pcal-foot .pcal-sub, html body #pcal :is(.pb-hint, .pcal-state, .pcal-trig), html body #pcal .pcal-head span { font-size: 13.5px; }
+html body #dbody .zklegend span, html body .gs-s { font-size: 13px; }
+html body .dp-presets .dp-rec, html body .gsreq-tag, html body #pcal .pb-ftgrid label { font-size: 12px; }
+
+/* == A-57 A swipe over a curve picture scrolls the page =============== */
+html body .zkcurverow canvas, html body .zkcedit { touch-action: pan-y; }
+html body .zkcedit .zkh { touch-action: none; }
+
+/* == A-59 What a closed card of the controller page holds (A-21) =========
+   These lines stood in the mouse page's own style, which a controller never
+   loads: "Off" and "Custom" came out bold and slanted. */
+html body .zkfoldhd > .zkfoldval { flex: 0 1 auto; min-width: 0; font-style: normal; font-weight: 450; font-size: 14px; letter-spacing: 0;
+  color: var(--zk-dim); text-align: right; }
+html body .zkfold:not(.zkshut) .zkfoldval { display: none; }
+
+/* == A-65 A sentence beside a button is a sentence, not a bold name ==== */
+html body #dbody .lrow > .src.say { font-weight: 450; font-size: 13.5px; line-height: 1.4; }
+
+/* == A-66 Script timings: every setting the same way up ================
+   Name and "?" on one line, the hint, then the keys, like the slider above
+   them. Side by side the "?" fell onto a line of its own, and hairlines
+   stood under some settings and at the card's own foot. */
+html body #dbody #trs-script :is(.bsaim > .fld, .bsaim ~ .fld) { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px 16px;
+  border-bottom: 0; border-top: 1px solid var(--zk-line, var(--line)); }
+html body #dbody #trs-script :is(.bsaim > .fld, .bsaim ~ .fld) > .stp { justify-content: space-between; width: 100%; box-sizing: border-box; }
+html body #dbody .trsec-lead { font-size: 13.5px; font-weight: 450; color: var(--zk-dim, var(--muted)); }
+html body #dbody .trsec-locked .trsec-lead { font-weight: 450; }
+html body.a11y-contrast #dbody .trsec-lead { color: var(--zk-text, var(--text)); }
+
+/* == A-68 A second heading belongs to what follows it ================== */
+html body #dbody .zp-head.aim-h2 { margin: 12px 0 0; }
+
+/* == A-69 Translation: a line ends a setting, it does not cut one in two
+   Every control drew a line under itself, so the sentence that says what
+   the amount does stood on the far side of it, with the next setting. The
+   last rule is for every card: no second line right above the card's foot. */
+html body #dbody .trsec .fld { border-bottom: 0; box-shadow: none; padding-bottom: 8px; }
+html body #dbody .trsec .trfoot { padding-bottom: 12px; }
+html body #dbody .trsec .trfoot + .fld { border-top: 1px solid var(--zk-line, var(--line)); }
+html body #dbody .grp-card > .fld:has(+ .note.qhfold:last-child) { border-bottom: 0; }
+
+/* == A-70 Rows with a button on Translation ==============================
+   The second line was as bold as the name; the key's word stopped 16 px
+   before the edge every other thing in the card ends at. */
+html body #dbody .trsec .srcsay { color: var(--zk-dim, var(--muted)); font-size: 13.5px; font-weight: 450; line-height: 1.4; }
+html body.a11y-contrast #dbody .trsec .srcsay { color: var(--zk-text, var(--text)); }
+html body #dbody .trsec .lrow > .btn.ghost:last-child { margin-right: -16px; }
+
+/* == A-72 A row in a Translation card throws no shadow into its card ==== */
+html body #detail #dbody .trsec-body .grp-card { box-shadow: none !important; }
+
+/* == A-73 One kind of line in the Aim cards, and none left at their foot ==
+   Every setting drew its line as a shadow: fainter than all the others, a
+   second faint line down the left side on some phones, and one more under
+   the last setting, because its closed "?" text still stands behind it. */
+html body #dbody.zkaim :is(.xcard, .zkcard) .fld { box-shadow: none; border-bottom: 1px solid var(--zk-line, var(--line)); }
+html body #dbody.zkaim :is(.xcard, .zkcard) .fld:last-child,
+html body #dbody.zkaim .zkbody > .fld:has(+ .qhrow + .qhfold:last-child),
+html body #dbody .fld.fld:has(+ .qhfold:last-child) { border-bottom: 0; box-shadow: none; }
+html body #dbody.zkaim .xmech > div:not(:last-child) > .fld:has(+ .qhfold:last-child) { border-bottom: 1px solid var(--zk-line, var(--line)); }
+/* and "Stepped aim" does not sit on the line below it */
+html body #dbody .xcard .xquanthd { margin-bottom: 12px; }
+
+/* == A-74 Mouse cards: a name in the middle has its words in the middle ==
+   and "Up/down vs left/right" is a part of its card, not a box in it. */
+html body #dbody .xact .xdelay, html body #dbody .xcard .xmech .xshared { text-align: center; }
+html body #dbody .xact .xdelay > .xsub, html body #dbody .xcard .xmech .xshared { text-wrap: balance; }
+html body #dbody .xadvsec > .sh { margin: 14px 0 2px; color: var(--zk-text, var(--text)); font-size: 15.5px; font-weight: 600;
+  line-height: 1.3; letter-spacing: 0; text-transform: none; text-align: center; }
+html body #detail #dbody .xadvsec > .grp-card { margin: 0; padding: 0; border: 0 !important; border-radius: 0 !important;
+  background: none !important; box-shadow: none !important; }
+html body #dbody .xadvsec > .grp-card .stat { padding: 9px 0; }
+html body #dbody .xadvsec > .grp-card .stat:first-child { border-top: 0; }
+html body #dbody .xadvsec > .grp-card + .note { text-align: center; text-wrap: balance; }
+html body #dbody .xadvsec > .grp-card + :is(.note, .wh) + .fld { border-top: 1px solid var(--zk-line, var(--line)); margin-top: 12px; }
+
+/* == A-76 A folding card's "?" stands in its title row ================= */
+html body .zkfold > .zkfoldrow { display: flex; align-items: center; }
+html body .zkfoldrow > .zkfoldhd { flex: 1 1 auto; width: auto; min-width: 0; }
+html body .zkfoldrow > .zkfoldhd::after { right: 0; }
+html body .zkfoldrow > .qhrow { flex: none; margin: 0 0 0 8px; }
+html body .zkfoldrow + .qhfold { margin: 10px 0 0; }
+
+/* == A-78 Aim Assist, Fine-tune: the words keep the whole width ========
+   Beside its keys "Smallest push" stood in four short lines. Name, hint,
+   keys, like Script timings (A-66). */
+html body #dbody .fld:has(> .aa-stp) { flex-direction: column; align-items: stretch; gap: 10px; }
+html body #dbody .fld > .aa-stp { justify-content: space-between; width: 100%; box-sizing: border-box; }
+
+/* == A-80 Move a point: room between the three rows of keys ============
+   The - and + of one row stood 2 px from the next row's. */
+html body #dbody .cg-mv { padding: 5px 0; }
+
+/* == end ================================================================= */
+
+/* == D1930, D1954 a controller config's Aim: Native | Custom ==============
+   Classes of its own (.an-*). Native does not scroll at 360 x 740, 375 x 667,
+   390 x 844 or in the PC window (test-aim-pages.js). */
+html body #dbody .an { display: flex; flex-direction: column; gap: 12px; }
+html body #dbody .an:not(:last-child) { margin-bottom: 12px; }
+html body #dbody .an > * { margin-top: 0; margin-bottom: 0; }
+html body #dbody .an .zk { gap: 0; margin: 0; }
+html body #dbody .an .zkcard { margin: 0; }
+html body #dbody .an-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+html body #dbody .an-ch { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; min-width: 0; min-height: 96px;
+  padding: 12px; border: 1px solid var(--zk-line); border-radius: var(--zp-r-card, 16px); background: var(--zk-card); color: var(--zk-text); text-align: left; font: inherit; cursor: pointer; }
+html body #dbody .an-ch > b { font-size: 18px; font-weight: 700; line-height: 1.2; }
+html body #dbody .an-ch > span { font-size: 13.5px; line-height: 1.32; color: var(--zk-dim); }
+html body #dbody .an-ch.on { background: var(--zp-on); border-color: var(--zp-on-edge, #4a84c4); box-shadow: inset 0 0 0 1px var(--zp-on-edge, #4a84c4); }
+html body #dbody .an-ch.on > span { color: var(--zk-text); }
+html body #dbody .an-ch:focus-visible { outline: 2px solid var(--zk-accent); outline-offset: 2px; }
+/* a row: its name and value on one line, what it does under both */
+html body #dbody .an-rows > .an-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: 10px; row-gap: 1px;
+  min-height: 56px; padding: 7px 14px; }
+html body #dbody .an-row > .zp-txt { display: contents; }
+html body #dbody .an-row > .zp-txt > b { grid-area: 1 / 1; }
+html body #dbody .an-row > .zp-txt > em { grid-area: 2 / 1 / 3 / 3; font-size: 13.5px; }
+html body #dbody .an-row > .zp-val { grid-area: 1 / 2; max-width: none; color: var(--zk-text); font-weight: 600; }
+html body #dbody .an-row > .zp-go { grid-area: 1 / 3 / 3 / 4; }
+html body #dbody .an-say { margin: 0 4px; font-size: 15px; line-height: 1.4; color: var(--zk-dim); }
+html body #dbody .an-say b { color: var(--zk-text); font-weight: 650; }
+html body #dbody .an-live .zkdials { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+html body #dbody .an-live .zkdial canvas { width: 100%; max-width: 150px; height: auto; }
+/* a short phone (375 x 667): the same sizes to read and press, less air */
+@media (max-height: 700px) {
+  html body #dbody .an-main { gap: 9px; }
+  html body #dbody .an-main .an-rows > .an-row { min-height: 53px; padding-top: 5px; padding-bottom: 5px; }
+}
+html body.a11y-big #dbody .an-rows > .an-row { min-height: 64px; }
+html body.a11y-contrast #dbody .an-ch { border-color: var(--zk-text); }
+html body.a11y-contrast #dbody .an-ch > span { color: var(--zk-text); }
