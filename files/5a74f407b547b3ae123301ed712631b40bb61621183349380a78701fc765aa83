@@ -1,0 +1,32 @@
+/* zs-demo.css - the "Demo" badge of DEMO MODE on the calibrator pages
+ * (js/zs-demo-badge.js; loaded only when the page address has demo=1).
+ *
+ * Amber, the warning colour (DESIGN.md: never a room hue), so a demo screen
+ * never passes for real hardware. It sits in the top bar, which already
+ * clears the Dynamic Island (env(safe-area-inset-top)); with no bar it
+ * floats just under the safe area. Dark only. */
+.zs-demo-badge{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:7px;
+  min-height:36px; padding:0 14px; margin-right:6px; border-radius:999px;
+  background:var(--warn-wash, rgba(255,180,84,.12)); color:var(--warn, #ffb454);
+  border:1px solid var(--warn-edge, rgba(255,180,84,.5));
+  font:800 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  letter-spacing:.06em; text-transform:uppercase; cursor:pointer;
+  -webkit-tap-highlight-color:transparent; white-space:nowrap;
+}
+.zs-demo-badge .dot{width:8px; height:8px; border-radius:50%; background:currentColor;}
+.zs-demo-badge:active{background:rgba(255,180,84,.22);}
+.zs-demo-badge:focus-visible{outline:2px solid var(--warn, #ffb454); outline-offset:2px;}
+.zs-demo-badge.floating{
+  position:fixed; z-index:2147483000; right:12px;
+  top:calc(env(safe-area-inset-top, 0px) + 12px);
+  background:#2a2418;
+}
+#zsDemoTip{
+  position:fixed; z-index:2147483001; left:16px; right:16px; max-width:480px; margin:0 auto;
+  top:calc(env(safe-area-inset-top, 0px) + 80px);
+  padding:14px 16px; border-radius:14px;
+  background:var(--zs-raised, #2d3036); color:var(--fg, #eef1f4);
+  border:1px solid var(--warn-edge, rgba(255,180,84,.5));
+  font:500 15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
