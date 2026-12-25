@@ -557,6 +557,7 @@
   .mcard{border:1px solid var(--line);border-radius:var(--r-card);background:var(--card-glass);overflow:hidden}
   .mrow{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 14px;
     text-align:left;font-size:15px;color:var(--text);cursor:pointer;border-top:1px solid var(--line)}
+  .mrow[hidden]{display:none}
   .mrow:first-child{border-top:0}
   .mrow .mgo{margin-left:auto;color:var(--muted);font-size:18px;line-height:1}
   .mrow:active{background:var(--accent-wash)}
@@ -1218,6 +1219,10 @@
             <div class="mcard">
               <button type="button" class="mrow" id="more-dbg-sw" role="switch" aria-checked="false">
                 <span>Debug mode<br><span class="mst" id="more-dbg-st">Off</span></span><span class="msw" aria-hidden="true"></span></button>
+              <!-- owner 2026-12-25: the eight layouts are a row to tap, not only a
+                   word to type. A customer's app shows it while Debug mode is on. -->
+              <button type="button" class="mrow" id="more-layout" hidden>
+                <span>Layout<br><span class="mst" id="more-layout-st">Normal</span></span><span class="mgo" aria-hidden="true">&#x203A;</span></button>
             </div>
             <div class="mcmd">
               <span class="mcmd-in">
@@ -3155,7 +3160,11 @@
         var on = dbgOn();
         if (sw) sw.setAttribute('aria-checked', on ? 'true' : 'false');
         if (st) st.textContent = on ? 'On: keeping a log of this screen' : 'Off';
+        var lr = D.getElementById('more-layout'), ln = get('localStorage', 'zs-layout') || '';
+        if (lr) { if (DEV || on) lr.removeAttribute('hidden'); else lr.setAttribute('hidden', ''); }
+        if (lr) D.getElementById('more-layout-st').textContent = ln ? 'Layout ' + ln + ' is on. Tap to change.' : 'Normal. Tap to try 1 to 9.';
       }
+      if (D.getElementById('more-layout')) D.getElementById('more-layout').addEventListener('click', function () { layoutCmd(''); });
       function setDebug(on) {
         var saved = true;
         try { if (on) W.localStorage.setItem(KEY, '1'); else W.localStorage.removeItem(KEY); } catch (e) { saved = false; }
@@ -3192,7 +3201,8 @@
         ['clear', 'empty this box'],
         ['demo', 'demo mode: try the app with simulated devices (Exit demo mode, top left, ends it)'],
         ['demo 1', 'demo mode with a simulated mouse and keyboard instead of a controller'],
-        ['demo off', 'leave demo mode']
+        ['demo off', 'leave demo mode'],
+        ['layout | layout 1 to 9 | layout off', 'choose how the EXO app looks: a list, one of them, or the normal app']
       ];
       function helpText() {
         /* a phone is narrow: the command on its own line, what it does under it */
@@ -3294,11 +3304,29 @@
         if (on) { return 'Demo mode is on: every device is simulated and shows a Demo badge. Tap Exit demo mode (top left) to stop.'; }
         return 'Demo mode is off.';
       }
+      /* THE LAYOUTS (layouts/README.md): kept here, drawn by the EXO app */
+      function layoutSay(n, ok) { paintSw(); return !ok ? 'This device refused to remember it.' : n === '' ? 'The normal app is back.' : 'Layout ' + n + ' is on. Open the EXO to see it.'; }
+      function layoutCmd(a) {
+        if (/^[1-9]$/.test(a) || a === 'off' || a === 'normal') {
+          var n = a.length === 1 ? a : '', ok = true;
+          try { if (n) W.localStorage.setItem('zs-layout', n); else W.localStorage.removeItem('zs-layout'); } catch (e) { ok = false; }
+          return layoutSay(n, ok);
+        }
+        if (a) return 'Type layout, or layout 1 to layout 9, or layout off.';
+        var go = function () { W.ZSLAYOUTPICK.said = function (k, ok) { say(layoutSay(k, ok)); }; W.ZSLAYOUTPICK.open(); };
+        if (W.ZSLAYOUTPICK) { go(); return ''; }
+        var s = D.createElement('script');
+        s.src = 'layouts/chooser.js'; s.onload = go;
+        s.onerror = function () { say('The layouts are not in this copy of the app.'); };
+        D.body.appendChild(s);
+        return '';
+      }
       function run(raw) {
         var t = String(raw == null ? '' : raw).replace(/^\s+|\s+$/g, '').replace(/\s+/g, ' ');
         if (!t) return '';
         var parts = t.split(' '), cmd = parts[0].toLowerCase(), rest = parts.slice(1).join(' ').toLowerCase();
         var Lg = W.zsListLog;
+        if (/^layout[1-9]$/.test(cmd)) return layoutCmd(cmd.charAt(6));
         /* the EXO's easter egg (sections/22-global.js DEBUG_CMDS, owner
            2026-12-12: "that should also work in the home screen debug
            window"): same key, compared with spaces removed */
@@ -3309,6 +3337,7 @@
             if (rest === '1') return setDemo(true, true);
             return setDemo(true);
           case 'demo1': return setDemo(true, true);
+          case 'layout': return layoutCmd(rest);
           case 'help': case '?': return helpText();
           case 'version': return verText();
           case 'debug':

@@ -275,7 +275,6 @@
     --btn-3-press:#b8353a;                   /* the destructive key, pressed  */
     --caution-bg:#28161a;                    /* the caution key, solid (high
                                                 contrast / reduced transparency) */
-    --knob-a:#b9c4d0; --knob-b:#8b98a5;      /* a switch's knob, off          */
     --track-a:rgba(0,0,0,.85); --track-b:rgba(0,0,0,.40); /* a slider's groove */
     --track-hi:rgba(255,255,255,.07);        /* ...and its lit lower lip      */
   }
@@ -321,9 +320,6 @@
   body.a11y-motion *{transition:none !important; animation:none !important}
   body.a11y-big .ib{width:44px;height:44px}
   body.a11y-big .lrow.step .ib{width:36px;height:36px}
-  body.a11y-big .sw{width:60px;height:36px}
-  body.a11y-big .sw::after{width:28px;height:28px}
-  body.a11y-big .sw.on::after{transform:translateX(28px)}
   body.a11y-big .stp button{width:50px;height:50px}
   body.a11y-big .seg2 button,body.a11y-big .subtabs button{padding:15px 8px}
 
@@ -1528,17 +1524,7 @@
   .flab .rv{float:right;color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
   .fld.col .rng{width:100%;margin-top:10px}
 
-  .sw{width:52px;height:32px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);
-    position:relative;flex:none;cursor:pointer;transition:background .15s}
-  .sw::after{content:"";position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;
-    background:#8b98a5;transition:transform .16s,background .16s}
-  /* ON was rgba(88,166,255,.35) — a 35% wash of the PlayStation family
-     colour, used to mean "enabled", on Xbox screens too. It is the accent,
-     solid, with a near-black knob: 10.87:1 knob-against-track, so the state
-     is legible at a glance instead of inferred from a tint. Knob POSITION
-     stays the first channel and survives greyscale on its own. */
-  .sw.on{background:var(--accent);border-color:var(--accent)}
-  .sw.on::after{transform:translateX(22px);background:var(--ink-on-bright)}
+  /* the switch: zs-polish.css, L-50, is its only definition */
 
   input[type=range].rng{-webkit-appearance:none;appearance:none;height:44px;border-radius:6px;
     background:linear-gradient(var(--panel2),var(--panel2)) 50% 50%/100% 6px no-repeat;outline:none}
@@ -2476,7 +2462,6 @@
   #dbody.zkaim .xcard .xmore{background:var(--zk-card2);border:1px solid var(--zk-line);color:var(--zk-dim)}
   #dbody.zkaim .xcard .xmore[aria-expanded="true"]{border-color:var(--zk-accent);color:var(--zk-accent)}
   #dbody.zkaim .xcard .xmech{border-top:1px solid var(--zk-line)}
-  #dbody.zkaim .sw.on{background:var(--zk-accent)}
   #dbody.zkaim .livedot{color:var(--zk-accent)}
   /* L-17: green is "connected, working, done" on every page. A config's pages
      used to turn it into the blue (D247), so a tick there looked like a key */
@@ -2523,12 +2508,6 @@
   .zkswtxt{flex:1;display:flex;flex-direction:column;gap:2px}
   .zkswtxt b{font-size:15px}
   .zkswtxt em{font-style:normal;font-size:12.5px;color:var(--zk-dim)}
-  .zksw{flex:0 0 auto;width:48px;height:28px;border-radius:14px;background:var(--zk-card2);
-    border:1px solid var(--zk-line);position:relative;transition:background .15s}
-  .zksw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--zk-dim);
-    transition:transform .15s,background .15s}
-  .zksw.on{background:var(--zk-accent);border-color:var(--zk-accent)}
-  .zksw.on i{transform:translateX(20px);background:var(--zk-ink)}
   .zkshared{margin:8px 4px 0}
   #dbody.zkaim .zkcard .fld.xoff{opacity:.55}
   /* D249: Left stick | Right stick - one stick on screen at a time */
@@ -2918,6 +2897,24 @@
      app is one of several ZeroStick products — with a single shipping product
      it changes nothing on screen. See public/devices.js. -->
 <script src="zs-build.js"></script>
+<!-- THE EIGHT LAYOUTS (layouts/README.md): which one is chosen, 'zs-layout' in
+     this device's storage. None: nothing is loaded and nothing below runs.
+     HERE, before demo mode puts its own storage in front of the real one: the
+     choice is kept in the real one. -->
+<script>
+(function (w, d) {
+  var store = null, n = '';
+  try { store = w.localStorage; n = store.getItem('zs-layout') || ''; } catch (e) { n = ''; }
+  function add(f) { var s = d.createElement('script'); s.src = 'layouts/' + f; s.async = false; d.body.appendChild(s); return s; }
+  w.zsLayouts = {
+    n: /^[0-9]$/.test(n) ? n : '',
+    keep: function (v) { this.n = v; try { if (v === '') { store.removeItem('zs-layout'); } else { store.setItem('zs-layout', v); } } catch (e) { return false; } return true; },
+    add: add,
+    open: function () { if (w.ZSLAYOUTPICK) { w.ZSLAYOUTPICK.open(); } else { add('chooser.js').onload = function () { w.ZSLAYOUTPICK.open(); }; } }
+  };
+  if (w.zsLayouts.n !== '') { add('engine.js'); add('api.js'); }
+})(window, document);
+</script>
 <!-- DEMO MODE (owner 2026-12-12, App Review 2.1): a simulated EXO, only while
      localStorage zs-demo is 1 (the device list's DEMO) or ?demo=1; otherwise it
      sets ZSDEMO.on() false and does nothing. HERE, before both transports
