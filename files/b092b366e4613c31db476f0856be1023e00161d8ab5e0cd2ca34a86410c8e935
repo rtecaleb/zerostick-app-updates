@@ -1,0 +1,95 @@
+/* Translation, design 3: "A useful top card". The family is General's (l9-ops, l9-op, l9-oh, l9-ob). */
+body.zl-9 .tr3 .t3-page { display: flex; flex-direction: column; gap: 9px; }
+body.zl-9:not(#z#z#z#z) .tr3 [hidden] { display: none !important; }
+body.zl-9 .tr3 .t3-card { border-radius: 22px; overflow: hidden; background: #1b1d22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); padding: 8px; }
+
+/* the two sticks */
+body.zl-9 .tr3 .t3-halves { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+body.zl-9 .tr3 .t3-half { display: flex; align-items: center; gap: 10px; min-width: 0; margin: 0; padding: 8px; border: 0; border-radius: 15px; background: none; color: #fff; text-align: left; cursor: pointer; }
+body.zl-9 .tr3 .t3-half:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+body.zl-9 .tr3 .t3-dial { flex: none; width: 78px; height: 78px; display: block; }
+body.zl-9 .tr3 .t3-dial .rim { fill: #14161a; stroke: #4a5261; stroke-width: 1.5; }
+body.zl-9 .tr3 .t3-dial .x { stroke: #343b44; stroke-width: 1.2; fill: none; }
+body.zl-9 .tr3 .t3-dial .dot { fill: #6b7480; }
+body.zl-9 .tr3 .live .t3-dial .dot { fill: #5aa2ff; }
+body.zl-9 .tr3 .t3-dial .tail line { stroke: #5aa2ff; stroke-width: 3; stroke-linecap: round; }
+body.zl-9 .tr3 .t3-half .ht { flex: 1; min-width: 0; }
+body.zl-9 .tr3 .t3-half b { display: block; font-size: 16.5px; line-height: 21px; font-weight: 660; }
+body.zl-9 .tr3 .t3-half em { display: block; font-style: normal; font-size: 13px; line-height: 17px; color: #a9b1bd; }
+body.zl-9 .tr3 .t3-half strong { display: block; margin-top: 3px; font-size: 17px; line-height: 21px; font-weight: 700; font-variant-numeric: tabular-nums; }
+body.zl-9 .tr3 .t3-now { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 3px 0 0; font-size: 13px; line-height: 17px; color: #a9b1bd; }
+body.zl-9 .tr3 .t3-now i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #6b7480; }
+body.zl-9 .tr3 .live .t3-now i { background: #5aa2ff; }
+body.zl-9 .tr3 .t3-panes { margin: 8px 4px 0; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.08); }
+@media (max-width: 639px) {
+  body.zl-9 .tr3 .t3-half[aria-pressed="true"] { background: rgba(92,156,245,.13); box-shadow: inset 0 0 0 1.5px #5c9cf5; }
+  body.zl-9 .tr3 .t3-pane:not(.on) { display: none; }
+}
+
+/* today's controls inside the card and the rows */
+body.zl-9:not(#z#z#z#z) .tr3 .t3-page .fld { margin: 0; padding: 4px 0 2px; border: 0; box-shadow: none; background: none; }
+body.zl-9:not(#z#z#z#z) .tr3 .t3-page .flab { display: flex; flex-wrap: wrap; align-items: center; column-gap: 6px; font-size: 15.5px; line-height: 20px; }
+body.zl-9:not(#z#z#z#z) .tr3 .t3-page .flab em { flex: 1 0 100%; margin: 0; font-size: 13px; line-height: 17px; }
+body.zl-9:not(#z#z#z#z) .tr3 .t3-page .flab .rv { margin-left: auto; }
+body.zl-9:not(#z#z#z#z) .tr3 .trfoot { padding: 2px 0 4px; border: 0; }
+body.zl-9:not(#z#z#z#z) .tr3 .trfoot .bsfeel, body.zl-9:not(#z#z#z#z) .tr3 .savaryl { font-size: 13px !important; line-height: 17px; color: #a9b1bd !important; margin: 0; }
+body.zl-9:not(#z#z#z#z) .tr3 .qhfold { margin: 6px 0 8px !important; }
+body.zl-9:not(#z#z#z#z) .tr3 .trpart, body.zl-9:not(#z#z#z#z) .tr3 .trtrig, body.zl-9:not(#z#z#z#z) .tr3 .trsync { margin: 0; padding: 0; border: 0; }
+body.zl-9:not(#z#z#z#z) .tr3 .t3-page .lrow { padding: 4px 0; margin: 0; min-height: 44px; font-size: 13px !important; line-height: 17px; }
+body.zl-9:not(#z#z#z#z) .tr3 .t3-page .lrow .src { font-size: 13px; line-height: 17px; font-weight: 450; }
+body.zl-9:not(#z#z#z#z) .tr3 .t3-page .lrow .src b { font-size: 15px; line-height: 20px; font-weight: 650; color: #fff; }
+body.zl-9:not(#z#z#z#z) .tr3 .t3-page .lrow .btn { min-height: 44px; margin: 0 !important; padding: 0 14px !important; border: 0; border-radius: 13px; background: rgba(255,255,255,.06) !important; box-shadow: none !important; font-size: 14px; white-space: nowrap; }
+body.zl-9:not(#z#z#z#z) .tr3 .t3-new { flex-wrap: nowrap; border-top: 0; box-shadow: none; } body.zl-9:not(#z#z#z#z) .tr3 .t3-new .src { flex: 1 1 0; min-width: 0; margin: 0; color: #c3cad6; }
+body.zl-9:not(#z#z#z#z) .tr3 .savaryl { padding-top: 7px; }
+body.zl-9:not(#z#z#z#z) .tr3 .savary { margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+body.zl-9:not(#z#z#z#z) .tr3 .t3-pane :is(.zp-rng) { margin-top: 2px; }
+
+/* the rows: a setting's name is said once, its "?" stands beside it */
+body.zl-9:not(#z#z#z#z) .tr3 .t3-op[data-t3="kb"] .oc { transform: none; }
+body.zl-9 .tr3 .t3-bang { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 750; color: #f0d264; background: color-mix(in srgb, #ecc94b 12%, transparent); box-shadow: inset 0 0 0 1.5px #ecc94b; }
+body.zl-9 .tr3 .t3-op.on .l9-oh { padding-right: 88px; }
+body.zl-9 .tr3 .t3-op.on .oc { position: absolute; right: 14px; }
+body.zl-9:not(#z#z#z#z) .tr3 .t3-op .l9-ob :is(.fld, .savary, .trkeys, .trtrig, .trsync, #tr-sync-seg) { position: static; }
+body.zl-9:not(#z#z#z#z) .tr3 .t3-op .l9-ob .flab:has(.qhin) { height: 0; min-height: 0; padding: 0; margin: 0; font-size: 0; overflow: visible; }
+body.zl-9:not(#z#z#z#z) .tr3 .t3-op .l9-ob .flab:has(.qhin) > :not(.qhin) { display: none; }
+body.zl-9:not(#z#z#z#z) .tr3 .t3-op .l9-ob .flab > .qhin { position: absolute; top: 8px; right: 42px; width: 44px; height: 44px; margin: 0; display: grid; place-items: center; z-index: 2; }
+body.zl-9:not(#z#z#z#z) .tr3 .t3-op .l9-ob .note { margin: 6px 0 0; }
+body.zl-9:not(#z#z#z#z) .tr3 .t3-op .l9-ob .trkeys { display: none; }
+body.zl-9:not(#z#z#z#z) .tr3 .t3-op .l9-ob > .qhin { position: absolute; top: 8px; right: 42px; width: 44px; height: 44px; margin: 0 !important; display: grid; place-items: center; z-index: 2; }
+body.zl-9:not(#z#z#z#z) .tr3 .t3-op .l9-ob > :not(.qhin) { margin: 0 !important; } body.zl-9:not(#z#z#z#z) .tr3 .t3-op .l9-ob > .qhfold { margin: 6px 0 8px !important; }
+body.zl-9:not(#z#z#z#z) .tr3 .t3-page :is(.fld, .savary) { gap: 0; border-radius: 0; overflow: visible; }
+body.zl-9:not(#z#z#z#z) .tr3 .t3-page .savaryl { border-radius: 0; overflow: visible; }
+
+@media (max-width: 639px) and (min-height: 781px) { body.zl-9 .tr3 .six .l9-oh { min-height: 55px; padding-top: 5px; padding-bottom: 5px; } }
+body.zl-9:not(#z#z#z#z) .tr3 [data-pane="look"] .fld:has([data-simpick]) { padding: 0; } body.zl-9:not(#z#z#z#z) .tr3 [data-pane="look"] .fld + .fld, body.zl-9:not(#z#z#z#z) .tr3 [data-pane="look"] .qhfold + .fld { padding-top: 4px; }
+
+/* once it is on, today's page shows a slider and the same five amounts as keys: on a phone the slider (0 is off) is enough */
+@media (max-width: 639px) { body.zl-9:not(#z#z#z#z) .tr3 [data-pane="look"] .fld:has(.zp-rng) ~ .fld:has([data-simpick]) { display: none; } }
+
+/* Vary: the same script twice */
+body.zl-9 .tr3 [data-top="vary"] { padding: 10px 14px 12px; }
+body.zl-9:not(#z#z#z#z) .tr3 [data-top="vary"] .flab { font-size: 16.5px; min-height: 30px; }
+body.zl-9 .tr3 .t3-draw { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 8px 12px; margin: 8px 0 10px; padding: 12px; border-radius: 14px; background: #14161a; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+body.zl-9 .tr3 .t3-draw .ln { font-size: 13px; line-height: 17px; color: #c3cad6; }
+body.zl-9 .tr3 .lane { display: flex; align-items: center; height: 18px; min-width: 0; }
+body.zl-9 .tr3 .t3-draw i { flex: none; display: block; }
+body.zl-9 .tr3 .t3-draw .st { width: 7%; height: 16px; border-radius: 4px; background: #dfe6f0; }
+body.zl-9 .tr3 .t3-draw .wt { width: 16%; height: 3px; background: #4a5261; }
+body.zl-9 .tr3 .t3-draw .mo { width: 0; height: 10px; border-radius: 2px; background: #5aa2ff; transition: width .18s ease; }
+body.zl-9 .tr3 .t3-draw .lg { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 13px; line-height: 17px; color: #a9b1bd; }
+body.zl-9 .tr3 .t3-draw .lg .st { width: 10px; height: 14px; } body.zl-9 .tr3 .t3-draw .lg .wt { width: 18px; margin-left: 8px; } body.zl-9 .tr3 .t3-draw .lg .mo { width: 14px; margin-left: 8px; }
+
+/* nothing plugged in: today's own words */
+body.zl-9 .tr3 [data-top="else"] { padding: 0; border-radius: 18px; }
+body.zl-9:not(#z#z#z#z) .tr3 [data-top="else"] .trsec { margin: 0; background: none; border: 0; box-shadow: none; }
+
+@media (max-height: 780px) { body.zl-9 .tr3 .t3-page { gap: 5px; } body.zl-9 .tr3 .t3-dial { width: 60px; height: 60px; } body.zl-9 .tr3 .t3-half { padding: 5px; gap: 8px; } body.zl-9 .tr3 .l9-oh { min-height: 48px; padding-top: 3px; padding-bottom: 3px; } body.zl-9 .tr3 .t3-panes { margin-top: 5px; padding-top: 3px; } body.zl-9:not(#z#z#z#z) .tr3 .trfoot { padding: 0 0 2px; } body.zl-9:not(#z#z#z#z) .tr3 .t3-pane .zp-step { height: 44px; } }
+@media (min-width: 640px) {
+  body.zl-9 .tr3 .t3-panes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 28px; padding-top: 8px; }
+  body.zl-9 .tr3 .t3-half { cursor: default; padding: 10px; gap: 16px; } body.zl-9 .tr3 .t3-halves { gap: 20px; }
+}
+@media (min-width: 640px) and (min-height: 800px) { body.zl-9 .tr3 .t3-dial { width: 108px; height: 108px; } body.zl-9 .tr3 .l9-oh { min-height: 66px; } body.zl-9 .tr3 .t3-draw .lane { height: 24px; } body.zl-9 .tr3 .t3-draw .lane .st { height: 22px; } }
+body.zl-9.a11y-text .tr3 .t3-half { flex-direction: column; align-items: flex-start; }
+body.zl-9.a11y-text .tr3 .t3-draw { grid-template-columns: minmax(0, 1fr); }
+body.zl-9.a11y-motion .tr3 .t3-draw .mo { transition: none; }
+@media (prefers-reduced-motion: reduce) { body.zl-9 .tr3 .t3-draw .mo { transition: none; } }

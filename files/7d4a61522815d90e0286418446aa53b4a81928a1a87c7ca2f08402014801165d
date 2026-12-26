@@ -1,0 +1,91 @@
+/* layouts/9/tr4.css: Translation, design 4: three tabs, never scroll */
+body.zl-9 .tr4 [hidden], body.zl-9 .tr4 .t4-rest { display: none !important; }
+body.zl-9 .tr4 .t4-body, body.zl-9 .tr4 .t4-pane { display: flex; flex-direction: column; gap: 10px; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-tabs { margin-top: -10px; margin-bottom: 4px; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-tabs > button { flex: 1 1 0; font-size: 15px; }
+body.zl-9 .tr4 .t4-rows:empty { display: none; }
+/* head */
+body.zl-9 .tr4 .t4-op.main > .l9-oh { cursor: default; min-height: 62px; }
+body.zl-9 .tr4 .t4-op.main > .l9-oh:active { background: none; }
+body.zl-9 .tr4 .t4-op.main .ot { display: flex; align-items: center; }
+body.zl-9 .tr4 .t4-op.main .ot b { font-size: 18px; line-height: 23px; font-weight: 700; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-op.main .ot .qhin { margin: 0 0 0 10px; top: 0; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-op > .t4-q { position: absolute; right: 44px; top: 18px; margin: 0; }
+body.zl-9 .tr4 .t4-op:has(> .t4-q) > .l9-oh .ot { padding-right: 38px; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-op > .qhfold { margin: 2px 12px 12px !important; }
+/* the moved controls lose their own boxes and the name the head says */
+body.zl-9 .tr4 .t4-ob { padding: 0 14px 12px; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-ob > * { margin: 0 !important; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-ob :is(.grp-card, .fld, .trpart, .trtrig, .trsync) { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important; min-height: 0; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-ob .fld.col > .flab { display: none; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-ob :is(.bsfeel, .savaryl) { padding: 0 !important; margin: 4px 0 0 !important; font-size: 13.5px !important; line-height: 18px; color: #a9b1bd !important; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-ob .trfoot { padding: 0; margin: 0; }
+/* open and large: minus, the number, plus, and the slider under them */
+body.zl-9:not(#z#z#z#z) .tr4 .zp-rng { margin: 0; }
+body.zl-9:not(#z#z#z#z) .tr4 .zp-rng.big { display: grid; grid-template-columns: var(--zp-step) minmax(0, 1fr) var(--zp-step); gap: 4px 10px; }
+body.zl-9:not(#z#z#z#z) .tr4 .zp-rng.big > .t4-v { grid-row: 1; grid-column: 2; float: none; margin: 0; height: 100%; min-height: 48px; display: grid; place-items: center; border-radius: 14px; border: 1px solid var(--zk-line); background: var(--zk-card2); color: #fff; font-size: 24px; font-weight: 720; }
+body.zl-9:not(#z#z#z#z) .tr4 .zp-rng.big > .zp-step:first-child { grid-row: 1; grid-column: 1; }
+body.zl-9:not(#z#z#z#z) .tr4 .zp-rng.big > .zp-step:last-child { grid-row: 1; grid-column: 3; }
+body.zl-9:not(#z#z#z#z) .tr4 .zp-rng.big > input { grid-row: 2; grid-column: 1 / -1; width: 100%; }
+body.zl-9:not(#z#z#z#z) .tr4 .main :is(.bsfeel, .savaryl) { text-align: center; font-size: 14px !important; line-height: 18px; margin-top: 0 !important; }
+body.zl-9:not(#z#z#z#z) .tr4 .fld.col:has(> .seg2) + .trfoot .bsfeel { margin-top: 9px !important; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-ob .seg2 { margin: 0 !important; width: 100%; max-width: none; flex-wrap: nowrap; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-ob .seg2 > button { flex: 1 1 0; min-width: 0; padding-left: 2px; padding-right: 2px; }
+body.zl-9:not(#z#z#z#z) .tr4 .zp-rng + .fld, body.zl-9:not(#z#z#z#z) .tr4 .fld + .fld.col:has(> .seg2) { margin-top: 2px !important; }
+/* a line with a key: the newer one, going back, a walking button */
+body.zl-9:not(#z#z#z#z) .tr4 .t4-ob .lrow { display: flex; align-items: center; gap: 10px; min-height: 50px; margin: 0 !important; padding: 3px 0 !important; border: 0 !important; background: none !important; }
+body.zl-9:not(#z#z#z#z) .tr4 .main .lrow { min-height: 44px; margin-top: 10px !important; padding-top: 6px !important; padding-bottom: 0 !important; border-top: 1px solid rgba(255,255,255,.08) !important; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-ob .lrow .src { flex: 1 1 0; min-width: 0; font-size: 13.5px; line-height: 18px; font-weight: 400; color: #a9b1bd !important; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-ob .lrow .srcsay { font-weight: 400; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-ob .lrow .src b { font-size: 15px; line-height: 20px; color: #fff; font-weight: 620; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-ob .lrow .btn { min-height: 44px; padding: 0 10px; font-size: 14.5px; border-radius: 12px; color: #8fc0ff; background: rgba(255,255,255,.06); border: 0; box-shadow: none; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-ob .trkeys { display: none; }
+/* the frames line */
+body.zl-9:not(#z#z#z#z) .tr4 #tr-sync-seg .fld.col { display: flex; flex-direction: column; gap: 0; }
+body.zl-9:not(#z#z#z#z) .tr4 #tr-sync > .fld:not(.col) { display: flex; justify-content: center; margin: 8px 0 0 !important; }
+body.zl-9:not(#z#z#z#z) .tr4 #tr-sync > .fld:not(.col) > :not(.stp) { display: none; }
+body.zl-9:not(#z#z#z#z) .tr4 #tr-sync-seg .flab { display: block; order: 2; font-size: 0; margin: 9px 0 0; padding: 0; text-align: center; }
+body.zl-9:not(#z#z#z#z) .tr4 #tr-sync-seg .flab em { display: block; margin: 0; font-size: 14px; line-height: 19px; color: #a9b1bd; }
+/* three runs of one script */
+body.zl-9 .tr4 .t4-runs { padding: 4px 0 16px; }
+body.zl-9 .tr4 .t4-runs > b { display: block; margin-bottom: 8px; font-size: 13.5px; line-height: 18px; font-weight: 500; color: #a9b1bd; text-align: center; }
+body.zl-9 .tr4 .t4-run { display: flex; align-items: flex-end; gap: 12px; padding: 7px 0 6px; border-bottom: 1px solid rgba(255,255,255,.1); }
+body.zl-9 .tr4 .t4-run span { flex: none; width: 44px; font-size: 13px; line-height: 18px; color: #a9b1bd; }
+body.zl-9 .tr4 .t4-run svg { flex: 1; min-width: 0; height: 28px; display: block; overflow: hidden; fill: #5c9cf5; }
+body.zl-9 .tr4 .t4-run path { fill: none; stroke: rgba(255,255,255,.28); stroke-width: 1; }
+/* no keyboard and no mouse */
+body.zl-9:not(#z#z#z#z) .tr4 .t4-lock { margin: 0; padding: 0; border: 0; border-radius: 18px; background: #1b1d22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); opacity: 1; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-lock .trsec-hd { display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 7px 14px 7px 12px; border: 0; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-lock .trsec-lock { flex: none; width: 38px; height: 38px; margin: 0; padding: 0; border-radius: 11px; display: grid; place-items: center; color: #8d95a2; background: rgba(255,255,255,.07); }
+body.zl-9 .tr4 .t4-lock .trsec-lock svg { width: 22px; height: 22px; }
+body.zl-9 .tr4 .t4-lock .trsec-txt { flex: 1; min-width: 0; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-lock .trsec-title { margin: 0; font-size: 16.5px; line-height: 21px; font-weight: 660; }
+body.zl-9:not(#z#z#z#z) .tr4 .t4-lock .trsec-lead { margin: 0; font-size: 13.5px; line-height: 18px; color: #a9b1bd; }
+/* an unfolded phone: the rows stand side by side */
+@media (min-width: 640px) {
+  body.zl-9 .tr4 .t4-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; overflow: visible; background: none; box-shadow: none; border-radius: 0; }
+  body.zl-9 .tr4 .t4-rows > .t4-op { border-radius: 18px; overflow: hidden; background: #1b1d22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); }
+  body.zl-9 .tr4 .t4-rows > .t4-op::before { display: none; }
+  body.zl-9 .tr4 .t4-rows > .t4-op:only-child { grid-column: 1 / -1; }
+}
+/* walking buttons open: the control above them takes one line */
+@media (max-height: 860px) and (max-width: 639px) {
+  body.zl-9:not(#z#z#z#z) .tr4 .t4-pane[data-t4pane="walk"]:has(.t4-rows .t4-op.on) .zp-rng.big { grid-template-columns: var(--zp-step) minmax(0, 1fr) 66px var(--zp-step); }
+  body.zl-9:not(#z#z#z#z) .tr4 .t4-pane[data-t4pane="walk"]:has(.t4-rows .t4-op.on) .zp-rng.big > .t4-v { grid-column: 3; font-size: 18px; }
+  body.zl-9:not(#z#z#z#z) .tr4 .t4-pane[data-t4pane="walk"]:has(.t4-rows .t4-op.on) .zp-rng.big > .zp-step:last-child { grid-column: 4; }
+  body.zl-9:not(#z#z#z#z) .tr4 .t4-pane[data-t4pane="walk"]:has(.t4-rows .t4-op.on) .zp-rng.big > input { grid-row: 1; grid-column: 2; }
+  body.zl-9:not(#z#z#z#z) .tr4 .t4-pane[data-t4pane="walk"]:has(.t4-rows .t4-op.on) .main .bsfeel { margin-top: 6px !important; }
+  body.zl-9:not(#z#z#z#z) .tr4 .t4-pane[data-t4pane="walk"]:has(.t4-rows .t4-op.on) .main .lrow { margin-top: 6px !important; padding-top: 2px !important; }
+}
+/* a short phone with a row open: the large control takes one line, so the tab still fits */
+@media (max-height: 780px) and (max-width: 639px) {
+  body.zl-9 .tr4 .t4-body, body.zl-9 .tr4 .t4-pane { gap: 8px; }
+  body.zl-9 .tr4 .t4-op.main > .l9-oh { min-height: 54px; }
+  body.zl-9:not(#z#z#z#z):not(.a11y-big) .tr4 { --zp-step: 44px; }
+  body.zl-9 .tr4 .t4-ob { padding-bottom: 8px; }
+  body.zl-9:not(#z#z#z#z) .tr4 .t4-pane:has(.t4-rows .t4-op.on) .zp-rng.big { grid-template-columns: var(--zp-step) minmax(0, 1fr) 66px var(--zp-step); }
+  body.zl-9:not(#z#z#z#z) .tr4 .t4-pane:has(.t4-rows .t4-op.on) .zp-rng.big > .t4-v { grid-column: 3; font-size: 18px; }
+  body.zl-9:not(#z#z#z#z) .tr4 .t4-pane:has(.t4-rows .t4-op.on) .zp-rng.big > .zp-step:last-child { grid-column: 4; }
+  body.zl-9:not(#z#z#z#z) .tr4 .t4-pane:has(.t4-rows .t4-op.on) .zp-rng.big > input { grid-row: 1; grid-column: 2; }
+}
+body.zl-9.a11y-text:not(#z#z#z#z#z) .tr4 .t4-op .ot em { white-space: normal; }
