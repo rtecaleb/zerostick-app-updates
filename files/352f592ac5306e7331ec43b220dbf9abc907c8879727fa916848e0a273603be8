@@ -1,0 +1,68 @@
+/* Scripts, A3 "Your controller". Coral: a button that starts a script. Blue: the one he looks at. */
+body.zl-9 .v-smart.A3 { display: flex; flex-direction: column; gap: 10px; color: #fff; }
+body.zl-9 .v-smart.A3 [hidden] { display: none !important; }
+body.zl-9 .v-smart.A3 button { font: inherit; color: inherit; margin: 0; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform .22s cubic-bezier(.3,1.5,.5,1), background-color .2s, box-shadow .2s; }
+body.zl-9 .v-smart.A3 button:active { transform: scale(.97); }
+body.zl-9 .v-smart.A3 button:focus-visible { outline: 2.5px solid #fff; outline-offset: -3px; }
+body.zl-9 .v-smart.A3 button > svg { width: 22px; height: 22px; display: block; }
+body.zl-9 .v-smart.A3 em, body.zl-9 .v-smart.A3 i { font-style: normal; }
+body.zl-9 .v-smart.A3 .sA3-box { border-radius: 18px; background: #1b1d22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); }
+body.zl-9 .v-smart.A3 .glyimg, body.zl-9 .v-smart.A3 .glyimg svg, body.zl-9 .v-smart.A3 .glyimg img { display: block; width: 100%; height: 100%; }
+/* what it presses */
+body.zl-9 .v-smart.A3 .sA3-does { display: flex; align-items: center; gap: 6px; }
+body.zl-9 .v-smart.A3 .sA3-does i { flex: none; width: 38px; height: 38px; padding: 6px; border-radius: 10px; background: #14161a; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); display: grid; place-items: center; font-size: 14px; font-weight: 650; color: #b9c1cd; }
+body.zl-9 .v-smart.A3 .sA3-does i.w { background: none; box-shadow: none; padding: 7px; }
+body.zl-9 .v-smart.A3 .sA3-does i > svg { width: 100%; height: 100%; }
+/* minus, the number, plus */
+body.zl-9 .v-smart.A3 .sA3-num { display: flex; align-items: center; justify-content: space-between; }
+body.zl-9 .v-smart.A3 .sA3-num button { flex: none; width: 64px; height: 52px; border-radius: 14px; display: grid; place-items: center; color: #6fa8ff; touch-action: none; }
+body.zl-9 .v-smart.A3 .sA3-num button svg { width: 28px; height: 28px; }
+body.zl-9 .v-smart.A3 .sA3-num .v { flex: 1; max-width: 190px; min-height: 52px; border-radius: 14px; background: #181b1f; box-shadow: inset 0 0 0 1px rgba(255,255,255,.13); display: flex; align-items: baseline; justify-content: center; gap: 6px; padding: 8px 6px; }
+body.zl-9 .v-smart.A3 .sA3-num .v b { font-size: 27px; line-height: 36px; font-weight: 740; font-variant-numeric: tabular-nums; }
+body.zl-9 .v-smart.A3 .sA3-num .v em { font-size: 14px; color: #a9b1bd; white-space: nowrap; }
+/* the ready-made ones, in a sheet */
+body.zl-9 .v-smart.A3 .sA3-rm h3 { margin: 14px 2px 8px; font-size: 16px; line-height: 21px; color: #fff; }
+body.zl-9 .v-smart.A3 .sA3-rm > h3:first-child { margin-top: 0; }
+body.zl-9 .v-smart.A3 .sA3-rm > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+body.zl-9 .v-smart.A3 .sA3-rm button { min-height: 56px; padding: 6px 10px; border-radius: 14px; background: #262a32; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); display: flex; align-items: center; gap: 10px; text-align: left; font-size: 15px; line-height: 19px; font-weight: 600; }
+body.zl-9 .v-smart.A3 .sA3-rm button > :first-child { flex: none; width: 28px; height: 28px; margin: 0; display: grid; place-items: center; color: #ff9b81; } body.zl-9 .v-smart.A3 .sA3-rm button :is(img, svg) { width: 28px; height: 28px; display: block; }
+@media (prefers-reduced-motion: reduce) { body.zl-9 .v-smart.A3 button, body.zl-9 .v-smart.A3 button:active { transition: none; transform: none; } }
+body.zl-9.a11y-motion .v-smart.A3 button, body.zl-9.a11y-motion .v-smart.A3 button:active { transition: none; transform: none; }
+body.zl-9 .v-smart.A3 .sA3-hero { position: relative; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; padding: 10px; min-height: 0; background: radial-gradient(80% 70% at 50% 34%, #2b3140 0%, #1f232b 55%, #1b1d22 100%); }
+body.zl-9 .v-smart.A3 .sA3-pic { flex: 1 1 0; min-height: 168px; max-height: 380px; position: relative; display: grid; place-items: center; }
+body.zl-9 .v-smart.A3 .sA3-pic .dsl { position: absolute; inset: 0; } body.zl-9 .v-smart.A3 .sA3-pic .dsl svg { display: block; width: 100%; height: 100%; }
+body.zl-9 .v-smart.A3 .sA3-pic .xbi { position: relative; height: 100%; aspect-ratio: 1000 / 739; max-width: 100%; mix-blend-mode: screen; } body.zl-9 .v-smart.A3 .sA3-pic .xbi img { width: 100%; height: 100%; object-fit: contain; display: block; filter: grayscale(1) contrast(1.2); }
+body.zl-9 .v-smart.A3 .sA3-pic.kb { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 120px; } body.zl-9 .v-smart.A3 .sA3-pic.kb .k { width: 74%; } body.zl-9 .v-smart.A3 .sA3-pic.kb .m { width: 15%; }
+body.zl-9:not(#z#z#z#z) .v-smart.A3 .dsl g[id$="_infill"] :is(path, rect, circle, ellipse) { fill: #2b3035 !important; stroke: #2b3035 !important; }
+body.zl-9:not(#z#z#z#z) .v-smart.A3 .dsl g.sA3-lit :is(path, rect, circle, ellipse) { fill: #ff7a59 !important; stroke: #ff7a59 !important; }
+body.zl-9:not(#z#z#z#z) .v-smart.A3 .dsl g.sA3-lit.off :is(path, rect, circle, ellipse) { fill: #74473d !important; stroke: #74473d !important; }
+body.zl-9:not(#z#z#z#z) .v-smart.A3 .dsl g.sA3-lit.me :is(path, rect, circle, ellipse) { fill: #6f9bff !important; stroke: #6f9bff !important; }
+body.zl-9 .v-smart.A3 .sA3-ln { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: #ff7a59; stroke-width: 1.6; stroke-linejoin: round; }
+body.zl-9 .v-smart.A3 .sA3-ln g { opacity: .9; } body.zl-9 .v-smart.A3 .sA3-ln g.off { opacity: .22; } body.zl-9 .v-smart.A3 .sA3-ln g.me { opacity: 1; stroke: #6f9bff; stroke-width: 2.6; }
+body.zl-9 .v-smart.A3 .sA3-keys { flex: none; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(44px, 50px)); justify-content: center; gap: 8px; margin-top: 14px; }
+body.zl-9 .v-smart.A3 .sA3-key { position: relative; height: 50px; border-radius: 14px; display: grid; place-items: center; background: #14161a; box-shadow: inset 0 0 0 1.5px rgba(255,122,89,.75); }
+body.zl-9 .v-smart.A3 .sA3-key > span { width: 34px; height: 34px; display: grid; place-items: center; font-size: 20px; font-weight: 740; } body.zl-9 .v-smart.A3 .sA3-key > span > svg { width: 100%; height: 100%; }
+body.zl-9 .v-smart.A3 .sA3-key:not(.on):not(.add) { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.16); } body.zl-9 .v-smart.A3 .sA3-key:not(.on):not(.add) > span { opacity: .45; }
+body.zl-9 .v-smart.A3 .sA3-key.bad { box-shadow: inset 0 0 0 1.5px #ff5a6a; }
+body.zl-9 .v-smart.A3 .sA3-key[aria-pressed="true"] { background: #24344f; box-shadow: inset 0 0 0 2.5px #6f9bff; }
+body.zl-9 .v-smart.A3 .sA3-key.add { color: #6fa8ff; background: none; box-shadow: none; border: 1.5px dashed #55647c; }
+body.zl-9 .v-smart.A3 .sA3-key u { position: absolute; right: -4px; top: -5px; min-width: 19px; height: 19px; border-radius: 10px; background: #ff7a59; color: #2a0f08; font-size: 12.5px; line-height: 19px; font-weight: 760; text-align: center; text-decoration: none; }
+/* the script on that button */
+body.zl-9 .v-smart.A3 .sA3-one { flex: none; display: flex; flex-direction: column; gap: 9px; padding: 10px 12px; }
+body.zl-9 .v-smart.A3 .sA3-one .hd { display: flex; align-items: center; gap: 12px; }
+body.zl-9 .v-smart.A3 .sA3-one .gl { flex: none; width: 52px; height: 52px; padding: 8px; border-radius: 14px; background: #24344f; box-shadow: inset 0 0 0 1.5px #6f9bff; display: grid; place-items: center; } body.zl-9 .v-smart.A3 .sA3-one .gl > svg { width: 100%; height: 100%; }
+body.zl-9 .v-smart.A3 .sA3-one .tx { flex: 1; min-width: 0; } body.zl-9 .v-smart.A3 .sA3-one .tx b { display: block; font-size: 21px; line-height: 26px; font-weight: 720; letter-spacing: -.012em; overflow-wrap: anywhere; } body.zl-9 .v-smart.A3 .sA3-one .tx em { display: block; font-size: 14.5px; line-height: 19px; color: #a9b1bd; } body.zl-9 .v-smart.A3 .sA3-one .tx em.bad { color: #ff97a1; font-weight: 650; }
+body.zl-9 .v-smart.A3 .sA3-one.off .gl, body.zl-9 .v-smart.A3 .sA3-one.off .sA3-does { filter: saturate(.3); opacity: .7; }
+body.zl-9 .v-smart.A3 .sA3-one .pr { display: flex; align-items: center; gap: 12px; min-height: 52px; } body.zl-9 .v-smart.A3 .sA3-one .pr > span:first-child { font-size: 14.5px; color: #a9b1bd; white-space: nowrap; }
+body.zl-9 .v-smart.A3 .sA3-one .why { margin: 0; min-height: 52px; font-size: 15px; line-height: 20px; color: #ffc2c8; }
+body.zl-9 .v-smart.A3 .sA3-one .ft { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } body.zl-9 .v-smart.A3 .sA3-one .ft button { min-height: 46px; border-radius: 13px; background: #262a32; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15.5px; font-weight: 640; } body.zl-9 .v-smart.A3 .sA3-one .ft svg { width: 20px; height: 20px; color: #a9b1bd; }
+body.zl-9 .v-smart.A3 .sA3-tabs { display: flex; gap: 6px; overflow-x: auto; } body.zl-9 .v-smart.A3 .sA3-tabs button { flex: 1 0 auto; min-height: 44px; padding: 0 14px; border-radius: 12px; background: #181b1f; font-size: 15px; font-weight: 620; color: #b4bcc6; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); } body.zl-9 .v-smart.A3 .sA3-tabs button[aria-pressed="true"] { background: #2a4263; color: #fff; box-shadow: inset 0 0 0 1.5px #6f9bff; }
+/* nothing yet */
+body.zl-9 .v-smart.A3 .sA3-first { flex: none; text-align: center; padding: 6px 4px 4px; } body.zl-9 .v-smart.A3 .sA3-first h2 { margin: 0 0 4px; font-size: 22px; line-height: 28px; font-weight: 740; letter-spacing: -.015em; } body.zl-9 .v-smart.A3 .sA3-first p { margin: 0 0 14px; font-size: 15.5px; line-height: 21px; color: #b9c1cd; }
+body.zl-9 .v-smart.A3 .sA3-first .big { width: 100%; min-height: 62px; border-radius: 18px; background: #ff7a59; color: #2a0f08; font-size: 18px; font-weight: 740; display: flex; align-items: center; justify-content: center; gap: 10px; } body.zl-9 .v-smart.A3 .sA3-first .big svg { width: 26px; height: 26px; }
+body.zl-9 .v-smart.A3 .sA3-hero.none .dsl { opacity: .75; }
+/* other ways to add one */
+body.zl-9 .v-smart.A3 .sA3-ways { flex: none; display: flex; padding: 4px; } body.zl-9 .v-smart.A3 .sA3-ways button { flex: 1 1 0; min-width: 0; min-height: 60px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 13.5px; line-height: 17px; font-weight: 600; color: #d5dbe3; } body.zl-9 .v-smart.A3 .sA3-ways button svg { color: #ff9b81; }
+@media (max-height: 780px) and (max-width: 639px) { body.zl-9 .v-smart.A3 { gap: 8px; } body.zl-9 .v-smart.A3 .sA3-pic { min-height: 140px; } body.zl-9 .v-smart.A3 .sA3-hero { padding: 8px; } body.zl-9 .v-smart.A3 .sA3-keys { margin-top: 10px; gap: 6px; } body.zl-9 .v-smart.A3 .sA3-one { gap: 7px; padding: 8px 10px; } body.zl-9 .v-smart.A3 .sA3-ways button { min-height: 52px; } }
+@media (min-width: 640px) { body.zl-9 .v-smart.A3 .sA3-pic { max-height: 420px; } body.zl-9 .v-smart.A3 .sA3-keys { grid-template-columns: repeat(var(--n), 60px); } body.zl-9 .v-smart.A3 .sA3-key { height: 60px; } body.zl-9 .v-smart.A3 .sA3-key > span { width: 42px; height: 42px; } }
+body.zl-9.a11y-text .v-smart.A3 .sA3-keys { grid-template-columns: repeat(var(--n), minmax(38px, 50px)); gap: 6px; } body.zl-9.a11y-text .v-smart.A3 .sA3-ways button { font-size: 12px; letter-spacing: -.02em; } body.zl-9.a11y-text .v-smart.A3 .sA3-pic { min-height: 120px; }
