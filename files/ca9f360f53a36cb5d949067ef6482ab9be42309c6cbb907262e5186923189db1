@@ -1,0 +1,113 @@
+/* Aim on a controller, the design on trial "Fable" (2026-12-27); see aim-fable.js.
+   .zkapp.zf is the page while Fable is picked. Hip aim as it opens is not touched:
+   only ADS aim, the opened Triggers box and the opened Curves & more settings box. */
+
+/* -- ADS aim: Speed -- the small live stick, what the speed is beside it, then one
+   line as on Hip: name, minus, slider, plus, number (D2147) */
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkpage[data-zkpage="ads"] { --zs: 72px; --zr: 48px; margin-bottom: -28px; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adslive"] { width: var(--zs) !important; height: var(--zs) !important; margin: 40px 0 0 12px; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adslive"] canvas { width: var(--zs) !important; height: var(--zs) !important; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] { position: relative; padding: 6px 10px 8px; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > h3 { height: 30px; font-size: 19px; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard:is([data-zkcard="adsspeed"], [data-zkcard="adscurve"]) > h3 > .qhrow { position: absolute; top: 6px; right: 8px; margin: 0; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .zknatsay,
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf:has(.zkinherit [aria-checked="true"]) .zkcard[data-zkcard="adsspeed"] > .zknatsay + .zkmuted { order: 0; display: flex; align-items: center; min-height: var(--zs); margin: 4px 0 0 calc(var(--zs) + 14px); padding: 0 6px 0 0; text-align: left; font-size: 14px; line-height: 19px; color: #a9b1bd; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf:has(.zkinherit [aria-checked="true"]) .zkcard[data-zkcard="adsspeed"] > .zknatsay { display: none; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .fld { order: 1; position: relative; display: grid; grid-template-columns: 12px 93px 44px minmax(0, 1fr) 44px 36px; grid-template-rows: var(--zr); align-items: center; justify-items: stretch; gap: 0 3px; margin: 2px 0 0; padding: 0; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .fld > .zp-rng { display: contents; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .fld > .flab { grid-row: 1; grid-column: 2; position: static; display: block; justify-self: start; width: auto; height: auto; margin: 0; padding: 0; overflow: visible; text-align: left; color: #fff; font-size: 14px; line-height: 20px; font-weight: 680; white-space: nowrap; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .fld > .flab .rv { position: absolute; inset: auto; right: 2px; top: calc(var(--zr) / 2); transform: translateY(-50%); display: block; width: auto; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; text-align: right; font-size: 17px; line-height: 22px; font-weight: 750; color: #a9d0ff; font-variant-numeric: tabular-nums; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .fld .zp-step { grid-row: 1; position: relative; z-index: 1; width: 44px; min-width: 0; height: 44px; font-size: 27px; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .fld .zp-step:first-of-type { grid-column: 3; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .fld .zp-step:last-of-type { grid-column: 5; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .fld input.rng { grid-row: 1; grid-column: 4; width: calc(100% + 20px); min-width: 0; margin: 0 -10px; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .zknat { order: 2; height: 17px; margin: -9px 76px 0 151px; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .zknat > .zknatk { padding-top: 17px; font-size: 13px; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .zknat > .zknatk::before { height: 9px; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .aimbtnrow { margin-top: 21px; }          /* the line clears the word "Native" */
+/* Same as hip: no curve card, so the Speed card takes the page: the stick grows, the rows spread */
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf:has(.zkinherit [aria-checked="true"]) .zkpage[data-zkpage="ads"]:not([hidden]) { min-height: calc(var(--zf-room, 0px) - 12px); margin-bottom: -28px; grid-template-rows: auto 1fr; --zs: clamp(72px, calc(var(--zf-room, 0px) - 330px), 160px); --zr: clamp(48px, calc(var(--zf-room, 0px) - 420px), 64px); }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf:has(.zkinherit [aria-checked="true"]) .zkcard[data-zkcard="adsspeed"] > .fld { margin-top: auto; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf:has(.zkinherit [aria-checked="true"]) .zkcard[data-zkcard="adsspeed"] > .aimbtnrow { margin-top: auto; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf:has(.zkinherit [aria-checked="true"]) .zkcard[data-zkcard="adsspeed"] > .zknat { margin-bottom: 12px; }
+
+/* -- ADS aim: Stick curve -- a small head, Linear first, the picture beside one slider line */
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] { position: relative; padding: 6px 10px 10px; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] > h3 { height: 30px; margin: 0 0 6px; padding: 0; display: flex; justify-content: center; align-items: center; font-size: 19px; line-height: 26px; font-weight: 700; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] > h3 .zkic { display: none; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] > .qhfold { margin: 0 0 8px; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkseg > button { min-height: 44px; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow { display: grid; grid-template-columns: 120px 44px minmax(0, 1fr) 44px 36px; grid-template-rows: 28px 44px 28px; align-items: center; gap: 0 3px; margin: 8px 0 0; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow > canvas { grid-column: 1; grid-row: 1 / 4; width: 116px; height: 100px; margin: 0; box-sizing: border-box; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow > .zp-rng { display: contents; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow > .zf-lab { grid-column: 2 / 5; grid-row: 1; align-self: end; padding: 0 0 0 14px; font-size: 14px; line-height: 20px; font-weight: 680; color: #fff; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow .zp-step { grid-row: 2; position: relative; z-index: 1; width: 44px; min-width: 0; height: 44px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: #58a6ff; font-size: 27px; font-weight: 400; line-height: 1; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow .zp-step:first-of-type { grid-column: 2; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow .zp-step:last-of-type { grid-column: 4; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow input { grid-row: 2; grid-column: 3; width: calc(100% + 20px); min-width: 0; margin: 0 -10px; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow > .zf-num { grid-row: 2; grid-column: 5; justify-self: end; margin: 0 2px 0 0; text-align: right; font-size: 17px; line-height: 22px; font-weight: 750; color: #a9d0ff; font-variant-numeric: tabular-nums; }
+
+/* -- Triggers, opened -- three lines: name, minus, slider, plus, number; the live pull
+   under the slider it belongs to, in the strip's own yellow */
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkfold[data-zkcard="hair"] > .zkbody > :is(.zkgauges, .zktrigset) { display: none; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkfold[data-zkcard="hair"] > .zkbody > .zkrow { grid-template-columns: 105px 44px minmax(0, 1fr) 44px 36px; grid-template-rows: 60px; align-items: center; gap: 0 3px; min-height: 64px; box-sizing: border-box; padding: 2px 0 2px 2px; border-radius: 0; background: none; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkfold[data-zkcard="hair"] > .zkbody > .zkrow:has(> .zf-pull) { grid-template-rows: 44px 16px; align-content: center; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkfold[data-zkcard="hair"] > .zkbody > .zkrow > .zkl { grid-row: 1; grid-column: 1; justify-self: start; width: auto; margin: 0; padding: 0; text-align: left; font-size: 14px; line-height: 18px; font-weight: 680; white-space: normal; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkfold[data-zkcard="hair"] > .zkbody > .zkrow:has(> .zf-pull) > .zkl { grid-row: 1 / 3; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkfold[data-zkcard="hair"] > .zkbody > .zkrow .zp-step { grid-row: 1; position: relative; z-index: 1; width: 44px; font-size: 27px; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkfold[data-zkcard="hair"] > .zkbody > .zkrow .zp-step:first-of-type { grid-column: 2; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkfold[data-zkcard="hair"] > .zkbody > .zkrow .zp-step:last-of-type { grid-column: 4; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkfold[data-zkcard="hair"] > .zkbody > .zkrow input { grid-row: 1; grid-column: 3; width: calc(100% + 20px); margin: 0 -10px; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkfold[data-zkcard="hair"] > .zkbody > .zkrow > .zkv { grid-row: 1; grid-column: 5; justify-self: end; margin: 0 2px 0 0; font-size: 16px; line-height: 22px; font-weight: 750; color: #a9d0ff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkrow > .zf-pull { grid-row: 2; grid-column: 3; align-self: start; position: relative; display: block; height: 6px; margin: 0 4px; border-radius: 3px; background: #2b3038; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkrow > .zf-pull > i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; max-width: 100%; border-radius: 3px; background: #ecc94b; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkrow > .zf-pull > u { position: absolute; top: -4px; bottom: -4px; display: none; width: 2px; margin-left: -1px; border-radius: 1px; background: #fff; text-decoration: none; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkrow > .zf-pct { grid-row: 2; grid-column: 4 / 6; justify-self: end; align-self: start; margin: -5px 2px 0 0; font-size: 13px; line-height: 16px; color: #a9b1bd; font-variant-numeric: tabular-nums; }
+
+/* -- Curves & more settings, opened -- Draw and Copy on one line, the two Invert switches on one line */
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkflat .zf-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 0; padding: 0; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkflat .zf-two > button { width: 100%; min-width: 0; min-height: 48px; height: 48px; margin: 0 !important; padding: 0 6px; border: 0 !important; border-radius: 12px; background: #1b1e23 !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08) !important; color: #58a6ff !important; font: inherit; font-size: 14px; line-height: 17px; font-weight: 650; white-space: normal; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkflat .zkcopy:empty { display: none; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkflat[data-zkcard="inv"] > .zkbody { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkflat[data-zkcard="inv"] > .zkbody > .zkswrow { min-height: 50px; gap: 6px; padding: 0 8px 0 10px; border-radius: 12px; background: #1b1e23; }
+body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkflat[data-zkcard="inv"] > .zkbody > .zkswrow b { font-size: 14.5px; line-height: 18px; white-space: normal; }
+
+/* a short phone: the stick and the curve picture give their room back, so ADS aim does not scroll */
+@media (max-height: 760px) and (max-width: 639px) {
+  body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkpage[data-zkpage="ads"] { --zs: 50px; --zr: 46px; }
+  body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adslive"] { margin-top: 38px; }
+  body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] { padding-bottom: 8px; }
+  body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow { grid-template-columns: 104px 44px minmax(0, 1fr) 44px 36px; grid-template-rows: 18px 44px 18px; margin-top: 6px; }
+  body.zl-9:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow > canvas { width: 100px; height: 80px; }
+}
+
+/* extra-large text: a name takes its own line, so its slider keeps its length */
+@media (max-width: 639px) {
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .fld { grid-template-columns: 44px minmax(0, 1fr) 44px 40px; grid-template-rows: 24px var(--zr); }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .fld > .flab { grid-row: 1; grid-column: 1 / -1; padding-left: 14px; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .fld > .flab .rv { top: calc(24px + var(--zr) / 2); }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .fld .zp-step, body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .fld input.rng { grid-row: 2; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .fld .zp-step:first-of-type { grid-column: 1; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .fld input.rng { grid-column: 2; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .fld .zp-step:last-of-type { grid-column: 3; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adsspeed"] > .zknat { margin-left: 40px; margin-right: 80px; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow { grid-template-columns: 44px minmax(0, 1fr) 44px 40px; grid-template-rows: auto 26px 44px; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow > canvas { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow > .zf-lab { grid-column: 1 / -1; grid-row: 2; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow .zp-step, body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow input, body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow > .zf-num { grid-row: 3; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow .zp-step:first-of-type { grid-column: 1; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow input { grid-column: 2; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow .zp-step:last-of-type { grid-column: 3; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkcard[data-zkcard="adscurve"] .zkcurverow > .zf-num { grid-column: 4; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkfold[data-zkcard="hair"] > .zkbody > .zkrow { grid-template-columns: 44px minmax(0, 1fr) 44px 44px; grid-template-rows: 24px 44px; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkfold[data-zkcard="hair"] > .zkbody > .zkrow:has(> .zf-pull) { grid-template-rows: 24px 44px 16px; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkfold[data-zkcard="hair"] > .zkbody > .zkrow > .zkl { grid-row: 1; grid-column: 1 / -1; padding-left: 12px; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkfold[data-zkcard="hair"] > .zkbody > .zkrow .zp-step, body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkfold[data-zkcard="hair"] > .zkbody > .zkrow input, body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkfold[data-zkcard="hair"] > .zkbody > .zkrow > .zkv { grid-row: 2; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkfold[data-zkcard="hair"] > .zkbody > .zkrow .zp-step:first-of-type { grid-column: 1; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkfold[data-zkcard="hair"] > .zkbody > .zkrow input { grid-column: 2; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkfold[data-zkcard="hair"] > .zkbody > .zkrow .zp-step:last-of-type { grid-column: 3; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkfold[data-zkcard="hair"] > .zkbody > .zkrow > .zkv { grid-column: 4; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkrow > .zf-pull { grid-row: 3; grid-column: 2; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkrow > .zf-pct { grid-row: 3; grid-column: 3 / 5; }
+  body.zl-9.a11y-text:not(#z#z#z#z#z#z) .zkapp.zf .zkflat[data-zkcard="inv"] > .zkbody { grid-template-columns: minmax(0, 1fr); }
+}

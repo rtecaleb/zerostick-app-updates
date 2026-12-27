@@ -1,0 +1,131 @@
+/* layouts/9/translation.css: Translation: left stick, right stick, timing */
+body.zl-9 .tr6 [hidden], body.zl-9 .tr6 .t6-rest { display: none !important; }
+body.zl-9 .tr6 .t6-body, body.zl-9 .tr6 .t6-pane { display: flex; flex-direction: column; gap: 10px; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-tabs { margin-top: -10px; margin-bottom: 4px; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-tabs > button { flex: 1 1 0; font-size: 15px; }
+body.zl-9 .tr6 .t6-rows:empty { display: none; }
+/* head */
+body.zl-9 .tr6 .t6-op.main > .l9-oh { cursor: default; min-height: 62px; }
+body.zl-9 .tr6 .t6-op.main > .l9-oh:active { background: none; }
+body.zl-9 .tr6 .t6-op.main .ot { display: flex; align-items: center; }
+body.zl-9 .tr6 .t6-op.main .ot b { font-size: 18px; line-height: 23px; font-weight: 700; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-op.main .ot .qhin { margin: 0 0 0 10px; top: 0; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-op > .t6-q { position: absolute; right: 44px; top: 18px; margin: 0; }
+body.zl-9 .tr6 .t6-op:has(> .t6-q) > .l9-oh .ot { padding-right: 38px; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-op > .qhfold { margin: 2px 12px 12px !important; }
+/* the moved controls lose their own boxes and the name the head says */
+body.zl-9 .tr6 .t6-ob { padding: 0 14px 12px; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-ob > * { margin: 0 !important; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-ob :is(.grp-card, .fld, .trpart, .trtrig, .trsync) { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important; min-height: 0; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-ob .fld.col > .flab { display: none; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-ob :is(.bsfeel, .savaryl) { padding: 0 !important; margin: 4px 0 0 !important; font-size: 13.5px !important; line-height: 18px; color: #a9b1bd !important; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-ob .trfoot { padding: 0; margin: 0; }
+/* an opened amber "!" stays inside its card (it kept its own width and ran off the right edge) */
+body.zl-9:not(#z#z#z#z) .tr6 .t6-ob .trfoot .bswarn { flex: 0 1 auto; min-width: 0; max-width: 100%; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-ob .trfoot .bswarn .wh.open { width: 100%; }
+/* open and large: minus, the number, plus, and the slider under them */
+body.zl-9:not(#z#z#z#z) .tr6 .zp-rng { margin: 0; }
+body.zl-9:not(#z#z#z#z) .tr6 .zp-rng.big { display: grid; grid-template-columns: var(--zp-step) minmax(0, 1fr) var(--zp-step); gap: 4px 10px; }
+body.zl-9:not(#z#z#z#z) .tr6 .zp-rng.big > .t6-v { grid-row: 1; grid-column: 2; float: none; margin: 0; height: 100%; min-height: 48px; display: grid; place-items: center; border-radius: 14px; border: 1px solid var(--zk-line); background: var(--zk-card2); color: #fff; font-size: 24px; font-weight: 720; }
+body.zl-9:not(#z#z#z#z) .tr6 .zp-rng.big > .zp-step:first-child { grid-row: 1; grid-column: 1; }
+body.zl-9:not(#z#z#z#z) .tr6 .zp-rng.big > .zp-step:last-child { grid-row: 1; grid-column: 3; }
+body.zl-9:not(#z#z#z#z) .tr6 .zp-rng.big > input { grid-row: 2; grid-column: 1 / -1; width: 100%; }
+body.zl-9:not(#z#z#z#z) .tr6 .main :is(.bsfeel, .savaryl) { text-align: center; font-size: 14px !important; line-height: 18px; margin-top: 0 !important; }
+body.zl-9:not(#z#z#z#z) .tr6 .fld.col:has(> .seg2) + .trfoot .bsfeel { margin-top: 9px !important; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-ob .seg2 { margin: 0 !important; width: 100%; max-width: none; flex-wrap: nowrap; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-ob .seg2 > button { flex: 1 1 0; min-width: 0; padding-left: 2px; padding-right: 2px; }
+body.zl-9:not(#z#z#z#z) .tr6 .zp-rng + .fld, body.zl-9:not(#z#z#z#z) .tr6 .fld + .fld.col:has(> .seg2) { margin-top: 2px !important; }
+/* the way back to the older key movement waits behind the "?" of Left stick movement, so the tab fits one page */
+body.zl-9:not(#z#z#z#z) .tr6 .t6-op.main > .qhfold[hidden] ~ .t6-ob .lrow:has(> [data-walkold]) { display: none !important; }
+/* a line with a key: the newer one, going back, a walking button */
+body.zl-9:not(#z#z#z#z) .tr6 .t6-ob .lrow { display: flex; align-items: center; gap: 10px; min-height: 50px; margin: 0 !important; padding: 3px 0 !important; border: 0 !important; background: none !important; }
+body.zl-9:not(#z#z#z#z) .tr6 .main .lrow { min-height: 44px; margin-top: 10px !important; padding-top: 6px !important; padding-bottom: 0 !important; border-top: 1px solid rgba(255,255,255,.08) !important; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-ob .lrow .src { flex: 1 1 0; min-width: 0; font-size: 13.5px; line-height: 18px; font-weight: 400; color: #a9b1bd !important; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-ob .lrow .srcsay { font-weight: 400; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-ob .lrow .src b { font-size: 15px; line-height: 20px; color: #fff; font-weight: 620; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-ob .lrow .btn { min-height: 44px; padding: 0 10px; font-size: 14.5px; border-radius: 12px; color: #8fc0ff; background: rgba(255,255,255,.06); border: 0; box-shadow: none; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-ob .trkeys { display: none; }
+/* the frames line */
+body.zl-9:not(#z#z#z#z) .tr6 #tr-sync-seg .fld.col { display: flex; flex-direction: column; gap: 0; }
+body.zl-9:not(#z#z#z#z) .tr6 #tr-sync > .fld:not(.col) { display: flex; justify-content: center; margin: 8px 0 0 !important; }
+body.zl-9:not(#z#z#z#z) .tr6 #tr-sync > .fld:not(.col) > :not(.stp) { display: none; }
+body.zl-9:not(#z#z#z#z) .tr6 #tr-sync-seg .flab { display: block; order: 2; font-size: 0; margin: 9px 0 0; padding: 0; text-align: center; }
+body.zl-9:not(#z#z#z#z) .tr6 #tr-sync-seg .flab em { display: block; margin: 0; font-size: 14px; line-height: 19px; color: #a9b1bd; }
+/* three runs of one script */
+body.zl-9 .tr6 .t6-runs { padding: 4px 0 16px; }
+body.zl-9 .tr6 .t6-runs > b { display: block; margin-bottom: 8px; font-size: 13.5px; line-height: 18px; font-weight: 500; color: #a9b1bd; text-align: center; }
+body.zl-9 .tr6 .t6-run { display: flex; align-items: flex-end; gap: 12px; padding: 7px 0 6px; border-bottom: 1px solid rgba(255,255,255,.1); }
+body.zl-9 .tr6 .t6-run span { flex: none; width: 44px; font-size: 13px; line-height: 18px; color: #a9b1bd; }
+body.zl-9 .tr6 .t6-run svg { flex: 1; min-width: 0; height: 28px; display: block; overflow: hidden; fill: #5c9cf5; }
+body.zl-9 .tr6 .t6-run path { fill: none; stroke: rgba(255,255,255,.28); stroke-width: 1; }
+/* no keyboard and no mouse */
+body.zl-9:not(#z#z#z#z) .tr6 .t6-lock { margin: 0; padding: 0; border: 0; border-radius: 18px; background: #1b1d22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); opacity: 1; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-lock .trsec-hd { display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 7px 14px 7px 12px; border: 0; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-lock .trsec-lock { flex: none; width: 38px; height: 38px; margin: 0; padding: 0; border-radius: 11px; display: grid; place-items: center; color: #8d95a2; background: rgba(255,255,255,.07); }
+body.zl-9 .tr6 .t6-lock .trsec-lock svg { width: 22px; height: 22px; }
+body.zl-9 .tr6 .t6-lock .trsec-txt { flex: 1; min-width: 0; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-lock .trsec-title { margin: 0; font-size: 16.5px; line-height: 21px; font-weight: 660; }
+body.zl-9:not(#z#z#z#z) .tr6 .t6-lock .trsec-lead { margin: 0; font-size: 13.5px; line-height: 18px; color: #a9b1bd; }
+/* walking buttons open, or the newer walking with its extra row: the control above them takes one line, so the tab still fits */
+@media (max-height: 860px) and (max-width: 639px) {
+  body.zl-9:not(#z#z#z#z) .tr6 .t6-pane[data-t6pane="walk"]:has(.t6-rows :is(.t6-op.on, [data-t6op="keys"])) .zp-rng.big { grid-template-columns: var(--zp-step) minmax(0, 1fr) 66px var(--zp-step); }
+  body.zl-9:not(#z#z#z#z) .tr6 .t6-pane[data-t6pane="walk"]:has(.t6-rows :is(.t6-op.on, [data-t6op="keys"])) .zp-rng.big > .t6-v { grid-column: 3; font-size: 18px; }
+  body.zl-9:not(#z#z#z#z) .tr6 .t6-pane[data-t6pane="walk"]:has(.t6-rows :is(.t6-op.on, [data-t6op="keys"])) .zp-rng.big > .zp-step:last-child { grid-column: 4; }
+  body.zl-9:not(#z#z#z#z) .tr6 .t6-pane[data-t6pane="walk"]:has(.t6-rows :is(.t6-op.on, [data-t6op="keys"])) .zp-rng.big > input { grid-row: 1; grid-column: 2; }
+  body.zl-9:not(#z#z#z#z) .tr6 .t6-pane[data-t6pane="walk"]:has(.t6-rows :is(.t6-op.on, [data-t6op="keys"])) .main .bsfeel { margin-top: 6px !important; }
+  body.zl-9:not(#z#z#z#z) .tr6 .t6-pane[data-t6pane="walk"]:has(.t6-rows :is(.t6-op.on, [data-t6op="keys"])) .main .lrow { margin-top: 6px !important; padding-top: 2px !important; }
+}
+/* a short phone with a row open: the large control takes one line, so the tab still fits */
+@media (max-height: 780px) and (max-width: 639px) {
+  body.zl-9 .tr6 .t6-body, body.zl-9 .tr6 .t6-pane { gap: 8px; }
+  body.zl-9 .tr6 .t6-op.main > .l9-oh { min-height: 54px; }
+  body.zl-9:not(#z#z#z#z):not(.a11y-big) .tr6 { --zp-step: 44px; }
+  body.zl-9 .tr6 .t6-ob { padding-bottom: 8px; }
+  body.zl-9:not(#z#z#z#z) .tr6 .t6-pane:has(.t6-rows .t6-op.on) .zp-rng.big { grid-template-columns: var(--zp-step) minmax(0, 1fr) 66px var(--zp-step); }
+  body.zl-9:not(#z#z#z#z) .tr6 .t6-pane:has(.t6-rows .t6-op.on) .zp-rng.big > .t6-v { grid-column: 3; font-size: 18px; }
+  body.zl-9:not(#z#z#z#z) .tr6 .t6-pane:has(.t6-rows .t6-op.on) .zp-rng.big > .zp-step:last-child { grid-column: 4; }
+  body.zl-9:not(#z#z#z#z) .tr6 .t6-pane:has(.t6-rows .t6-op.on) .zp-rng.big > input { grid-row: 1; grid-column: 2; }
+}
+body.zl-9.a11y-text:not(#z#z#z#z#z) .tr6 .t6-op .ot em { white-space: normal; }
+/* two-line tabs, and two open cards in Timing */
+body.zl-9:not(#z#z#z#z) .tr6 .t6-tabs > button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 54px; padding: 4px 2px; }
+body.zl-9 .tr6 .t6-tabs b { font-size: 15.5px; line-height: 19px; font-weight: 650; } body.zl-9 .tr6 .t6-tabs small { font-size: 13px; line-height: 15px; font-weight: 450; opacity: .78; white-space: nowrap; }
+body.zl-9 .tr6 .t6-pane[data-t6pane="time"] .t6-runs { display: none; }
+/* the pictures: what you use, an arrow, what it becomes */
+body.zl-9 .tr6 .t6-pair { flex: none; display: flex; align-items: center; gap: 6px; } body.zl-9 .tr6 .t6-from { flex: none; width: 34px; height: 38px; display: grid; place-items: center; color: #d5dae2; } body.zl-9 .tr6 .t6-from > :is(svg, img) { width: 28px; height: 28px; display: block; }
+body.zl-9 .tr6 .t6-to { flex: none; width: 15px; height: 10px; color: #8d95a2; } body.zl-9:not(#z#z#z#z) .tr6 .t6-pair .oi svg { width: 26px; height: 26px; }
+body.zl-9 .tr6 .t6-keys { display: flex; gap: 2px; } body.zl-9 .tr6 .t6-keys svg { width: 24px; height: 24px; } body.zl-9 .tr6 .t6-keys.n2 svg { width: 16px; height: 16px; }
+body.zl-9 .tr6 .t6-op.main .t6-from { width: 50px; height: 46px; } body.zl-9:not(#z#z#z#z) .tr6 .t6-op.main .t6-pair .oi { width: 46px; height: 46px; border-radius: 13px; } body.zl-9:not(#z#z#z#z) .tr6 .t6-op.main .t6-pair .oi svg { width: 32px; height: 32px; }
+body.zl-9 .tr6 .t6-wasd { display: grid; grid-template-columns: repeat(3, 16px); gap: 1px; } body.zl-9 .tr6 .t6-wasd svg { width: 16px; height: 16px; } body.zl-9 .tr6 .t6-wasd svg:first-child { grid-column: 2; } body.zl-9 .tr6 .t6-wasd svg:nth-child(2) { grid-column: 1; }
+body.zl-9 .tr6 .t6-mouse img { height: 46px; width: auto; display: block; }
+@media (max-width: 420px) { body.zl-9 .tr6 .t6-op.main:has(.t6-pair) .ot b { font-size: 16.5px; line-height: 20px; } body.zl-9:not(#z#z#z#z) .tr6 .t6-op.main:has(.t6-pair) .ot .qhin { margin-left: 6px; } }
+/* the same pictures, small, on the three tabs */
+body.zl-9:not(#z#z#z#z) .tr6 .t6-tabs > button { min-height: 80px; gap: 0; padding: 5px 2px 6px; } body.zl-9 .tr6 .t6-pic { height: 34px; display: grid; place-items: center; margin-bottom: 2px; }
+body.zl-9 .tr6 .t6-pic .t6-pair { gap: 4px; } body.zl-9 .tr6 .t6-pic .t6-from { width: auto; height: 32px; } body.zl-9 .tr6 .t6-pic .t6-wasd { grid-template-columns: repeat(3, 13px); } body.zl-9 .tr6 .t6-pic .t6-wasd svg { width: 13px; height: 13px; }
+body.zl-9 .tr6 .t6-pic .t6-mouse img { height: 32px; } body.zl-9 .tr6 .t6-pic .t6-to { width: 12px; height: 8px; } body.zl-9:not(#z#z#z#z) .tr6 .t6-pic .oi { flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: #ecc94b; background: rgba(236,201,75,.15); } body.zl-9:not(#z#z#z#z) .tr6 .t6-pic .oi svg { width: 22px; height: 22px; }
+body.zl-9 .tr6 .t6-tabs > button:not(.on) .t6-pic { opacity: .72; }
+@media (max-height: 780px) { body.zl-9:not(#z#z#z#z) .tr6 .t6-tabs > button { min-height: 58px; } body.zl-9 .tr6 .t6-tabs small { display: none; } }
+/* a short phone: the tab says it, so the card does not say it again */
+@media (max-height: 780px) and (max-width: 639px) { body.zl-9 .tr6 .t6-op.main .t6-pair > :is(.t6-from, .t6-to) { display: none; } body.zl-9:not(#z#z#z#z) .tr6 .t6-op.main .t6-pair .oi { width: 38px; height: 38px; } }
+/* ---- D2123: the same language as Aim and General: the setting's name in the middle of its
+   box, every row a box of its own, and an open row wears its own colour ---- */
+body.zl-9:not(#z#z#z#z) .tr6:not(.v-translation *) .t6-main, body.zl-9:not(#z#z#z#z) .tr6:not(.v-translation *) .t6-rows { display: flex; flex-direction: column; gap: 10px; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+body.zl-9 .tr6:not(.v-translation *) .t6-op { border-radius: 18px; background: #1b1d22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); overflow: hidden; } body.zl-9:not(#z#z#z#z) .tr6:not(.v-translation *) .t6-op + .t6-op::before { display: none; }
+body.zl-9 .tr6:not(.v-translation *) .t6-op.main { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 9%, #1b1d22), #1b1d22 58%); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 42%, transparent), 0 0 20px -8px color-mix(in srgb, var(--c) 60%, transparent); }
+body.zl-9 .tr6:not(.v-translation *) .t6-op.on:not(.main) { background: color-mix(in srgb, var(--c) 5%, #1b1d22); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 34%, transparent); }
+body.zl-9 .tr6:not(.v-translation *) .t6-op.on:not(.main) > .l9-oh { border-radius: 18px; background: color-mix(in srgb, var(--c) 15%, #1b1d22); box-shadow: inset 0 0 0 1.5px var(--c); margin-bottom: 12px; } body.zl-9 .tr6:not(.v-translation *) .t6-op.on > .l9-oh .oc { color: #fff; }
+body.zl-9 .tr6:not(.v-translation *) .t6-op:not(.main) > .l9-oh { min-height: 64px; }
+@media (min-height: 781px), (min-width: 640px) {
+  body.zl-9 .tr6:not(.v-translation *) .t6-op.main > .l9-oh { flex-direction: column; gap: 7px; padding: 14px 14px 10px; } body.zl-9:not(#z#z#z#z) .tr6:not(.v-translation *) .t6-op.main .ot { flex: none; justify-content: center; } body.zl-9:not(#z#z#z#z) .tr6:not(.v-translation *) .t6-op.main .ot b { font-size: 20px; line-height: 25px; text-align: center; }
+  body.zl-9 .tr6:not(.v-translation *) .t6-op.main > .l9-oh > .oi { width: 54px; height: 54px; border-radius: 16px; } body.zl-9 .tr6:not(.v-translation *) .t6-op.main > .l9-oh > .oi svg { width: 32px; height: 32px; }
+  body.zl-9 .tr6:not(.v-translation *) .t6-op.main .t6-pair { gap: 14px; } body.zl-9 .tr6:not(.v-translation *) .t6-op.main .t6-from { width: auto; height: 62px; } body.zl-9:not(#z#z#z#z) .tr6:not(.v-translation *) .t6-op.main .t6-pair .oi { width: 62px; height: 62px; border-radius: 17px; } body.zl-9:not(#z#z#z#z) .tr6:not(.v-translation *) .t6-op.main .t6-pair .oi svg { width: 44px; height: 44px; }
+  body.zl-9 .tr6:not(.v-translation *) .t6-op.main .t6-wasd { grid-template-columns: repeat(3, 28px); gap: 2px; } body.zl-9 .tr6:not(.v-translation *) .t6-op.main .t6-wasd svg { width: 28px; height: 28px; } body.zl-9 .tr6:not(.v-translation *) .t6-op.main .t6-mouse img { height: 62px; } body.zl-9 .tr6:not(.v-translation *) .t6-op.main .t6-to { width: 26px; height: 16px; color: #ecc94b; }
+  body.zl-9:not(#z#z#z#z) .tr6:not(.v-translation *) .zp-rng.big { gap: 8px 10px; --zp-step: 54px; } body.zl-9:not(#z#z#z#z) .tr6:not(.v-translation *) .zp-rng.big > .t6-v { min-height: 58px; font-size: 30px; }
+  body.zl-9 .tr6:not(.v-translation *) .three .t6-pane[data-t6pane="time"] .t6-op.main > .l9-oh { gap: 4px; padding-top: 10px; } body.zl-9 .tr6:not(.v-translation *) .t6-pane[data-t6pane="time"] .t6-op.main .t6-pair, body.zl-9 .tr6:not(.v-translation *) .t6-pane[data-t6pane="time"] .t6-op.main > .l9-oh > .oi { display: none; }
+  body.zl-9:not(#z#z#z#z) .tr6:not(.v-translation *) .t6-pane[data-t6pane="time"] .zp-rng.big > .t6-v { min-height: 50px; font-size: 26px; }
+}
+body.zl-9 .tr6:not(.v-translation *) .t6-pane[data-t6pane="one"] .t6-run { padding: 12px 0 0; } body.zl-9 .tr6:not(.v-translation *) .t6-pane[data-t6pane="one"] .t6-run span { font-size: 14px; padding-bottom: 2px; } body.zl-9 .tr6:not(.v-translation *) .t6-pane[data-t6pane="one"] .t6-runs > b { font-size: 15px; }
+body.zl-9 .tr6:not(.v-translation *) .t6-pane[data-t6pane="one"] .t6-run svg { fill: #ecc94b; }
+
+body.zl-9 .tr6:not(.v-translation *) .t6-main:empty { display: none !important; }
+body.zl-9 .tr6:not(.v-translation *) .t6-pane[data-t6pane="trig"] .t6-main { display: none !important; }
