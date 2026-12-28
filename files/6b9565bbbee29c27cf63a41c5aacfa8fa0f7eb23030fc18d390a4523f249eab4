@@ -1,0 +1,37 @@
+/* layouts/9/v/translation-F1.css: Translation, the design on trial "Fable" (2026-12-27).
+   Every rule needs .tF1, which only layout.js sets when Fable is picked; today's page has none of it. */
+body.zl-9 .tF1 [hidden] { display: none !important; }
+/* Keyboard movement: name and what it is now, Settings, its switch, its "?" */
+body.zl-9:not(#z#z#z#z#z#z) .tF1 .t6-rows > .tF-kbop { grid-template-columns: minmax(0, 1fr) auto auto 40px; align-items: center; align-content: center; min-height: 48px; padding: 2px 4px 2px 8px; }
+body.zl-9:not(#z#z#z#z#z#z) .tF1 .tF-kbop > .t6-q { grid-column: 4; grid-row: 1; }
+body.zl-9:not(#z#z#z#z#z) .tF1 .tF-more { grid-column: 2; grid-row: 1; min-width: 76px; min-height: 44px; margin: 0; padding: 0 10px; border: 0; border-radius: 12px; background: rgba(255,255,255,.08); color: #8fc0ff; font: inherit; font-size: 14px; font-weight: 640; cursor: pointer; }
+body.zl-9:not(#z#z#z#z#z#z) .tF1 .tF-kbop > .tF-swf { grid-column: 3; grid-row: 1; display: grid; place-items: center; min-width: 52px; min-height: 44px; margin: 0 !important; padding: 0 0 0 8px !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+/* on: the switch says so, and the name has two lines beside Settings */
+body.zl-9:not(#z#z#z#z#z#z) .tF1 .tF-kbop:not(.tF-off) > .l9-oh .ot b { white-space: normal; line-height: 17px; } body.zl-9:not(#z#z#z#z#z#z) .tF1 .tF-kbop:not(.tF-off) > .l9-oh .t6-st { display: none; }
+body.zl-9:not(#z#z#z#z#z#z) .tF1 .tF-swf > .flab { display: none; } body.zl-9:not(#z#z#z#z#z#z) .tF1 .tF-swf > .sw { margin: 0; }
+body.zl-9:not(#z#z#z#z#z#z) .tF1 .tF-kbop > .tF-kb { grid-column: 1 / -1; grid-row: 2; display: flex; flex-direction: column; gap: 8px; padding: 6px 4px 4px 0; }
+/* its settings, open: the page is theirs */
+body.zl-9:not(#z#z#z#z#z#z) .tF1 .kbopen .t6-pane[data-t6pane="walk"] > :is(.t6-main, .t6-gh), body.zl-9:not(#z#z#z#z#z#z) .tF1 .kbopen .t6-pane[data-t6pane="walk"] .t6-op:not(.tF-kbop), body.zl-9:not(#z#z#z#z#z#z) .tF1 .kbopen:has(.t6-pane[data-t6pane="walk"]:not([hidden])) .t6-pane[data-t6pane="trig"] { display: none; }
+body.zl-9:not(#z#z#z#z#z#z) .tF1 .t6-rows > .tF-kbop.open { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
+/* its lines share the height of the page, up to a comfortable size */
+body.zl-9:not(#z#z#z#z#z#z) .tF1 .tF-kbop.open > .tF-kb { align-self: stretch; } body.zl-9:not(#z#z#z#z#z#z) .tF1 .open > .tF-kb :is(#km-body, .tF-box:not([hidden]), .tF-rows) { display: flex; flex-direction: column; flex: 1 1 auto; }
+body.zl-9:not(#z#z#z#z#z#z) .tF1 .open > .tF-kb .tF-rows > .fld { flex: 1 1 auto; max-height: 96px; }
+body.zl-9 .tF1 .tF-kb .livedot { display: none; }
+body.zl-9:not(#z#z#z#z#z) .tF1 .tF-kb #km-body { display: flex; flex-direction: column; gap: 4px; }
+/* the shown part: its name is on the key over it, its "?" stands beside that key */
+body.zl-9:not(#z#z#z#z#z) .tF1 .tF-kb .seg2.tF-part { width: calc(100% - 40px); }
+body.zl-9 .tF1 .tF-t { position: relative; height: 0; }
+body.zl-9 .tF1 .tF-part ~ .tF-box > .tF-t > b { display: none; }
+body.zl-9:not(#z#z#z#z#z) .tF1 .tF-t > .qhrow.qhin { position: absolute; right: 4px; top: -39px; margin: 0; }
+body.zl-9 .tF1 .tF-rows { display: flex; flex-direction: column; }
+/* one line a setting: name and number, minus, slider, plus */
+body.zl-9:not(#z#z#z#z#z) .tF1 .tF-rows > .fld { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 0 8px; min-height: 50px; padding: 2px 0 !important; border-top: 1px solid rgba(255,255,255,.08) !important; }
+body.zl-9:not(#z#z#z#z#z) .tF1 .tF-kb .fld.col > .flab { display: block; margin: 0; padding: 0; font-size: 13.5px; line-height: 16px; font-weight: 600; color: #e6e9ef; }
+body.zl-9:not(#z#z#z#z#z) .tF1 .tF-kb .fld.col > .flab > .rv { display: block; float: none; margin: 0; padding: 0; font-size: 13.5px; line-height: 16px; font-weight: 700; color: #8fc0ff; text-align: left; font-variant-numeric: tabular-nums; }
+body.zl-9:not(#z#z#z#z#z) .tF1 .tF-kb .fld.col > .flab > .qhrow.qhin { margin: -4px 0 -4px 6px; }
+body.zl-9:not(#z#z#z#z#z) .tF1 .tF-kb .zp-rng { display: flex; align-items: center; gap: 6px; margin: 0; --zp-step: 44px; }
+body.zl-9:not(#z#z#z#z#z) .tF1 .tF-kb .zp-rng > input { flex: 1 1 0; min-width: 0; margin: 0; }
+/* two choices: 44 px, blue on the picked one */
+body.zl-9:not(#z#z#z#z#z) .tF1 .tF-kb .seg2 { display: flex; gap: 6px; width: 100%; max-width: none; margin: 0 !important; padding: 0; background: none; border: 0; box-shadow: none; flex-wrap: nowrap; }
+body.zl-9:not(#z#z#z#z#z) .tF1 .tF-kb .seg2 > button { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 2px 4px; border-radius: 12px; border: 0; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); color: #c9ced7; font-size: 13.5px; line-height: 16px; font-weight: 600; white-space: normal; }
+body.zl-9:not(#z#z#z#z#z) .tF1 .tF-kb .seg2 > button.on { background: #24344f; color: #fff; box-shadow: inset 0 0 0 1.5px #6f9bff; }
