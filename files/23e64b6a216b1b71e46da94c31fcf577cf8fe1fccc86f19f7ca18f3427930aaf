@@ -1,0 +1,182 @@
+/* New config (D2400): sections/24-wizard.js in layout 9's look. Step tabs, one
+   question, big answers that take the room there is, what is chosen so far, and
+   the keys at the bottom edge. Only the game list scrolls. The same on every
+   screen; a short one only gets tighter. Every rule starts at body.zl-9. */
+body.zl-9:not(#z#z#z#z) #dbody:has(> .nc) { display: flex; flex-direction: column; padding: 8px 16px calc(var(--dvb-h) + env(safe-area-inset-bottom, 0px) + 8px); }
+body.zl-9 .nc { --nc-gap: 10px; flex: 1 0 auto; min-width: 0; width: 100%; display: flex; flex-direction: column; gap: var(--nc-gap); color: var(--text); }
+body.zl-9 .nc *, body.zl-9 .nc *::before, body.zl-9 .nc *::after { box-sizing: border-box; }
+
+/* the step tabs */
+body.zl-9 .nc .wzrail { flex: none; display: flex; align-items: stretch; gap: 3px; margin: 0; padding: 4px; border-radius: 15px; background: #1b1d22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+body.zl-9 .nc .wztab { flex: 1 1 0; min-width: 0; min-height: 46px; margin: 0; padding: 3px 2px; border: 0; border-radius: 12px; background: none; font-family: inherit; color: #a9b1bd;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+body.zl-9 .nc .wztab b { font-size: 13.5px; line-height: 17px; font-weight: 650; white-space: nowrap; }
+body.zl-9 .nc .wztab.now { color: #fff; background: #26436a; box-shadow: inset 0 0 0 1.5px #58a6ff; }
+body.zl-9 .nc .wztab.done { color: #cfe3ff; cursor: pointer; }
+body.zl-9 .nc .wztab.done:active { background: #2a3a50; }
+body.zl-9 .nc .wztab:focus-visible { outline: 2.5px solid #fff; outline-offset: -2px; }
+body.zl-9:not(#z#z#z#z) .nc .wzpip { width: 22px; height: 20px; border: 0; border-radius: 10px; background: none; color: inherit; font-size: 15px; line-height: 20px; font-weight: 750; }
+body.zl-9:not(#z#z#z#z) .nc .wzpip.done { color: #58a6ff; }
+
+/* the question */
+body.zl-9:not(#z#z#z#z) .nc .wz-ask { flex: none; min-height: 34px; margin: 0; }
+body.zl-9:not(#z#z#z#z) .nc .wz-ask > .zp-h { font-size: 21px; line-height: 26px; font-weight: 740; letter-spacing: -.02em; text-wrap: balance; }
+body.zl-9:not(#z#z#z#z) .nc .zp-head > .qhfold { margin: 6px 0 2px; }
+
+/* the answers: they share the room that is left */
+body.zl-9:not(#z#z#z#z) .nc .wzrows { flex: 1 1 auto; margin: 0; max-height: 400px; grid-auto-rows: minmax(min-content, 1fr); gap: 9px; }
+body.zl-9:not(#z#z#z#z) .nc .wzrows:has(> :nth-child(3)) { max-height: 480px; } body.zl-9:not(#z#z#z#z) .nc .wzrows:has(> :nth-child(4)) { max-height: none; }
+body.zl-9:not(#z#z#z#z) .nc .tile.fam { grid-template-columns: 58px minmax(0, 1fr) 20px; column-gap: 14px; align-content: center; min-height: 76px; margin: 0; padding: 9px 14px 9px 12px; border: 1px solid rgba(255,255,255,.1); border-radius: 18px; }
+body.zl-9:not(#z#z#z#z) .nc .tile.fam.on { box-shadow: inset 0 0 0 1px #58a6ff; border-color: #58a6ff !important; }
+body.zl-9:not(#z#z#z#z) .nc .tile.fam.on::after { content: none; }
+body.zl-9:not(#z#z#z#z) .nc .tile.fam > .tart { width: 58px; height: 58px; align-self: center; display: grid; place-items: center; border-radius: 15px; background: #1b1d22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+body.zl-9:not(#z#z#z#z) .nc .tile.fam > div:nth-of-type(2) { font-size: 17.5px; line-height: 22px; align-self: end; font-weight: 700 !important; letter-spacing: -.012em; }
+body.zl-9:not(#z#z#z#z) .nc .tile.fam > :is(.wzsub, .wzsay) { align-self: start; font-size: 13.5px; line-height: 18px; margin-top: 1px !important; text-wrap: pretty; }
+body.zl-9:not(#z#z#z#z) .nc .tile.fam > .wzsub { color: #d5dbe3; font-weight: 600; }
+body.zl-9 .nc .wzfps { font-size: 23px; font-weight: 780; letter-spacing: -.03em; color: #cfe3ff; }
+
+/* the top of every step: the game's picture as General draws it (.l9-gh), the
+   EXO at its right with a little more light each step, the question over it */
+body.zl-9:not(#z#z#z#z) .nc .nc-band { flex: none; min-height: 126px; max-height: none; display: flex; align-items: flex-end; border-radius: 20px; }
+body.zl-9 .nc .nc-band::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--x) 45%, rgba(255,255,255,.1)); }
+body.zl-9 .nc .l9-gh .gb { opacity: .62; } body.zl-9:not(#z#z#z#z) .nc .l9-gh .gb .art img { transform: none; object-position: 50% 30%; } body.zl-9 .nc .nc-band .gb::after { background: linear-gradient(90deg, rgba(8,10,16,.8) 15%, rgba(8,10,16,.45) 60%, rgba(8,10,16,.05)), linear-gradient(transparent 45%, rgba(7,9,15,.7)); } body.zl-9 .nc .nc-band .gb { opacity: .82; } body.zl-9:not(#z#z#z#z) .nc .nc-band .gb .art img { transform: scale(1.4); transform-origin: 0 30%; }
+body.zl-9 .nc .nc-band .gd { left: auto; right: -26px; top: 0; bottom: 0; width: 150px; } body.zl-9 .nc .nc-band .gd > * { height: 172px; }
+body.zl-9 .nc .nc-bt { position: relative; z-index: 1; flex: 1; align-self: stretch; min-width: 0; padding: 12px 14px 11px; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; text-shadow: 0 1px 6px #000; }
+body.zl-9:not(#z#z#z#z) .nc .nc-bt > .wz-ask { min-height: 0; } body.zl-9:not(#z#z#z#z) .nc .nc-bt > .wz-ask > .zp-h { max-width: calc(100% - 92px); }
+body.zl-9:not(#z#z#z#z) .nc .nc-bt > .wz-ask > .qhrow { position: absolute; right: 4px; top: 3px; z-index: 2; } body.zl-9:not(#z#z#z#z) .nc .nc-bt > .wz-ask > .qhfold { text-shadow: none; }
+body.zl-9 .nc .nc-say { margin: 0; font-size: 14.5px; line-height: 19px; font-weight: 600; color: #9cc6ff; text-wrap: pretty; } body.zl-9 .nc .nc-bt > .nc-say { padding-right: 84px; }
+
+/* what is chosen */
+body.zl-9 .nc .wz-sofar { flex: none; margin: 0; padding: 0 84px 0 0; background: none; }
+body.zl-9 .nc .nc-bt > .wz-sofar { order: -1; }
+/* the picture says which game; its name is read out once there is more to show */
+body.zl-9:not(#z#z#z#z) .nc .nc-bt > .wz-sofar:has(.wz-more) > .stat { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+body.zl-9 .nc .wz-sofar.whole { padding: 9px 13px; border-radius: 16px; background: #1b1d22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+body.zl-9:not(#z#z#z#z) .nc .wz-sofar .stat { min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0 !important; background: none !important; box-shadow: none !important; display: block; }
+body.zl-9:not(#z#z#z#z) .nc .wz-sofar .stat > span { font-size: 13px; line-height: 17px; color: #a9b1bd; }
+body.zl-9:not(#z#z#z#z) .nc .wz-sofar .stat > b { margin: 0; font-size: 14px; line-height: 19px; font-weight: 700; text-align: left; color: #eef1f4; }
+body.zl-9:not(#z#z#z#z) .nc .wz-sofar .gly-deco { display: inline-block; vertical-align: -3px; line-height: 0; }
+body.zl-9 .nc .wz-brk { flex: 0 0 100%; height: 0; }
+body.zl-9 .nc .wz-more { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; }
+/* the names of these answers are read out: "120 FPS" says what it is */
+body.zl-9:not(#z#z#z#z) .nc .wz-sofar .stat:not(.wide, .say) > span:not(.gly-deco) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+body.zl-9:not(#z#z#z#z) .nc .wz-more .stat > b { font-size: 13.5px; font-weight: 600; color: #d5dbe3; }
+body.zl-9:not(#z#z#z#z) .nc .wz-more .stat.say > b { display: inline; margin-left: 5px; }
+body.zl-9:not(#z#z#z#z) .nc .wz-sofar .wz-chg { margin: -14px 0 -14px 2px; min-height: 44px; min-width: 44px; padding: 0 8px; color: #58a6ff; }
+/* the last step's also says how it aims and which scripts it brings, in full width */
+body.zl-9 .nc .whole .wz-line2 { grid-column: 1 / -1; margin-top: 4px; }
+body.zl-9:not(#z#z#z#z) .nc .whole .stat.wide { line-height: 17px; }
+body.zl-9:not(#z#z#z#z) .nc .whole .stat.wide > b { display: inline; margin-left: 7px; font-size: 13px; line-height: 17px; font-weight: 550; color: #d5dbe3; }
+
+/* the keys at the bottom edge */
+body.zl-9:not(#z#z#z#z) .nc .wz-foot { flex: none; margin: auto 0 0; padding: 0; gap: 10px; }
+body.zl-9:not(#z#z#z#z) .nc .wz-foot.stay { bottom: 0; margin: auto 0 0; background: linear-gradient(transparent, var(--zk-ground) 12px); box-shadow: none; }
+body.zl-9:not(#z#z#z#z) .nc .wz-foot > .btn { flex: 1 1 0; min-height: 50px; margin: 0; border-radius: 15px; font-size: 16px; font-weight: 700; }
+body.zl-9:not(#z#z#z#z) .nc .wz-foot > .btn:not(.primary) { color: #eef1f4 !important; background: #2a2d33 !important; border: 1px solid #454b55 !important; }
+body.zl-9:not(#z#z#z#z) .nc .wz-foot > .btn.ghost:not(:only-child) { flex: 0 0 84px; min-width: 0; padding: 0 8px; }
+body.zl-9:not(#z#z#z#z) .nc #wz-dpiskip { flex: 0 1 128px; padding: 2px 8px; font-size: 14.5px; line-height: 18px; white-space: normal; }
+
+/* the one key that goes on: dark, its edge and glow in blue, white words, as
+   in the pop-ups (sheets.css) */
+body.zl-9:not(#z#z#z#z) .nc .wz-foot > .btn.primary { color: #fff !important; background: linear-gradient(90deg, #0c1526, #1b3155 55%, #2a4a80) !important; border: 0 !important; box-shadow: inset 0 0 0 1.5px #6f9bff, 0 0 18px -6px #6f9bff !important; }
+body.zl-9:not(#z#z#z#z) .nc .wz-foot > .btn.primary:active { background: #1b3155 !important; }
+body.zl-9:not(#z#z#z#z) .nc .wz-foot > .btn.primary.wait { color: #a9b1bd !important; background: #1b1d22 !important; box-shadow: inset 0 0 0 1px #454b55 !important; }
+
+/* tap this next: a slow breath of light, one at a time. The same name as on
+   the page after this one (ready.css); without movement a steady bright edge */
+body.zl-9:not(#z#z#z#z) .nc .l9-nudge { box-shadow: inset 0 0 0 2px #9cc6ff, 0 0 16px 0 rgba(111,155,255,.6); animation: nc-nudge 1.9s ease-in-out infinite; }
+@keyframes nc-nudge { 0%, 100% { box-shadow: inset 0 0 0 1.5px #6f9bff, 0 0 6px -2px rgba(111,155,255,.35); } 50% { box-shadow: inset 0 0 0 2px #b4d2ff, 0 0 22px 3px rgba(111,155,255,.75); } }
+body.zl-9.a11y-motion:not(#z#z#z#z) .nc .l9-nudge { animation: none; }
+@media (prefers-reduced-motion: reduce) { body.zl-9:not(#z#z#z#z) .nc .l9-nudge { animation: none; } }
+body.zl-9:not(#z#z#z#z) .nc .dp-presets { margin: 0 -6px; padding: 6px; border-radius: 18px; }
+/* a key keeps its own edge, so its glow is a layer of its own */
+body.zl-9:not(#z#z#z#z) .nc .btn.l9-nudge { position: relative; overflow: visible; animation: none; }
+body.zl-9:not(#z#z#z#z) .nc .btn.l9-nudge::before { content: "" !important; display: block !important; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 1; background: none; box-shadow: inset 0 0 0 2px #b4d2ff, 0 0 22px 3px rgba(111,155,255,.75) !important; animation: nc-key 1.9s ease-in-out infinite !important; }
+/* while the name is typed, only the field asks for something */
+body.zl-9:not(#z#z#z#z) .nc:has(.l9-ged) .btn.l9-nudge::before { display: none !important; }
+@keyframes nc-key { 0%, 100% { opacity: .12; } 50% { opacity: 1; } }
+body.zl-9.a11y-motion:not(#z#z#z#z) .nc .btn.l9-nudge::before { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { body.zl-9:not(#z#z#z#z) .nc .btn.l9-nudge::before { animation: none !important; } }
+
+/* 1: the games. Bigger picture, words close under it, less to scroll */
+body.zl-9:not(#z#z#z#z) .nc .wz-glist { grid-template-columns: 1fr 1fr !important; } body.zl-9:not(#z#z#z#z) .nc .wz-gsec .tile > .gpic { aspect-ratio: 460 / 215 !important; height: auto !important; }
+body.zl-9:not(#z#z#z#z) .nc .cfgfind { flex: none; margin: 0; }
+body.zl-9:not(#z#z#z#z) .nc .wz-gsh { margin: 0 2px 8px; padding: 0; font-size: 15px; }
+body.zl-9:not(#z#z#z#z) .nc .wz-gsec + .wz-gsec { margin-top: 16px; }
+body.zl-9:not(#z#z#z#z) .nc .wz-glist > .tile { position: relative; min-width: 0; margin: 0; border-radius: 16px; }
+body.zl-9:not(#z#z#z#z) .nc .wz-gsec .tile { padding: 0 0 9px; text-align: left; overflow: hidden; }
+body.zl-9:not(#z#z#z#z) .nc .wz-gsec .tile > .gpic { width: 100%; margin: 0 0 7px; border-radius: 0; }
+body.zl-9:not(#z#z#z#z) .nc .wz-gsec .tile > div { padding: 0 11px; }
+body.zl-9:not(#z#z#z#z) .nc .wz-gsec .tile:not(:has(.gpic)) { padding-top: 10px; }
+body.zl-9 .nc .gname { font-size: 15px; line-height: 19px; }
+body.zl-9 .nc .gsub { line-height: 17px; }
+body.zl-9:not(#z#z#z#z) .nc .gtag { font-size: 13px !important; }
+body.zl-9:not(#z#z#z#z) .nc .tile:has(.gpic) .gtag { position: absolute; left: 7px; top: 7px; margin: 0 !important; color: #eef1f4 !important; background: rgba(13,15,18,.86); }
+body.zl-9:not(#z#z#z#z) .nc .wz-gdoor .tile > div + div { font-size: 13.5px !important; line-height: 18px; }
+
+/* 3, a mouse: its DPI */
+body.zl-9:not(#z#z#z#z) .nc #wz-dpicard { flex: none; margin: 0; border-radius: 18px; overflow: hidden; }
+body.zl-9:not(#z#z#z#z) .nc #wz-dpicard > .fld { padding: 8px 14px; }
+body.zl-9:not(#z#z#z#z) .nc #wz-dpicard { flex: 1 1 auto; max-height: 440px; display: flex; flex-direction: column; } body.zl-9:not(#z#z#z#z) .nc #wz-dpicard > .fld:first-child { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-evenly; } body.zl-9:not(#z#z#z#z) .nc #wz-dpicard > .fld > * { max-width: none; } body.zl-9:not(#z#z#z#z) .nc #wz-dpicard > .fld:first-child > * { width: 100%; align-self: stretch; }
+body.zl-9 .nc .wz-dpihead { display: flex; align-items: center; gap: 12px; }
+body.zl-9:not(#z#z#z#z) .nc .wz-dpihead .wz-dpipic { margin: 0; }
+body.zl-9:not(#z#z#z#z) .nc .wz-dpihead .flab em { font-size: 13.5px; } body.zl-9:not(#z#z#z#z) .nc .wz-dpihead .wz-dpipic img { width: 34px; height: 34px; }
+body.zl-9 .nc .wz-dpipick { margin-top: 6px; }
+body.zl-9 .nc .wz-dpipick .gsl { --gsh: 44px; --gsk: 68px; margin-top: 7px; }
+body.zl-9 .nc .wz-dpipick .gsl-l { display: none; }
+body.zl-9 .nc .wz-dpipick .gsl-b { width: 48px; font-size: 24px; }
+body.zl-9 .nc .wz-dpipick .gsl-k { font-size: 16.5px; }
+body.zl-9:not(#z#z#z#z) .nc .dp-rec, body.zl-9:not(#z#z#z#z) .nc .dp-hint { font-size: 13px; line-height: 16px; }
+body.zl-9:not(#z#z#z#z) .nc .dp-presets button { min-height: 52px; font-size: 16px; }
+body.zl-9:not(#z#z#z#z) .nc #wz-dpiidk { display: flex; flex-flow: row wrap; align-items: center; gap: 0 8px; }
+body.zl-9:not(#z#z#z#z) .nc #wz-dpiidk > .qhrow { margin: 0; }
+body.zl-9:not(#z#z#z#z) .nc #wz-dpiidk > .qhfold { order: 9; flex: 1 0 100%; margin: 8px 0 0; }
+body.zl-9:not(#z#z#z#z) .nc #wz-dpimeasure { width: auto; min-height: 46px; margin: 0 0 0 auto; padding: 0 14px; font-size: 15px; }
+body.zl-9 .nc #wz-dpibad:empty { display: none; }
+/* the amber line says the same as the hint, so it takes its place */
+body.zl-9 .nc .dp-pick:has(.dp-low .note) .dp-hint { display: none; } body.zl-9:not(#z#z#z#z) .nc .dp-low .note { margin: 8px 0 0; padding: 6px 12px; font-size: 13.5px; line-height: 18px; }
+
+/* 4: General's picture and box, the light's colour under it */
+body.zl-9 .nc .l9-gtop { flex: 100 1 auto; position: relative; min-height: 0; max-height: 520px; box-shadow: 0 0 22px -5px color-mix(in srgb, var(--x) 65%, transparent); background: color-mix(in srgb, var(--x) 7%, #1b1d22); }
+body.zl-9 .nc .l9-gtop::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--x) 66%, transparent); }
+body.zl-9 .nc .l9-gtop > .l9-gh { flex: 1 1 126px; min-height: 126px; max-height: none; }
+body.zl-9 .nc .l9-gtop .gt .gs { min-height: 32px; padding-top: 1px; } body.zl-9 .nc .l9-gtop .gd { top: 26px; bottom: 44px; } body.zl-9 .nc .l9-gtop .gd > * { height: 190%; } body.zl-9 .nc .l9-gh .gt .gn b { line-height: 1.24; } body.zl-9 .nc .l9-gh .gt .gn.two b { white-space: normal; text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; } body.zl-9 .nc .l9-gtop .gt:has(.l9-ged) .gs { min-height: 0; }
+body.zl-9:not(#z#z#z#z) .nc .l9-gtop > .wz-ask { position: absolute; z-index: 4; left: 14px; right: 4px; top: 2px; justify-content: space-between; min-height: 44px; text-shadow: 0 1px 6px #000, 0 0 3px #000; } body.zl-9:not(#z#z#z#z) .nc .l9-gtop > .wz-ask > .zp-h { font-size: 17px; line-height: 22px; }
+body.zl-9:not(#z#z#z#z) .nc .l9-gtop > .wz-ask > .qhfold { margin: 0 10px 0 0; text-shadow: none; }
+body.zl-9 .nc .l9-gtop > .nc-say { position: absolute; z-index: 3; left: 96px; right: 44px; top: 13px; text-shadow: 0 1px 6px #000, 0 0 3px #000; }
+body.zl-9 .nc .l9-gtop > .wz-ask:has(> .qhfold:not([hidden])) + .nc-say { visibility: hidden; }
+body.zl-9 .nc .wz-light { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; min-height: 58px; padding: 4px 14px; }
+body.zl-9 .nc .wz-cap { font-size: 15px; line-height: 19px; color: #c3cad6; }
+body.zl-9:not(#z#z#z#z) .nc .wz-light .ovcol { margin: 0; padding: 0; }
+body.zl-9:not(#z#z#z#z) .nc .wz-light .ovcol-name { min-width: 0; margin: 0; font-size: 15px; line-height: 19px; text-align: right; color: #eef1f4; }
+/* whose keys and buttons */
+body.zl-9:not(#z#z#z#z) .nc .wz-layhead { flex: none; min-height: 28px; margin: 2px 0 -4px; }
+body.zl-9:not(#z#z#z#z) .nc .zp-rows { flex: 1 1 auto; max-height: 216px; margin: 0; display: flex; flex-direction: column; } body.zl-9:not(#z#z#z#z) .nc:is([data-pick], :has(.wz-lay:nth-child(4))) .zp-rows { max-height: none; }
+body.zl-9:not(#z#z#z#z) .nc .wz-lay { flex: 1 1 auto; min-height: 47px; padding: 4px 14px; }
+body.zl-9 .nc .wz-lay b { font-size: 15.5px; line-height: 19px; } body.zl-9 .nc .wz-lay em { font-size: 13px; line-height: 17px; }
+body.zl-9:not(#z#z#z#z) .nc .wz-laylist { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 2px 12px 12px; }
+body.zl-9:not(#z#z#z#z) .nc .wz-laylist > .btn { min-width: 0; min-height: 46px; padding: 4px 8px; font-size: 14px; line-height: 17px; white-space: normal; overflow-wrap: anywhere; }
+/* while a config is picked from the list, the summary and the light make room for it */
+body.zl-9 .nc[data-pick] :is(.wz-sofar, .wz-light) { display: none; } body.zl-9 .nc[data-pick] .l9-gtop > .l9-gh { min-height: 104px; }
+
+/* a short phone, or one row more to choose from: the same page, tighter */
+body.zl-9 .nc:has(.wz-lay:nth-child(4)) { --nc-gap: 7px; } body.zl-9:not(#z#z#z#z) .nc:has(.wz-lay:nth-child(4)) .wz-lay { min-height: 44px; padding: 3px 14px; }
+@media (max-height: 790px) { body.zl-9 .nc { --nc-gap: 7px; } body.zl-9:not(#z#z#z#z) .nc .wz-lay { min-height: 44px; padding: 3px 14px; }
+  body.zl-9:not(#z#z#z#z) .nc .tile.fam { padding-top: 5px; padding-bottom: 5px; } body.zl-9 .nc .wz-light { min-height: 52px; padding-top: 1px; padding-bottom: 1px; } body.zl-9:not(#z#z#z#z) .nc .nc-band { min-height: 84px; } body.zl-9 .nc .nc-bt { padding: 8px 14px; gap: 1px; } body.zl-9 .nc .l9-gtop > .l9-gh { flex-basis: 100px; min-height: 100px; } body.zl-9:not(#z#z#z#z) .nc #wz-dpicard > .fld { padding: 9px 14px; }
+  body.zl-9 .nc :is(.wz-dpipick, .wz-dpipick .gsl) { margin-top: 8px; } body.zl-9:not(#z#z#z#z) .nc .dp-presets button { min-height: 48px; } body.zl-9:not(#z#z#z#z) .nc .dp-presets { margin-bottom: 8px; }
+  body.zl-9 .nc .wz-sofar.whole { padding: 7px 13px; } }
+@media (max-height: 790px) and (max-width: 479px) { body.zl-9 .nc { --nc-gap: 6px; } body.zl-9:not(#z#z#z#z) #dbody:has(> .nc) { padding-top: 5px; padding-bottom: calc(var(--dvb-h) + env(safe-area-inset-bottom, 0px) + 6px); }
+  body.zl-9:not(#z#z#z#z) .nc .nc-bt > .wz-ask > .zp-h { max-width: calc(100% - 40px); font-size: 19px; line-height: 24px; } body.zl-9 .nc .nc-band .gd { right: -44px; } body.zl-9 .nc .nc-band .gd > * { height: 150px; }
+  body.zl-9:not(#z#z#z#z) .nc .wzrows { grid-auto-rows: auto; align-content: stretch; } body.zl-9:not(#z#z#z#z) .nc .tile.fam { min-height: 68px; }
+  body.zl-9 .nc:has(.dp-low .note) .wz-dpihead { display: none; } body.zl-9:not(#z#z#z#z) .nc #wz-dpicard > .fld { padding: 7px 14px; } body.zl-9:not(#z#z#z#z) .nc .dp-presets button { min-height: 44px; }
+  body.zl-9:not(#z#z#z#z) .nc .l9-gtop > .wz-ask > .zp-h { font-size: 15px; } body.zl-9 .nc .l9-gtop > .nc-say { left: 84px; right: 40px; font-size: 13.5px; letter-spacing: -.01em; }
+  body.zl-9 .nc .l9-gtop .gd { top: 14px; bottom: 34px; } body.zl-9 .nc .l9-gtop .gd > * { height: 240%; }
+  body.zl-9:not(#z#z#z#z) .nc .wz-layhead { min-height: 26px; } }
+/* a narrow one: the same lines, a little smaller, so none of them breaks */
+@media (max-width: 379px) { body.zl-9 .nc .wz-more { column-gap: 8px; }
+  body.zl-9:not(#z#z#z#z) .nc .wz-more .stat > b { font-size: 13px; letter-spacing: -.01em; } body.zl-9:not(#z#z#z#z) .nc .wz-more .gly-deco { margin-right: 4px !important; }
+  body.zl-9 .nc .wz-dpihead { gap: 8px; } body.zl-9 .nc .wz-dpihead .wz-dpipic img { width: 32px; height: 32px; } body.zl-9:not(#z#z#z#z) .nc .wz-dpihead .flab em { font-size: 13px; letter-spacing: -.02em; } }
+/* ready.css has a glow of the same name: here only this file's */
+body.zl-9:not(#z#z#z#z) .nc .l9-nudge::after { content: none !important; animation: none !important; }
+/* the EXO stands under the line above it, not behind its words */
+body.zl-9 .nc .l9-gtop .gd { top: 38px; bottom: 44px; } body.zl-9 .nc .l9-gtop .gd > * { height: 172%; }
