@@ -2979,6 +2979,9 @@
      config's and a script's Copy make, and the forgiving reader behind every
      Paste. Pure, sets one global; compresses with zs-deflate.js above. -->
 <script src="zs-share-code.js"></script>
+<!-- code-convert.js (window.ZSCODECONV, D2340): the scripts inside another
+     adapter's config code, for the same Paste sheet. Pure, one global. -->
+<script src="code-convert.js"></script>
 <script src="zs-profile-encode.js"></script>
 <script src="zs-profile-copy.js"></script>
 <!-- core-room.js (window.ZSROOM, D133): what a config takes on the Core and
@@ -4442,7 +4445,7 @@
       G.paint(gate, {
         pic: G.exo(), title: 'Connect your EXO',
         body: '<ol class="zs-gate-steps">' +
-          '<li><b>Plug your EXO into this computer</b> Use the port marked AUX/POWER on your EXO.</li>' +
+          '<li><b>Plug your EXO into this computer</b> Use the port marked AUX on your EXO.</li>' +
           '<li><b>Press Connect</b> Choose your EXO in the list. You do this only once.</li></ol>',
         acts: G.btn('usbgo', 'Connect', 'primary') + wayOut()
       });
@@ -4474,7 +4477,7 @@
           (x.reason === 'cancelled' ? G.btn('usball', 'Show every USB device') : '') +
           G.more('Still not working?', [
             'Is the logo on your EXO lit? If not, use another USB port on this computer.',
-            'The cable goes into the port marked AUX/POWER on your EXO.',
+            'The cable goes into the port marked AUX on your EXO.',
             'Some USB cables only charge. Try another cable.'
           ].concat(x.detail ? ['Tell ZeroStick support what the computer reported: ' + G.esc(x.detail)] : [])) + wayOut()
       });
