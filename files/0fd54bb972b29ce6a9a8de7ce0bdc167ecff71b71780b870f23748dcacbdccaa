@@ -1,0 +1,110 @@
+/* The Setup checklist (sections/24b-ready.js), the page a new config ends on.
+   General's picture on top, how many steps are done, one big card a step, and
+   one key at the bottom edge. ONE thing glows: the next step, then the key.
+   Every rule starts at body.zl-9. */
+
+/* .l9-nudge: "this is the one to tap". An edge and a soft glow that breathes,
+   1.8 s a breath (never a blink), in the room's colour: set --nudge, or it is
+   the pop-up's own (--sc), or blue. With motion off it is a steady bright edge.
+   Put it on a key or a card, on one thing at a time. */
+body.zl-9 .l9-nudge { position: relative; }
+body.zl-9:not(#z#z#z#z) .l9-nudge::after,
+body.zl-9:not(#z#z#z#z) .rd-guide .gsx-do > .btn.primary:not([aria-disabled="true"])::after,
+body.zl-9:not(#z#z#z#z) .rd-guide .gs-sure[aria-checked="false"]::after,
+body.zl-9:not(#z#z#z#z):has(#detail.open > #dbody[data-room="ready"]) #sheetwrap .btn.primary:not([aria-disabled="true"]):not([disabled])::after,
+body.zl-9:not(#z#z#z#z):has(#detail.open > #dbody[data-room="ready"]) #sheetwrap .gs-sure[aria-checked="false"]::after,
+body.zl-9:not(#z#z#z#z):has(#detail.open > #dbody[data-room="ready"]) #sheetwrap #dp-auto:not([disabled])::after,
+body.zl-9:not(#z#z#z#z):has(#detail.open > #dbody[data-room="ready"]) #sheetwrap #dp-manual:first-child::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; background: none !important; opacity: .3;
+  box-shadow: 0 0 0 2px var(--nudge, var(--sc, #58a6ff)), 0 0 20px 3px color-mix(in srgb, var(--nudge, var(--sc, #58a6ff)) 62%, transparent) !important; animation: l9nudge 1.8s ease-in-out infinite; }
+@keyframes l9nudge { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+body.zl-9:not(#z#z#z#z):has(#detail.open > #dbody[data-room="ready"]) #sheetwrap .btn.primary[aria-disabled="true"], body.zl-9 .rd-guide .btn.primary[aria-disabled="true"] { opacity: .5; }      /* not yet: the tick box above it first */
+/* a pop-up is up: its key is the one, the page behind it rests */
+body.zl-9:not(#z#z#z#z):has(#sheetwrap.open) .rd .l9-nudge::after { content: none; animation: none; }
+body.zl-9:has(#detail.open > #dbody[data-room="ready"]) #sheetwrap :is(.gs-sure, #dp-auto, #dp-manual), body.zl-9 .rd-guide .gs-sure { position: relative; }
+@media (prefers-reduced-motion: reduce) { body.zl-9:not(#z#z#z#z) :is(.l9-nudge, .rd-guide .btn, .rd-guide .gs-sure, #sheetwrap .btn, #sheetwrap .gs-sure, #dp-auto, #dp-manual)::after { animation: none !important; opacity: 1; } }
+body.zl-9.a11y-motion:not(#z#z#z#z) :is(.l9-nudge, .rd-guide .btn, .rd-guide .gs-sure, #sheetwrap .btn, #sheetwrap .gs-sure, #dp-auto, #dp-manual)::after { animation: none !important; opacity: 1; }
+
+/* the page: one screen, the cards share the room there is */
+body.zl-9:not(#z#z#z#z) #dbody:has(> .rd) { display: flex; flex-direction: column; padding: 8px 16px calc(var(--dvb-h) + env(safe-area-inset-bottom, 0px) + 6px); }
+body.zl-9 .rd { --ok: #3ccf85; flex: 1 0 auto; min-width: 0; width: 100%; display: flex; flex-direction: column; gap: 12px; color: #eef1f4; }
+body.zl-9 .rd *, body.zl-9 .rd *::before, body.zl-9 .rd *::after { box-sizing: border-box; }
+body.zl-9 .rd .l9-gh { flex: 1 1 150px; min-height: 124px; max-height: 210px; border-radius: 22px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--x) 45%, transparent); }
+body.zl-9 .rd .l9-gh .gd { top: 2px; bottom: 44px; }
+body.zl-9 .rd .l9-gh .gt { left: 14px; right: 14px; bottom: 10px; display: block; }
+body.zl-9 .rd .l9-gh .gt span { font-size: 14px; line-height: 18px; color: #d5dbe3; }
+
+/* how far he is */
+body.zl-9 .rd-prog { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; min-height: 34px; padding: 0 4px; }
+body.zl-9 .rd-prog > b { font-size: 18px; line-height: 23px; font-weight: 720; letter-spacing: -.01em; }
+body.zl-9 .rd-bar { flex: 1 1 0; min-width: 0; display: flex; gap: 5px; }
+body.zl-9 .rd-bar > i { flex: 1 1 0; max-width: 90px; height: 7px; border-radius: 4px; background: #363b43; } body.zl-9 .rd-bar > i.on { background: var(--ok); }
+body.zl-9:not(#z#z#z#z) .rd-prog > .qhrow { flex: none; margin: 0 6px 0 auto; padding: 0; min-height: 0; }
+body.zl-9:not(#z#z#z#z) .rd-prog > .qhfold { order: 9; flex: 1 0 100%; margin: 8px 0 0; }
+
+/* the steps */
+body.zl-9 .rd-steps { flex: 3 0 auto; display: flex; flex-direction: column; gap: 12px; }
+body.zl-9 .rd-step { flex: 1 1 auto; min-height: 84px; max-height: 132px; width: 100%; margin: 0; padding: 12px 14px; border: 0; border-radius: 20px; display: flex; align-items: center; gap: 14px; text-align: left; font: inherit; color: #eef1f4; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  background: #26282d; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); }
+body.zl-9 .rd-step:active { background: #2e3138; }
+body.zl-9 .rd-step:focus-visible { outline: 2.5px solid #fff; outline-offset: 2px; }
+body.zl-9 .rd-step.next:focus { outline: none; } body.zl-9 .rd-step.next:focus-visible { outline: 2.5px solid #fff; outline-offset: 4px; }
+body.zl-9 .rd-n { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 19px; font-weight: 750; font-variant-numeric: tabular-nums; color: #a9b1bd; background: #1b1d22; box-shadow: inset 0 0 0 1.5px #4a505a; }
+body.zl-9 .rd-n svg { width: 26px; height: 26px; display: block; }
+body.zl-9 .rd-tx { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+body.zl-9 .rd-tx b { font-size: 17.5px; line-height: 22px; font-weight: 700; letter-spacing: -.012em; text-wrap: balance; }
+body.zl-9 .rd-tx em { font-style: normal; font-size: 14px; line-height: 18px; color: #a9b1bd; text-wrap: pretty; }
+/* the one to do now */
+body.zl-9 .rd-step.next { background: linear-gradient(100deg, #17233a, #1f3558); box-shadow: inset 0 0 0 1.5px #58a6ff; }
+body.zl-9 .rd-step.next .rd-n { color: #fff; background: #2566b8; box-shadow: 0 0 0 1.5px #8cc1ff; }
+body.zl-9 .rd-step.next em { color: #cfe0f5; }
+body.zl-9 .rd-tap { flex: none; padding: 7px 12px; border-radius: 999px; font-size: 14px; line-height: 18px; font-weight: 720; white-space: nowrap; color: #fff; background: #2566b8; box-shadow: inset 0 0 0 1px #8cc1ff; }
+/* done: settled, green */
+body.zl-9 .rd-step.done { background: #1d2422; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 34%, transparent); }
+body.zl-9 .rd-step.done .rd-n { color: var(--ok); background: color-mix(in srgb, var(--ok) 16%, #17191c); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ok) 70%, transparent); }
+body.zl-9 .rd-step.done b { color: #d5dbe3; } body.zl-9 .rd-step.done em { color: #8fcbab; }
+
+/* nothing to do at all */
+body.zl-9 .rd.none .l9-gh { flex: 3 1 220px; max-height: 330px; }
+body.zl-9 .rd-free { flex: 2 0 auto; max-height: 260px; padding: 20px; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; background: #1d2422; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 34%, transparent); }
+body.zl-9 .rd-free > i { width: 64px; height: 64px; margin-bottom: 8px; border-radius: 50%; display: grid; place-items: center; color: var(--ok); background: color-mix(in srgb, var(--ok) 16%, #17191c); box-shadow: inset 0 0 0 2px var(--ok); }
+body.zl-9 .rd-free > i svg { width: 36px; height: 36px; }
+body.zl-9 .rd-free b { font-size: 21px; line-height: 26px; font-weight: 720; } body.zl-9 .rd-free span { font-size: 15px; line-height: 20px; color: #a9b1bd; }
+
+/* the key at the bottom edge: dark with an edge while a step is open, lit when all is done */
+body.zl-9 .rd-foot { flex: none; margin-top: auto; padding-top: 2px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+body.zl-9:not(#z#z#z#z) .rd-foot > .btn.primary { width: 100%; min-height: 56px; margin: 0; border-radius: 17px; font-size: 17.5px; font-weight: 720; color: #fff !important; background: #1b1d22 !important; box-shadow: inset 0 0 0 1.5px #3c5f93 !important; }
+body.zl-9:not(#z#z#z#z) .rd-foot > .btn.primary.l9-nudge { min-height: 60px; background: linear-gradient(90deg, #0c1526, #1b3155 55%, #2a4a80) !important; box-shadow: inset 0 0 0 1.5px #6f9bff, 0 0 18px -6px #6f9bff !important; }
+body.zl-9 .rd.all .rd-foot { padding-bottom: 8px; }
+body.zl-9 .rd-later { min-height: 44px; min-width: 120px; padding: 0 18px; border: 0; border-radius: 12px; background: none; font: inherit; font-size: 15px; font-weight: 600; color: #a9b1bd; cursor: pointer; }
+body.zl-9 .rd-later:active { background: #26282d; } body.zl-9 .rd-later:focus-visible { outline: 2.5px solid #fff; outline-offset: -2px; }
+
+/* the game's settings page, opened from here: its key is a pop-up's main key */
+body.zl-9:not(#z#z#z#z) .rd-guide .gsx-do > .btn.primary { color: #fff !important; background: linear-gradient(90deg, #0c1526, #1b3155 55%, #2a4a80) !important; box-shadow: inset 0 0 0 1.5px #6f9bff !important; }
+
+/* HDCP: what the EXO sees, the PS5's menu drawn, one line lit at a time */
+body.zl-9 .rd-hdcp { display: flex; flex-direction: column; gap: 12px; } body.zl-9 .rd-hdcp [hidden] { display: none !important; }
+body.zl-9 .rd-eye { margin: 0; min-height: 40px; padding: 8px 12px; display: flex; align-items: center; gap: 10px; border-radius: 13px; background: #22252a; font-size: 14.5px; line-height: 19px; }
+body.zl-9 .rd-eye b { font-weight: 600; } body.zl-9 .rd-eye i { flex: none; width: 11px; height: 11px; border-radius: 50%; background: #8d95a2; }
+body.zl-9 :is([data-eye="black"], [data-eye="none"]) > .rd-eye i { background: #ff6259; } body.zl-9 [data-eye="picture"] > .rd-eye i { background: #3ccf85; }
+body.zl-9 .rd-walk { display: flex; flex-direction: column; gap: 12px; }
+body.zl-9 .rd-tv { height: 104px; padding: 12px 14px; border-radius: 14px; border: 2px solid #3a3e45; background: linear-gradient(160deg, #10203d, #0a1122); display: flex; align-items: center; justify-content: center; flex-wrap: wrap; align-content: center; gap: 10px; }
+body.zl-9 .rd-tv > span { flex: 1 0 100%; font-size: 13px; line-height: 16px; color: #9fb3d1; }
+body.zl-9 .rd-tv > b { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 9px 14px; border-radius: 9px; font-size: 16px; line-height: 20px; font-weight: 650; color: #fff; background: rgba(255,255,255,.1); box-shadow: 0 0 0 2px #fff; }
+body.zl-9 .rd-tv > u { width: 9px; height: 9px; border: solid #9fb3d1; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+body.zl-9 .rd-tv s { position: relative; width: 40px; height: 22px; border-radius: 11px; background: #4a5260; } body.zl-9 .rd-tv s::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #e4e8ee; }
+body.zl-9 .rd-how { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+body.zl-9 .rd-how button { width: 100%; min-height: 50px; margin: 0; padding: 6px 12px; border: 0; border-radius: 14px; display: flex; align-items: center; gap: 12px; text-align: left; font: inherit; font-size: 16px; line-height: 21px; color: #a9b1bd; background: none; cursor: pointer; }
+body.zl-9 .rd-how b { font-weight: 720; } body.zl-9 .rd-how button:focus-visible { outline: 2.5px solid #fff; outline-offset: -2px; }
+body.zl-9 .rd-how i { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 15px; font-weight: 720; box-shadow: inset 0 0 0 1.5px #4a505a; }
+body.zl-9 .rd-how button.now { color: #fff; font-size: 17px; background: #1f3558; box-shadow: inset 0 0 0 1.5px #58a6ff; } body.zl-9 .rd-how button.now i { background: #2566b8; box-shadow: none; }
+body.zl-9 .rd-how button.was i { color: #3ccf85; box-shadow: inset 0 0 0 1.5px #3ccf85; }
+body.zl-9 .rd-got { padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; } body.zl-9 .rd-got i { width: 64px; height: 64px; margin-bottom: 8px; border-radius: 50%; display: grid; place-items: center; color: #3ccf85; box-shadow: inset 0 0 0 2px #3ccf85; } body.zl-9 .rd-got i svg { width: 36px; height: 36px; }
+body.zl-9 .rd-got b { font-size: 20px; line-height: 25px; } body.zl-9 .rd-got span { font-size: 15px; line-height: 20px; color: #a9b1bd; }
+body.zl-9:not(#z#z#z#z) .rd-hdcp > .btn { margin: 0; }
+body.zl-9:not(#z#z#z#z) #sheetwrap > .sheet #sheetbody .rd-hdcp > .btn.rd-already { min-height: 44px; margin-top: -4px; background: none !important; border: 0 !important; color: #a9b1bd !important; font-size: 15px; font-weight: 600; }
+
+@media (max-height: 790px) and (max-width: 479px) { body.zl-9 .rd { gap: 9px; } body.zl-9 .rd-steps { gap: 9px; } body.zl-9 .rd-step { min-height: 74px; padding: 8px 12px; gap: 12px; } body.zl-9 .rd-n { width: 38px; height: 38px; } body.zl-9:not(#z#z#z#z) .rd-foot > .btn.primary { min-height: 50px; } }
+@media (max-width: 379px) { body.zl-9 .rd-tx b { font-size: 16.5px; line-height: 21px; } body.zl-9 .rd-tap { padding: 7px 10px; } body.zl-9 .rd .l9-gh .gt b { font-size: 18.5px; letter-spacing: -.015em; } }
+body.zl-9.a11y-text .rd .l9-gh { flex: 0 0 124px; } body.zl-9.a11y-text .rd-steps { flex-grow: 0; } body.zl-9.a11y-text .rd-step { max-height: none; }
+body.zl-9.a11y-contrast :is(.rd-step, .rd-free) { box-shadow: inset 0 0 0 1.5px #fff; } body.zl-9.a11y-contrast :is(.rd-tx em, .rd-later, .rd-free span, .rd-got span, .rd-how button) { color: #fff; }
