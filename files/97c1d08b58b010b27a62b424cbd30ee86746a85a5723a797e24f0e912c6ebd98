@@ -1,0 +1,61 @@
+/* D2407: what opens from the top of HOME: the menu behind the three dots
+   (shell/16-start.js), "Your EXO" (shell/12-sheets.js), the devices plugged in
+   (shell/09-home.js) and the HDMI picture's key. Every rule starts at body.zl-9. */
+
+/* ── the menu: the config menu's own cards, in a pop-up ── */
+body.zl-9 .dv-menu { display: flex; flex-direction: column; gap: 9px; }
+body.zl-9:not(#z#z#z#z) .dv-row { --nudge: var(--c); position: relative; box-sizing: border-box; display: flex; align-items: center; gap: 8px; width: 100%; height: clamp(66px, 10.4vh, 88px); margin: 0; padding: 0 12px 0 128px; border: 0; border-radius: 18px; text-align: left; color: #eef1f4; cursor: pointer; isolation: isolate;
+  background: linear-gradient(90deg, #000 0, #000 16%, rgba(0,0,0,.5) 34%, transparent 58%), color-mix(in srgb, var(--c) 16%, #26282d); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, transparent), inset 0 1px 0 rgba(255,255,255,.06); transition: transform .12s ease; }
+body.zl-9:not(#z#z#z#z) .dv-row:active { transform: scale(.985); }
+body.zl-9 .dv-row:focus-visible, body.zl-9 .dv-tile:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+body.zl-9 .dv-pic { position: absolute; z-index: -1; left: 1px; top: 1px; bottom: 1px; width: 118px; overflow: hidden; border-radius: 17px 0 0 17px; background: #000; -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent); mask-image: linear-gradient(90deg, #000 62%, transparent); }
+body.zl-9 .dv-pic > img { display: block; width: 100%; height: 100%; object-fit: cover; } body.zl-9 .dv-pic > img.fit { box-sizing: border-box; padding: 7px 20px 7px 6px; object-fit: contain; }
+body.zl-9:not(#z#z#z#z) .dv-pic > .art { width: 100% !important; height: 100% !important; margin: 0; border: 0; border-radius: 0; box-shadow: none; } body.zl-9:not(#z#z#z#z) .dv-pic > .art img { width: 100%; height: 100%; object-fit: cover; }
+body.zl-9 .dv-fan { position: absolute; inset: 0; } body.zl-9 .dv-fan > img { position: absolute; left: 50%; top: 50%; height: 82%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 5px; box-shadow: 0 0 0 1px rgba(255,255,255,.35), 0 3px 9px #000; transform: translate(-58%, -50%); }
+body.zl-9 .dv-fan > img:nth-child(1) { transform: translate(-112%, -47%) rotate(-10deg); } body.zl-9 .dv-fan > img:nth-child(3) { transform: translate(-4%, -47%) rotate(10deg); } body.zl-9 .dv-fan > img:nth-child(2) { z-index: 1; }
+body.zl-9 .dv-t { flex: 1; min-width: 0; } body.zl-9 .dv-t b { display: block; font-size: 18.5px; line-height: 23px; font-weight: 690; letter-spacing: -.012em; color: #fff; } body.zl-9 .dv-t em { display: block; font-style: normal; font-size: 13.5px; line-height: 18px; color: color-mix(in srgb, var(--c) 18%, #c3cad3); }
+body.zl-9 .dv-go { flex: none; width: 10px; height: 10px; margin-right: 5px; border: solid #a9b1bd; border-width: 2.2px 2.2px 0 0; transform: rotate(45deg); }
+body.zl-9 .dv-gap { flex: none; height: 1px; margin: 3px 26px; background: rgba(255,255,255,.14); }
+body.zl-9.a11y-text .dv-row { height: auto; min-height: 76px; padding-top: 7px; padding-bottom: 7px; padding-left: 104px; } body.zl-9.a11y-text .dv-pic { width: 94px; }
+
+/* ── "Your EXO" ── */
+body.zl-9 .dv-exo { display: flex; flex-direction: column; gap: 10px; color: #eef1f4; }
+body.zl-9:not(#z#z#z#z) .dv-exo .k9-hero { height: clamp(150px, 23vh, 196px); max-height: none; } body.zl-9 .dv-exo .k9-hero[data-s="warn"] { --k: var(--kamber); }
+body.zl-9 .dv-exo .k9-hero.exo .gd { inset: 2px 0 56px; } body.zl-9:not(#z#z#z#z) .dv-exo .k9-hero h2 { font-size: 23px; line-height: 28px; color: color-mix(in srgb, var(--k) 78%, #fff); } body.zl-9:not(#z#z#z#z) .dv-exo .k9-hero:not([data-s]) h2 { color: #fff; }
+body.zl-9 .dv-exo .k9-hero .gd > .exo-dev { --exo-z: .78; left: 50%; top: 50%; width: auto; height: 178%; aspect-ratio: 1; overflow: visible; contain: none; position: absolute; transform: translate(-50%, -50%); }
+body.zl-9 .dv-g { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } body.zl-9 .dv-g > :last-child:nth-child(odd), body.zl-9 .dv-g.fix > * { grid-column: 1 / -1; } body.zl-9 .dv-g:empty { display: none; }
+body.zl-9:not(#z#z#z#z) .dv-tile { --k: #6b7482; position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 5px; min-width: 0; min-height: 116px; margin: 0; padding: 10px 8px; border: 0; border-radius: 16px; font: inherit; text-align: center; color: #eef1f4; cursor: pointer; background: color-mix(in srgb, var(--k) 12%, #1f2227); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--k) 62%, transparent); transition: background-color .3s ease, box-shadow .3s ease, transform .12s ease; }
+body.zl-9:not(#z#z#z#z) .dv-tile:active { transform: scale(.98); }
+body.zl-9:not(#z#z#z#z) .dv-tile[data-s="need"] { --k: #ff6259; background: color-mix(in srgb, #ff6259 20%, #1f2227); box-shadow: inset 0 0 0 2px #ff6259, 0 0 16px -4px #ff6259; } body.zl-9:not(#z#z#z#z) .dv-tile[data-s="ok"] { --k: #3ccf85; } body.zl-9:not(#z#z#z#z) .dv-tile[data-s="warn"] { --k: #f5b942; }
+body.zl-9 .dv-tile[data-s]::after { position: absolute; right: 7px; top: 7px; width: 20px; height: 20px; border-radius: 50%; font-size: 13px; line-height: 20px; font-weight: 800; color: #11151c; background: var(--k); } body.zl-9 .dv-tile[data-s="ok"]::after { content: "\2713"; } body.zl-9 .dv-tile:is([data-s="need"], [data-s="warn"])::after { content: "!"; }
+body.zl-9 .dv-tp { flex: none; height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; color: color-mix(in srgb, var(--k) 80%, #fff); } body.zl-9 .dv-tp img { display: block; width: auto; height: auto; max-width: 74px; max-height: 42px; } body.zl-9 .dv-tp svg { width: 38px; height: 38px; }
+body.zl-9:not(#z#z#z#z) .dv-tp > .art { width: 44px !important; height: 44px !important; margin: 0; border-radius: 10px; } body.zl-9:not(#z#z#z#z) .dv-tp > .art img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
+body.zl-9 .dv-tt { min-width: 0; width: 100%; } body.zl-9 .dv-tt > span:first-child { display: block; font-size: 13px; line-height: 16px; color: #a9b1bd; } body.zl-9 .dv-tt b { display: block; font-size: 15.5px; line-height: 19px; font-weight: 700; color: #fff; overflow-wrap: anywhere; } body.zl-9 .dv-tt em { display: block; font-style: normal; font-size: 13px; line-height: 17px; color: #c3cad3; } body.zl-9 .dv-tile[data-s="need"] em { color: #ffc2bd; }
+body.zl-9 .dv-exo.off .dv-g { display: block; }
+body.zl-9 .dv-steps { list-style: none; margin: 0; padding: 0 12px; border-radius: 16px; background: #1f2227; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); } body.zl-9 .dv-steps li { display: flex; align-items: center; gap: 11px; min-height: 48px; padding: 6px 0; font-size: 15px; line-height: 20px; color: #eef1f4; } body.zl-9 .dv-steps li + li { border-top: 1px solid rgba(255,255,255,.09); }
+body.zl-9 .dv-steps b { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; color: #cfe2ff; background: #24426d; }
+body.zl-9 .dv-say { padding: 11px 14px; border-radius: 16px; font-size: 15px; line-height: 20px; color: #fff; background: color-mix(in srgb, #ff6259 18%, #1f2227); box-shadow: inset 0 0 0 1.5px #ff6259; }
+/* PS5 not reacting? its own line, its own key */
+body.zl-9 .dv-ps5 { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 8px; padding: 7px 8px 7px 14px; border-radius: 16px; background: #1f2227; box-shadow: inset 0 0 0 1px rgba(255,255,255,.13); }
+body.zl-9:not(#z#z#z#z) .dv-ps5 > .zp-head { display: contents; } body.zl-9:not(#z#z#z#z) .dv-ps5 .zp-h { grid-column: 1; grid-row: 1; align-self: center; min-height: 0; margin: 0; padding: 0 28px 0 0; font-size: 14.5px; line-height: 19px; font-weight: 700; color: #fff; }
+body.zl-9:not(#z#z#z#z) .dv-ps5 .qhrow { grid-column: 1; grid-row: 1; align-self: center; justify-self: end; margin: 0; } body.zl-9:not(#z#z#z#z) .dv-ps5 #bs-ps5 { grid-column: 2; grid-row: 1; width: auto; margin: 0; padding: 0 11px; font-size: 14.5px; }
+body.zl-9:not(#z#z#z#z) .dv-ps5 .qhfold, body.zl-9:not(#z#z#z#z) .dv-ps5 #bs-ps5-say { grid-column: 1 / -1; } body.zl-9 .dv-ps5 .qhfold { margin: 8px 6px 4px 0; }
+@media (max-width: 379px) { body.zl-9:not(#z#z#z#z) .dv-ps5 .zp-h { padding-right: 24px; font-size: 13.5px; letter-spacing: -.02em; } body.zl-9:not(#z#z#z#z) .dv-ps5 { padding-left: 11px; } }
+body.zl-9 .dv-exo:has(.dv-ps5 .qhfold:not([hidden])) .dv-g { display: none; }
+body.zl-9 .dv-ver { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 20px; padding: 0 6px 0 14px; font-size: 14px; line-height: 18px; color: #a9b1bd; } body.zl-9 .dv-ver b { color: #eef1f4; } body.zl-9:not(#z#z#z#z) .dv-ver .btn { width: auto; min-height: 44px; margin: 0; padding: 0 14px; font-size: 14.5px; }
+body.zl-9:not(#z#z#z#z) .dv-exo #bs-again { margin: 0; }
+
+/* ── the devices plugged in: one device is a picture, more are a list ── */
+body.zl-9:not(#z#z#z#z) #sheetwrap .zh-devs { border: 0; background: none; display: flex; flex-direction: column; gap: 9px; }
+body.zl-9:not(#z#z#z#z) .zh-devs > .devcard { flex-wrap: wrap; border: 0; border-radius: 18px; background: color-mix(in srgb, #3ccf85 9%, #1f2227); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #3ccf85 62%, transparent); } body.zl-9:not(#z#z#z#z) .zh-devs > .devcard .devpic { border: 0; background: none; box-shadow: none; }
+body.zl-9:not(#z#z#z#z) .zh-devs > .devcard .hint { font-size: 14px; line-height: 18px; color: #6fe0a8; } body.zl-9 .zh-devs > .devcard .hint::before { content: "\2713\00a0"; font-weight: 800; }
+body.zl-9:not(#z#z#z#z) .zh-devs > .devcard:only-child { flex-direction: column; gap: 10px; padding: 18px 14px 14px; text-align: center; } body.zl-9:not(#z#z#z#z) .zh-devs > .devcard:only-child .devpic { width: 100%; height: 132px; } body.zl-9:not(#z#z#z#z) .zh-devs > .devcard:only-child .lab { font-size: 19px; line-height: 24px; }
+body.zl-9:not(#z#z#z#z) .zh-devs .mr-more { flex: 1 0 100%; width: 100%; min-height: 48px; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 650; letter-spacing: 0; color: #eef1f4; background: #22252a; box-shadow: inset 0 0 0 1px #3a3e45; }
+body.zl-9:not(#z#z#z#z) #sheetwrap .devnone { padding: 16px; border-radius: 18px; font-size: 16px; line-height: 22px; text-align: center; color: #fff; background: #1f2227; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.16); }
+
+/* ── HDMI picture: its key is the app's dark one with the glowing edge ── */
+body.zl-9:not(#z#z#z#z) .hm-go { background: linear-gradient(90deg, var(--s1), var(--s2) 55%, var(--s3)); box-shadow: inset 0 0 0 1.5px var(--sc), 0 0 18px -6px var(--sc); }
+
+@media (prefers-reduced-motion: reduce) { body.zl-9:not(#z#z#z#z) .dv-row, body.zl-9:not(#z#z#z#z) .dv-tile { transition: none; } }
+body.zl-9.a11y-motion:not(#z#z#z#z) :is(.dv-row, .dv-tile) { transition: none; }
+body.zl-9.a11y-contrast:not(#z#z#z#z) :is(.dv-row, .dv-tile, .dv-ps5, .dv-steps, .devcard) { box-shadow: inset 0 0 0 2px #fff; }

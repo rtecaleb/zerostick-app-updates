@@ -1,0 +1,93 @@
+/* D2407: the question window (ZS.ask), the paste windows and the Record window.
+   General's look, from the kit's parts. Every rule starts at body.zl-9. */
+
+/* ── "Save your changes?", "Delete it?": green keeps, red throws away ── */
+body.zl-9 .ask9 { display: flex; flex-direction: column; gap: 14px; }
+body.zl-9 .ask9-keys { display: flex; flex-direction: column; gap: 10px; }
+body.zl-9:not(#z#z#z#z) .ask9 .k9-row { min-height: 72px; } body.zl-9:not(#z#z#z#z) .ask9 .k9-row .kt b { font-size: 17.5px; line-height: 23px; overflow-wrap: anywhere; } body.zl-9:not(#z#z#z#z) .ask9 .k9-row .kt em { font-size: 15px; line-height: 20px; color: #d5dbe3; overflow-wrap: anywhere; }
+body.zl-9:not(#z#z#z#z) #sheetwrap .ask9-keys .btn { width: 100%; min-height: 54px; margin: 0; border-radius: 16px; font-size: 17px; font-weight: 720; color: #fff !important; }
+body.zl-9:not(#z#z#z#z) #sheetwrap .ask9-keys .ask9-save { background: linear-gradient(90deg, #0f5a36, #1a7d4c) !important; box-shadow: inset 0 0 0 1.5px #3ccf85, 0 0 22px -5px #3ccf85 !important; }
+body.zl-9:not(#z#z#z#z) #sheetwrap .ask9-keys .ask9-bad { background: linear-gradient(90deg, #6d1f1b, #9a2f29) !important; border: 0 !important; box-shadow: inset 0 0 0 1.5px #ff6259 !important; }
+body.zl-9:not(#z#z#z#z) #sheetwrap .ask9-keys .ask9-quiet { min-height: 46px; background: none !important; border: 0 !important; box-shadow: none !important; color: #a9b1bd !important; font-size: 16px; font-weight: 620; }
+body.zl-9:not(#z#z#z#z) #sheetwrap .ask9-keys .btn:disabled { opacity: .5; }
+body.zl-9 .ask9-note { margin: 0; text-align: center; font-size: 14.5px; line-height: 20px; color: #f5b942; }
+
+/* ── the paste windows ── */
+body.zl-9:not(#z#z#z#z) #sheetwrap:has(#gpcsheet) { --sc: #b8f23c; --s1: #0b1003; --s2: #30430c; --s3: #4f6d15; }
+body.zl-9 :is(.shr9, #gpcsheet) .k9-hero { --k: var(--sc); }
+body.zl-9 :is(.shr9, #gpcsheet) .k9-hero { display: flex; align-items: center; min-height: 116px; background: radial-gradient(ellipse at 18% 50%, #0b2733 0, #01020a 58%); }
+body.zl-9 :is(.shr9, #gpcsheet) .k9-hero .kb { position: static; flex: none; width: 112px; height: 112px; margin-left: 6px; } body.zl-9 :is(.shr9, #gpcsheet) .k9-hero .kb img { object-fit: contain; opacity: 1; mix-blend-mode: screen; }
+body.zl-9 :is(.shr9, #gpcsheet) .k9-hero .kh { position: static; flex: 1; min-width: 0; padding: 10px 14px 10px 4px; text-align: left; } body.zl-9 :is(.shr9, #gpcsheet) .k9-hero::after { background: none; }
+body.zl-9:not(#z#z#z#z) :is(.shr9, #gpcsheet) .k9-hero p { margin-top: 4px; }
+body.zl-9 .pst-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 0; padding: 0; }
+body.zl-9 .pst-steps li { display: flex; align-items: center; gap: 7px; min-width: 0; min-height: 46px; padding: 5px 8px; border-radius: 13px; background: #22252a; box-shadow: inset 0 0 0 1px rgba(255,255,255,.09); font-size: 13.5px; line-height: 16px; font-weight: 620; color: #e8ecf2; }
+body.zl-9 .pst-steps i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-style: normal; font-size: 14px; font-weight: 760; color: var(--sc); box-shadow: inset 0 0 0 1.5px var(--sc); }
+body.zl-9 .shr9 .shr-lab { display: flex; align-items: center; min-height: 30px; margin-top: 8px; } body.zl-9 .shr9 .shr-lab label { font-size: 15px; font-weight: 680; color: #eef1f4; }
+body.zl-9:not(#z#z#z#z) .shr9 .shr-txt { margin-top: 4px; min-height: 74px; border-radius: 14px; border: 1px solid #3a3e45; background: #121417; color: #eef1f4; }
+body.zl-9:not(#z#z#z#z) #sheetwrap .shr9 #shr-clip { position: relative; margin: 0; }
+body.zl-9:not(#z#z#z#z) .shr9 > .shr-lab + .qhrow { position: relative; z-index: 1; margin: -30px 0 0; }
+body.zl-9:not(#z#z#z#z) .shr9 > #shr-go:disabled::after { content: none; }
+body.zl-9 .shr9 #shr-tell:not(:empty), body.zl-9 .shr9 .shr-bad:not(:empty) { margin-top: 10px; } body.zl-9 .shr9 .shr-bad { margin-top: 0; }
+/* the box is what matters until a code is read; then what it found is */
+body.zl-9 .shr9:not(.shr-got) > #shr-go:disabled, body.zl-9 .shr9:not(.shr-got) > #shr-new:disabled { display: none; }
+body.zl-9 .shr9:not(.shr-got, .shr-one9) > #shr-redo { display: none; }
+body.zl-9 .shr9:is(.shr-got, .shr-one9) > :is(.k9-hero, .pst-steps, .shr-lab, #shr-txt, .shr-in, #shr-tell) { display: none; }
+body.zl-9:not(#z#z#z#z) .shr9:is(.shr-got, .shr-one9) > .qhrow { display: none; }
+body.zl-9:not(#z#z#z#z) .shr9 .shr-prev { display: block; margin: 0 0 12px; padding: 0; border: 0; background: none; } body.zl-9:not(#z#z#z#z) .shr9 .shr-prev[hidden] { display: none; }
+body.zl-9 .shr9 .shr-parts { margin: 0 0 12px; }
+body.zl-9:not(#z#z#z#z) .shr-found { min-height: 68px; } body.zl-9:not(#z#z#z#z) .shr-found h4, body.zl-9:not(#z#z#z#z) .shr-found .kt > b { margin: 0; font-size: 17.5px; line-height: 22px; font-weight: 720; color: #fff; overflow-wrap: anywhere; }
+body.zl-9:not(#z#z#z#z) .shr-found .kt em { margin: 2px 0 0; font-size: 14.5px; line-height: 19px; color: #d5dbe3; } body.zl-9:not(#z#z#z#z) .shr-found .kt em :is(b, strong) { display: inline; font-size: inherit; line-height: inherit; font-weight: 720; color: #fff; }
+body.zl-9 .shr-found .kt s { display: none; } body.zl-9:not(#z#z#z#z) .shr-found .kt b > i { display: block; margin-top: 2px; font-style: normal; font-size: 14.5px; line-height: 19px; font-weight: 500; color: #d5dbe3; } body.zl-9 .shr-found .kt b > i::first-letter { text-transform: uppercase; }
+body.zl-9 .shr-imp { flex: none; align-self: flex-start; padding: 2px 8px; border-radius: 8px; text-decoration: none; font-size: 13px; line-height: 18px; font-weight: 700; color: #1d1a02; background: #ffe14d; }
+body.zl-9 .shr9 #shr-many > .shr-found + :is(.shr-plist, .shr-all) { margin-top: 10px; } body.zl-9 .shr9 .shr-all:empty { display: none; }
+body.zl-9:not(#z#z#z#z) #sheetwrap .shr9 > .btn { margin: 0 0 10px; } body.zl-9:not(#z#z#z#z) #sheetwrap .shr9 > .btn:last-child { margin: 0; }
+body.zl-9:not(#z#z#z#z) #sheetwrap .shr9 > #shr-redo { min-height: 44px; background: none !important; border: 0 !important; box-shadow: none !important; color: #a9b1bd !important; }
+/* the "?" open: its words take the place of the picture and the steps */
+body.zl-9 .shr9:has(> .qhfold:not([hidden])) > :is(.k9-hero, .pst-steps) { display: none; }
+
+/* a GPC slot: empty = how to fill it; with a script = what the checker says */
+body.zl-9:not(#z#z#z#z) #gpcsheet .gpc-bh { align-items: center; min-height: 30px; margin: 8px 2px 4px; } body.zl-9:not(#z#z#z#z) #gpcsheet .gpc-bh label { font-size: 15px; font-weight: 680; letter-spacing: 0; text-transform: none; color: #eef1f4; } body.zl-9:not(#z#z#z#z) #gpcsheet .gpc-bh span { font-size: 13.5px; color: #a9b1bd; }
+body.zl-9:not(#z#z#z#z) #gpcsheet .gpc-text { height: 104px; min-height: 90px; border-radius: 14px; border: 1px solid #3a3e45; background: #121417; }
+body.zl-9:not(#z#z#z#z) #gpcsheet .gpc-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+body.zl-9:not(#z#z#z#z) #sheetwrap #gpcsheet .gpc-acts .btn { position: relative; margin: 0; min-height: 50px; font-size: 16px; } body.zl-9 #gpcsheet .gpc-acts .btn.primary { grid-column: 1 / -1; }
+body.zl-9 #gpcsheet .gpc-acts .btn.primary { order: -1; } body.zl-9 #gpcsheet:not([data-full="1"]) .gpc-acts #gpc-filelab { grid-column: 1 / -1; }
+body.zl-9 #gpcsheet[data-full="1"] :is(.gpc-top, #gpc-none) { display: none; } body.zl-9 #gpcsheet:not([data-full="1"]) :is(#gpc-done, .gpc-move) { display: none; }
+body.zl-9 #gpcsheet .gpc-top + #gpc-report:not(:empty) { margin-top: 10px; } body.zl-9 #gpcsheet[data-full="1"] #gpc-report { margin-top: 0; }
+body.zl-9:not(#z#z#z#z) #gpcsheet .gpc-card { margin: 0; border-radius: 16px; border: 0; } body.zl-9:not(#z#z#z#z) #gpcsheet .gpc-runs { background: color-mix(in srgb, #3ccf85 13%, #1b1d22); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #3ccf85 80%, transparent); }
+body.zl-9:not(#z#z#z#z) #gpcsheet :is(.gpc-error, .gpc-cannot) { background: color-mix(in srgb, #ff6259 13%, #1b1d22); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, #ff6259 80%, transparent); }
+body.zl-9:not(#z#z#z#z) #gpcsheet .gpc-say { margin: 10px 0 0; padding: 11px 14px; border-radius: 14px; font-size: 15px; line-height: 20px; color: #fff; background: color-mix(in srgb, #f5b942 13%, #1b1d22); box-shadow: inset 0 0 0 1.5px #f5b942; }
+body.zl-9:not(#z#z#z#z) #gpcsheet .gpc-say.ok { background: none; box-shadow: none; padding: 0 2px; color: #3ccf85; }
+
+/* ── Record: the picture of the Scripts page on every page of it ── */
+body.zl-9 .rec9-pic { display: block; border-radius: 18px; background: #050202; }
+body.zl-9 .rec9:is([data-ph="start"], [data-ph="stop"]) > .rec9-pic { float: left; width: 54px; height: 54px; margin: 0 12px 4px 0; border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(255,122,89,.45); }
+body.zl-9 .rec9:is([data-ph="start"], [data-ph="stop"]) > :is(.pk-live, #pk-old, .btn, .sarq-or) { clear: both; }
+body.zl-9 .rec9:not([data-ph="start"], [data-ph="stop"]) { text-align: center; } body.zl-9 .rec9:not([data-ph="start"], [data-ph="stop"]) > .rec9-pic { width: 132px; height: 132px; margin: 2px auto 10px; border-radius: 26px; box-shadow: inset 0 0 0 1px rgba(255,122,89,.5), 0 0 30px -10px #ff7a59; }
+body.zl-9 .rec9[data-ph="done"] > .rec9-pic { width: 76px; height: 76px; border-radius: 20px; }
+body.zl-9 .rec9[data-ph="recording"] > .rec9-pic { box-shadow: inset 0 0 0 2px #ff6259, 0 0 40px -4px #ff6259; animation: rec9live 1.8s ease-in-out infinite; }
+@keyframes rec9live { 0%, 100% { transform: scale(.96); } 50% { transform: scale(1.03); } }
+body.zl-9:not(#z#z#z#z) .rec9 .sarq-q { margin: 0 0 4px; font-size: 19px; line-height: 25px; color: #fff; } body.zl-9:not(#z#z#z#z) .rec9 .sarq-q b { color: #ff9a80; }
+body.zl-9:not(#z#z#z#z) .rec9 .sarq-h { margin: 0 0 12px; font-size: 14.5px; line-height: 20px; color: #a9b1bd; } body.zl-9 .rec9 .sarq-or { font-size: 14px; }
+body.zl-9 .rec9:is([data-ph="start"], [data-ph="stop"]) > .sarq-q { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 0 5px; min-height: 54px; }
+body.zl-9:not(#z#z#z#z) .rec9:is([data-ph="start"], [data-ph="stop"]) > .sarq-q { padding-right: 44px; } body.zl-9:not(#z#z#z#z) .rec9:is([data-ph="start"], [data-ph="stop"]) > .qhrow { position: relative; z-index: 1; margin: -44px 0 14px; } body.zl-9 .rec9:is([data-ph="start"], [data-ph="stop"]) > .qhfold { clear: both; }
+body.zl-9:not(#z#z#z#z) #sheetwrap .rec9 .btn.primary > :not(span) { display: none; }
+/* the red ring closes it: the picker needs the room */
+body.zl-9 .rec9:is([data-ph="start"], [data-ph="stop"]) > #sa-rq-cancel, body.zl-9 .rec9.short > :is(#pk-old, .pk9), body.zl-9 .rec9:not(.short) > #sa-rq-all { display: none; }
+body.zl-9 .rec9[data-ph="stop"]:not(.short) > :is(#sa-rq-same, .sarq-or) { display: none; }
+body.zl-9 .rec9.short > .btn { margin-top: 10px; }
+body.zl-9 .rec9 .sarq-pick, body.zl-9 .rec9 .sarq-strip { justify-content: center; } body.zl-9 .rec9 .sarq-dot { display: none; }
+body.zl-9:not(#z#z#z#z) #sheetwrap .rec9 > .btn.ghost { min-height: 46px; background: none !important; border: 0 !important; box-shadow: none !important; color: #a9b1bd !important; }
+@media (prefers-reduced-motion: reduce) { body.zl-9 .rec9 > .rec9-pic { animation: none !important; } }
+body.zl-9.a11y-motion .rec9 > .rec9-pic { animation: none !important; }
+
+/* a gun's More: the tiles' own pictures */
+body.zl-9 .ai2 .a2-keys .a2-neon { display: block; width: 32px; height: 32px; margin: -2px 0; border-radius: 9px; object-fit: cover; }
+/* the new Ready-made picture is square, like the three beside it */
+body.zl-9:not(#z#z#z#z) .sc9 #sc9-ready img { width: 50px; } @media (max-height: 780px) and (max-width: 639px) { body.zl-9:not(#z#z#z#z) .scp #sc9-ready img { width: 40px; } }
+/* a pop-up over the Script Maker or a gun's page keeps that page's colour */
+body.zl-9:not(#z#z#z#z):has(#detail.open > #dbody .mk:not(.l9-msg)) #sheetwrap { --sc: #ff7a59; --s1: #0f0705; --s2: #4a1c10; --s3: #7d3220; }
+body.zl-9:not(#z#z#z#z):has(#detail.open > #dbody :is(.mk.ai:not(.l9-msg), .ai2)) #sheetwrap { --sc: #b98bff; --s1: #0c0814; --s2: #34215a; --s3: #54378a; }
+
+/* a lower phone: the picture gives way first */
+@media (max-height: 780px) and (max-width: 639px) { body.zl-9:not(#z#z#z#z) #sheetwrap .shr9 .shr-part { min-height: 50px; padding-top: 4px; padding-bottom: 4px; } body.zl-9:not(#z#z#z#z) #sheetwrap .shr9 > .btn { margin-bottom: 7px; } body.zl-9 :is(.shr9, #gpcsheet) .k9-hero { min-height: 100px; } body.zl-9 :is(.shr9, #gpcsheet) .k9-hero .kb { width: 96px; height: 96px; } body.zl-9 .rec9:not([data-ph="start"], [data-ph="stop"], [data-ph="done"]) > .rec9-pic { width: 104px; height: 104px; } }
+body.zl-9.a11y-contrast:not(#z#z#z#z) :is(.pst-steps li, #sheetwrap .ask9-keys .btn:not(.ask9-quiet)) { box-shadow: inset 0 0 0 2px #fff !important; }
