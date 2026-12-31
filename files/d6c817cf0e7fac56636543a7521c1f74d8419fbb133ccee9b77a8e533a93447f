@@ -1,0 +1,136 @@
+/* The gun name box (gun-frame.js) and its card in AI Scripts (ai2.js).
+   One thing to do at a time. Purple is AI Scripts; red = no gun is read,
+   green = one is, amber = look, violet = the "?". Nothing else has a colour. */
+body.zl-9 #gf { --p: #b07cff; --bad: #ff5a68; --good: #3ccf85; --look: #f5b942; --s: var(--bad); color: #eef1f4; }
+body.zl-9 #gf, body.zl-9 #gf *, body.zl-9 #gf *::before, body.zl-9 #gf *::after { box-sizing: border-box; }
+body.zl-9 #gf [hidden] { display: none !important; }
+body.zl-9:not(#z#z#z#z) #dbody:has(> #gf) { display: flex; flex-direction: column; padding: 10px 14px calc(var(--dvb-h, 0px) + env(safe-area-inset-bottom, 0px) + 10px); }
+body.zl-9 #gf { flex: 1 0 auto; width: 100%; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 9px; }
+body.zl-9 #gf .gf-s { flex: 1 0 auto; display: flex; flex-direction: column; gap: 9px; }
+body.zl-9 #gf button { font: inherit; color: inherit; cursor: pointer; }
+body.zl-9 #gf button:focus-visible, body.zl-9 #gf .gf-stage:focus-visible { outline: 2.5px solid #fff; outline-offset: 2px; }
+body.zl-9 #gf .art::after { display: none; }
+
+/* where he is: 1 Game, 2 Box, 3 Check */
+body.zl-9:not(#z#z#z#z) #gf .gf-head { flex: none; display: flex; align-items: center; gap: 8px; margin: 0; }
+body.zl-9:not(#z#z#z#z) #gf .gf-head .qhrow { flex: none; margin: 0; padding: 0; min-height: 0; }
+body.zl-9 #gf > .qhfold { margin: 0; }
+body.zl-9 #gf .gf-stepper { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+body.zl-9 #gf .gf-stepper li { flex: 0 1 auto; display: flex; align-items: center; gap: 5px; height: 34px; padding: 0 8px 0 4px; border-radius: 17px; font-size: 14px; font-weight: 640; color: #a9b1bd; white-space: nowrap; }
+body.zl-9 #gf .gf-n { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: #2a2d33; color: #a9b1bd; font-size: 14px; font-weight: 750; }
+body.zl-9 #gf .gf-n svg { width: 16px; height: 16px; }
+body.zl-9 #gf .gf-stepper .on { color: #fff; background: color-mix(in srgb, var(--p) 22%, #1b1d22); box-shadow: inset 0 0 0 1.5px var(--p); }
+body.zl-9 #gf .gf-stepper .on .gf-n { background: var(--p); color: #160a28; }
+body.zl-9 #gf .gf-stepper .done .gf-n { background: rgba(60,207,133,.2); color: #7ff0b4; }
+body.zl-9 #gf .gf-morek { flex: none; min-width: 56px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 14px; background: #26282d; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); font-size: 15px; font-weight: 640; }
+
+/* the keys: one is lit, the others are plain */
+body.zl-9 #gf .gf-go { flex: none; position: relative; width: 100%; min-height: 54px; padding: 6px 16px; border: 0; border-radius: 16px; --nudge: var(--p); background: linear-gradient(90deg, #1a1030, #34215a 55%, #54378a); box-shadow: inset 0 0 0 1.5px var(--p); color: #fff; font-size: 18px; line-height: 23px; font-weight: 740; }
+body.zl-9 #gf .gf-go:active { background: #34215a; }
+body.zl-9 #gf .gf-go.yes { --nudge: var(--good); display: flex; align-items: center; justify-content: center; gap: 8px; background: #17784a; box-shadow: inset 0 0 0 1.5px var(--good); font-size: 20px; } body.zl-9 #gf .gf-go.yes svg { width: 24px; height: 24px; }
+body.zl-9 #gf .gf-go:disabled { opacity: .5; } body.zl-9:not(#z#z#z#z) #gf .gf-go:disabled::after { content: none; }
+body.zl-9 #gf .gf-k { flex: none; width: 100%; min-height: 48px; padding: 6px 14px; border: 0; border-radius: 14px; background: #2a2d33; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); font-size: 16px; line-height: 21px; font-weight: 660; } body.zl-9 #gf .gf-k:disabled { opacity: .5; }
+body.zl-9 #gf .gf-lk { align-self: center; min-height: 44px; padding: 0 14px; border: 0; background: none; color: #cfd5de; font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(255,255,255,.35); text-underline-offset: 4px; }
+
+/* step 1: one card */
+body.zl-9 #gf .gf-one { flex: 1 0 auto; display: flex; flex-direction: column; }
+body.zl-9 #gf .gf-big { flex: 1 0 auto; max-height: 520px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px 20px; border-radius: 20px; background: #26282d; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); text-align: center; }
+body.zl-9 #gf .gf-big > svg { width: 76px; height: 76px; color: var(--p); } body.zl-9 #gf .gf-big h2 { margin: 4px 0 0; font-size: 26px; line-height: 32px; font-weight: 760; letter-spacing: -.015em; text-align: center; text-wrap: balance; } body.zl-9 #gf .gf-big p { max-width: 460px; margin: 0 0 8px; font-size: 17px; line-height: 23px; color: #d5dbe3; text-wrap: balance; }
+body.zl-9 #gf .gf-big :is(.gf-go, .gf-k) { max-width: 420px; }
+body.zl-9 #gf .gf-big[data-s="need"] { background: rgb(44,20,26); box-shadow: inset 0 0 0 2px var(--bad); } body.zl-9 #gf .gf-big[data-s="need"] > svg { color: var(--bad); }
+body.zl-9 #gf .gf-big[data-s="need"] .gf-go { --nudge: var(--bad); background: #a01b28; box-shadow: inset 0 0 0 1.5px var(--bad); }
+body.zl-9 #gf .gf-big[data-s="look"] { background: #2b261b; box-shadow: inset 0 0 0 2px var(--look); } body.zl-9 #gf .gf-big[data-s="look"] > svg { color: var(--look); }
+body.zl-9 #gf .gf-spin { width: 58px; height: 58px; border-radius: 50%; border: 6px solid rgba(255,255,255,.14); border-top-color: var(--p); animation: gfspin 1s linear infinite; } @keyframes gfspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { body.zl-9 #gf .gf-spin { animation: none; } } body.zl-9.a11y-motion #gf .gf-spin { animation: none; }
+
+/* step 2: what to do */
+body.zl-9:not(#z#z#z#z) #gf .gf-title { flex: none; margin: 0; font-size: 20px; line-height: 26px; font-weight: 760; letter-spacing: -.015em; text-align: center; text-wrap: balance; }
+body.zl-9 #gf .gf-title em { display: block; font-style: normal; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: 0; color: var(--look); }
+body.zl-9 #gf .gf-ref { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 9px; }
+body.zl-9 #gf .gf-ref figure { --e: var(--bad); min-width: 0; margin: 0; padding: 4px 4px 5px; border-radius: 13px; background: #1b1d22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); } body.zl-9 #gf .gf-ref .good { --e: var(--good); }
+body.zl-9 #gf .gf-expic { position: relative; height: 76px; overflow: hidden; border-radius: 10px; background: #07090c; } body.zl-9 #gf .gf-expic img { position: absolute; max-width: none; display: block; } body.zl-9 #gf .gf-expic i { position: absolute; border: 2.5px solid var(--e); border-radius: 4px; box-shadow: 0 0 0 500px rgba(4,6,9,.42); }
+body.zl-9 #gf .gf-ref figcaption { display: flex; align-items: center; justify-content: center; gap: 5px; height: 22px; margin: 3px 0 0; font-size: 14px; color: var(--e); } body.zl-9 #gf .gf-ref figcaption svg { flex: none; width: 17px; height: 17px; } body.zl-9 #gf .gf-ref figcaption b { font-weight: 680; color: #eef1f4; white-space: nowrap; }
+
+/* his own screen, edged in what the EXO reads from it */
+body.zl-9 #gf .gf-card { flex: none; align-self: center; width: 100%; overflow: hidden; border-radius: 16px; background: #1b1d22; box-shadow: 0 0 0 2px var(--s); } body.zl-9 #gf .gf-card[data-s="ok"] { --s: var(--good); }
+body.zl-9 #gf { --h: 616px; } body.zl-9 #gf[data-long="1"] { --h: 668px; } body.zl-9 #gf[data-step="3"] { --h: 560px; }
+body.zl-9 #gf .gf-stage { position: relative; width: 100%; overflow: hidden; background: #000; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; } body.zl-9 #gf .gf-stage.gf-zoomed { cursor: grab; } body.zl-9 #gf[data-step="3"] .gf-stage { cursor: default; touch-action: auto; }
+body.zl-9 #gf .gf-inner { position: absolute; left: 0; top: 0; width: 100%; height: 100%; } body.zl-9 #gf .gf-inner img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+body.zl-9:not(#z#z#z#z) #gf .gf-box { position: absolute; margin: 0; border: 3px solid var(--s); border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.7), 0 0 0 9999px rgba(0,0,0,.38); cursor: move; }
+body.zl-9 #gf .gf-ghost { position: absolute; border: 2px dashed #fff; pointer-events: none; }
+body.zl-9 #gf .gf-h { position: absolute; display: none; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: #fff; border: 4px solid var(--s); } body.zl-9 #gf .gf-h::after { content: ""; position: absolute; inset: -12px; } body.zl-9 #gf[data-step="2"] .gf-edit .gf-h { display: block; }
+body.zl-9 #gf .gf-h[data-h="nw"] { left: 0; top: 0; cursor: nwse-resize; } body.zl-9 #gf .gf-h[data-h="ne"] { left: 100%; top: 0; cursor: nesw-resize; } body.zl-9 #gf .gf-h[data-h="sw"] { left: 0; top: 100%; cursor: nesw-resize; } body.zl-9 #gf .gf-h[data-h="se"] { left: 100%; top: 100%; cursor: nwse-resize; }
+body.zl-9 #gf .gf-h[data-h="n"] { left: 50%; top: 0; cursor: ns-resize; } body.zl-9 #gf .gf-h[data-h="s"] { left: 50%; top: 100%; cursor: ns-resize; } body.zl-9 #gf .gf-h[data-h="w"] { left: 0; top: 50%; cursor: ew-resize; } body.zl-9 #gf .gf-h[data-h="e"] { left: 100%; top: 50%; cursor: ew-resize; }
+@media (prefers-reduced-motion: no-preference) { body.zl-9:not(.a11y-motion) #gf .gf-anim .gf-inner { transition: left .26s ease, top .26s ease, width .26s ease, height .26s ease; } }
+body.zl-9 #gf .gf-reads { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 2px 4px 2px 10px; background: color-mix(in srgb, var(--s) 20%, #16181c); }
+body.zl-9 #gf .gf-reads p { flex: 1 1 0; min-width: 0; margin: 0; display: flex; align-items: center; gap: 7px; font-size: 16px; line-height: 20px; color: #fff; } body.zl-9 #gf .gf-reads p svg { flex: none; width: 22px; height: 22px; color: var(--s); } body.zl-9 #gf .gf-reads p b { font-weight: 760; }
+body.zl-9 #gf .gf-reads button { flex: none; display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 9px; border: 0; background: none; font-size: 14px; font-weight: 640; color: #d5dbe3; } body.zl-9 #gf .gf-reads button svg { width: 18px; height: 18px; } body.zl-9 #gf .gf-reads button:disabled { opacity: .6; }
+
+/* the picture keeps its own shape (gun-frame.js sizeStage), so the narrower one is its holder */
+body.zl-9 #gf .gf-card { background: #000; } body.zl-9 #gf .gf-fit { margin: 0 auto; width: min(100%, max(170px, (100dvh - var(--h)) * 1.778)); }
+@media (max-height: 799px) { body.zl-9 #gf { --h: 536px; } body.zl-9 #gf[data-long="1"] { --h: 560px; } body.zl-9 #gf[data-step="3"] { --h: 520px; } }
+/* an open fold: room for a larger picture */
+@media (min-width: 560px) { body.zl-9 #gf { --h: 580px; } body.zl-9 #gf[data-long="1"] { --h: 590px; } body.zl-9 #gf[data-step="3"] { --h: 520px; } }
+/* the fine keys: dark, all of one kind; Try this box is the one that is lit */
+body.zl-9 #gf .gf-tools { flex: none; display: flex; flex-direction: column; gap: 7px; }
+body.zl-9 #gf .gf-r1 { display: flex; gap: 6px; } body.zl-9 #gf .gf-r1 > button, body.zl-9 #gf .gf-r2 button { min-width: 0; min-height: 44px; padding: 0 6px; border: 0; border-radius: 12px; background: #26282d; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); font-size: 15px; font-weight: 640; white-space: nowrap; }
+body.zl-9 #gf .gf-r1 > button { flex: 1 1 74px; } body.zl-9 #gf .gf-r1 > .gf-pm { flex: 0 0 46px; font-size: 23px; } body.zl-9 #gf .gf-r1 > button:disabled { opacity: .4; }
+body.zl-9 #gf .gf-seg { flex: 0 0 auto; display: flex; border-radius: 12px; background: #121417; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); } body.zl-9 #gf .gf-seg button { min-width: 58px; min-height: 44px; padding: 0 8px; border: 0; border-radius: 12px; background: none; font-size: 15px; font-weight: 640; color: #b9c1cd; } body.zl-9 #gf .gf-seg [aria-pressed="true"] { color: #fff; background: rgba(88,166,255,.24); box-shadow: inset 0 0 0 1.5px #58a6ff; }
+body.zl-9 #gf .gf-r2 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } body.zl-9 #gf .gf-r2 button { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 48px; font-size: 14px; } body.zl-9 #gf .gf-r2 svg { flex: none; width: 19px; height: 19px; color: #a9b1bd; } body.zl-9 #gf .gf-r2 button:active { background: #363a42; }
+body.zl-9 #gf .gf-say { flex: none; margin: 0; padding: 9px 12px; border-radius: 12px; background: rgb(44,20,26); box-shadow: inset 0 0 0 1.5px var(--bad); font-size: 15px; line-height: 20px; color: #fff; }
+
+/* step 3: the answer is the page */
+body.zl-9 #gf .gf-res { flex: none; }
+body.zl-9 #gf .gf-rb { --c: var(--p); display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 18px; background: color-mix(in srgb, var(--c) 13%, #1b1d22); box-shadow: inset 0 0 0 2px var(--c); text-align: center; }
+body.zl-9 #gf .gf-rb[data-s="ok"] { --c: var(--good); } body.zl-9 #gf .gf-rb[data-s="need"] { --c: var(--bad); } body.zl-9 #gf .gf-rb[data-s="look"] { --c: var(--look); }
+body.zl-9 #gf .gf-rh { display: flex; align-items: center; justify-content: center; gap: 9px; } body.zl-9 #gf .gf-rh svg { flex: none; width: 26px; height: 26px; color: var(--c); } body.zl-9 #gf .gf-rh b { font-size: 21px; line-height: 26px; font-weight: 760; letter-spacing: -.01em; } body.zl-9 #gf .gf-rh .gf-spin { width: 24px; height: 24px; border-width: 3.5px; }
+body.zl-9 #gf .gf-rb[data-s="ok"] .gf-rh b { font-size: 17px; font-weight: 660; } body.zl-9 #gf .gf-rb strong { font-size: 32px; line-height: 36px; font-weight: 800; letter-spacing: -.02em; color: #7ff0b4; overflow-wrap: anywhere; }
+body.zl-9 #gf .gf-rb p { margin: 0; font-size: 17px; line-height: 23px; color: #e3e8ee; text-wrap: balance; } body.zl-9 #gf .gf-rb .gf-lk { margin: -6px 0 -8px; }
+body.zl-9 #gf .gf-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 10px; } body.zl-9 #gf .gf-two .gf-k { min-height: 56px; font-size: 18px; } body.zl-9 #gf .gf-two .gf-go { min-height: 56px; }
+@media (min-height: 800px) { body.zl-9 #gf[data-step="3"] .gf-s { gap: 14px; } body.zl-9 #gf .gf-expic { height: 88px; } }
+/* a short phone: smaller examples and keys, so Try this box is always on the screen */
+@media (max-height: 799px) { body.zl-9:not(#z#z#z#z) #dbody:has(> #gf) { padding-top: 6px; padding-bottom: calc(var(--dvb-h, 0px) + env(safe-area-inset-bottom, 0px) + 8px); } body.zl-9 #gf, body.zl-9 #gf .gf-s { gap: 7px; } body.zl-9 #gf .gf-expic { height: 58px; } body.zl-9:not(#z#z#z#z) #gf .gf-title { font-size: 19px; line-height: 23px; } body.zl-9 #gf .gf-r2 button { min-height: 44px; } body.zl-9 #gf .gf-go { min-height: 50px; } body.zl-9 #gf .gf-rb { padding: 10px 12px; gap: 7px; } body.zl-9 #gf .gf-big { padding: 16px; } body.zl-9 #gf .gf-c { padding: 9px 12px 11px; } }
+
+/* More */
+body.zl-9 #gf #gf-mtabs { flex: 1; } body.zl-9 #gf #gf-mtabs button { flex: 1; }
+body.zl-9 #gf .gf-c { padding: 12px 14px 14px; border-radius: 18px; background: #26282d; } body.zl-9 #gf .gf-c:empty { display: none; }
+body.zl-9 #gf .gf-pq { margin: 0 0 9px; font-size: 16px; line-height: 21px; font-weight: 680; } body.zl-9 #gf .gf-pbtns + .gf-pq { margin-top: 13px; }
+body.zl-9 #gf .gf-wq { display: flex; align-items: center; gap: 6px; } body.zl-9:not(#z#z#z#z) #gf .gf-wq .qhrow { margin: 0 0 9px; }
+body.zl-9 #gf .gf-pbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; } body.zl-9 #gf .gf-pg3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } body.zl-9 #gf .gf-pg4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+body.zl-9 #gf .gf-pb { min-width: 0; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 5px 3px; border: 0; border-radius: 12px; background: #1b1d22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); font-size: 14px; line-height: 17px; font-weight: 620; } body.zl-9 #gf .gf-pb svg { width: 26px; height: 26px; }
+body.zl-9 #gf .gf-pb.on { background: rgba(88,166,255,.18); box-shadow: inset 0 0 0 1.5px #58a6ff; color: #fff; }
+body.zl-9 #gf .gf-wname { width: 100%; min-height: 48px; margin-top: 8px; padding: 0 12px; border: 1px solid #4a4f58; border-radius: 12px; background: #1b1d22; color: #eef1f4; font: inherit; font-size: 16px; } body.zl-9 #gf .gf-wnow { margin: 9px 0 0; font-size: 14px; line-height: 18px; color: #a9b1bd; }
+body.zl-9 #gf .gf-state { margin: 0 0 11px; font-size: 15px; line-height: 20px; } body.zl-9 #gf .gf-state b { font-weight: 680; } body.zl-9 #gf .gf-state span { display: block; margin-top: 3px; font-size: 14px; color: #a9b1bd; } body.zl-9 #gf .gf-nums { margin: 0 0 11px; font-size: 13px; line-height: 18px; color: #a9b1bd; }
+body.zl-9 #gf .gf-only { margin: 0; font-size: 16px; line-height: 22px; }
+
+/* larger words, more contrast */
+body.zl-9.a11y-text #gf .gf-r2 button { flex-direction: column; gap: 1px; } body.zl-9.a11y-text #gf .gf-r1 { flex-wrap: wrap; }
+body.zl-9.a11y-contrast #gf :is(.gf-k, .gf-r1 > button, .gf-r2 button, .gf-morek, .gf-pb, .gf-seg) { box-shadow: inset 0 0 0 1.5px #fff; } body.zl-9.a11y-contrast #gf :is(.gf-stepper li, .gf-state span, .gf-nums) { color: #fff; }
+/* ══ its card in AI Scripts (ai2.js): the gun it reads, and is it yours? ══ */
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read :is(.sp, .q, .rl, .ask, .ot, .su, .when) { display: none; }
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-st="check"] .pill { display: none; }
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-st="check"] { flex: 1 1 auto; width: 100%; display: flex; flex-direction: column; padding: 6px 14px 14px; }
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-st="check"] .rh { min-height: 40px; margin: 0; } body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-st="check"] .rh h2 { font-size: 15px; line-height: 20px; font-weight: 640; color: #cfd5de; }
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-st="check"] .aC1-lamp { gap: 4px; padding: 4px; } body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-st="check"] .aC1-lamp i { width: 14px; height: 14px; }
+/* a gun is read: the red is gone, his Yes is what is left */
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-st="check"][data-good="1"] { --s: 60,207,133; background: #1b1d22; box-shadow: inset 0 0 0 2px rgba(60,207,133,.75); }
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-st="check"][data-good="1"] .aC1-lamp i:first-child { background: #3a1d22; box-shadow: none; } body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-st="check"][data-good="1"] .aC1-lamp i:last-child { background: #3ccf85; box-shadow: 0 0 12px 1px rgba(60,207,133,.8); }
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read:is([data-st="check"], [data-st="ok"].open:not([data-ask=""])) .q { display: block; margin: 2px 0 12px; text-align: center; }
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read .qk { display: block; font-size: 16px; line-height: 20px; font-weight: 640; color: #cfd5de; } body.zl-9:not(#z#z#z#z) .ai2 .a2-read .qk:empty { display: none; }
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read .qn { margin: 0; font-size: 25px; line-height: 30px; font-weight: 780; letter-spacing: -.015em; color: #fff; text-align: center; text-wrap: balance; } body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-good="1"] .qn { font-size: 31px; line-height: 36px; color: #7ff0b4; overflow-wrap: anywhere; }
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read .qe { margin: 3px 0 0; font-size: 17px; line-height: 22px; color: #e3e8ee; text-align: center; text-wrap: balance; }
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-st="check"] .a2-live { flex: 1 1 110px; height: auto; min-height: 100px; max-height: 250px; }
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-ask="go"]:is([data-st="check"], [data-st="ok"].open) .a2-live .mk { display: none; }
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read:is([data-st="check"], [data-st="ok"].open) .when:not(:empty) { display: block; position: absolute; right: 6px; bottom: 6px; padding: 2px 8px; border-radius: 9px; background: rgba(8,10,13,.78); font-size: 13px; line-height: 18px; color: #cfd5de; font-variant-numeric: tabular-nums; }
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read:is([data-st="check"], [data-st="ok"].open:not([data-ask=""])) .ask { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 13px; }
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read .ask .a2-soft { flex: 1 1 0; min-width: 0; min-height: 56px; padding: 4px 8px; font-size: 17px; line-height: 21px; font-weight: 680; white-space: normal; } body.zl-9:not(#z#z#z#z) .ai2 .a2-read .ask .a2-yes { flex: 1.5 1 0; min-height: 56px; font-size: 19px; --nudge: #3ccf85; }
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read:is([data-ask="go"], [data-ask="none"]) .su { display: block; } body.zl-9:not(#z#z#z#z) .ai2 .a2-read:is([data-ask="go"], [data-ask="none"], [data-ask="set"]) .a2-yes, body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-ask="go"] #a2-fix { display: none; }
+/* red: Fix the box is the one key, "The box is right" is only a line under it */
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read:is([data-ask="none"], [data-ask="set"]) .ask #a2-fix { --nudge: #ff5a68; flex: 1 0 100%; background: #c2202f; color: #fff; font-size: 19px; font-weight: 740; }
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-ask="none"] .ask .su, body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-st="check"] .ot { flex: 1 1 0; min-height: 44px; margin: 0; padding: 0 6px; border: 0; background: none; box-shadow: none; font-size: 15px; line-height: 20px; font-weight: 600; color: #cfd5de; text-decoration: underline; text-decoration-color: rgba(255,255,255,.35); text-underline-offset: 4px; }
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-st="check"] .ot { display: block; flex: none; align-self: center; margin-bottom: -8px; }
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-st="ok"].open[data-ask=""] .rl { display: flex; align-items: center; gap: 10px; margin-top: 8px; min-height: 42px; } body.zl-9:not(#z#z#z#z) .ai2 .a2-read .rd { flex: 1; min-width: 0; } body.zl-9:not(#z#z#z#z) .ai2 .a2-read .rd em { display: block; font-size: 13px; line-height: 16px; color: #b9c1cd; white-space: nowrap; } body.zl-9:not(#z#z#z#z) .ai2 .a2-read .rd b { display: block; font-size: 21px; line-height: 25px; font-weight: 740; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } body.zl-9:not(#z#z#z#z) .ai2 .a2-read .rd.none b { color: #a9b1bd; font-size: 18px; }
+body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-st="ok"].open .sp { display: flex; gap: 4px; padding: 3px; margin: 0 0 10px; border-radius: 14px; background: rgba(0,0,0,.38); } body.zl-9:not(#z#z#z#z) .ai2 .a2-read .sp button { flex: 1 1 0; min-width: 0; min-height: 46px; padding: 3px 4px; border-radius: 11px; color: #c6cdd8; text-align: center; } body.zl-9:not(#z#z#z#z) .ai2 .a2-read .sp b { display: block; font-size: 16px; line-height: 20px; font-weight: 700; } body.zl-9:not(#z#z#z#z) .ai2 .a2-read .sp em { display: block; font-size: 13px; line-height: 17px; color: #b9c1cd; } body.zl-9:not(#z#z#z#z) .ai2 .a2-read .sp [aria-pressed="true"] { background: rgba(255,255,255,.14); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.4); } body.zl-9:not(#z#z#z#z) .ai2 .a2-read .sp .ok em { color: #7ff0b4; }
+@media (max-height: 799px) and (max-width: 639px) { body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-st="check"] { padding: 4px 12px 10px; } body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-st="check"] .a2-live { min-height: 88px; flex-basis: 88px; } body.zl-9:not(#z#z#z#z) .ai2 .a2-read .q { margin-bottom: 8px; } body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-st="check"] .ask { margin-top: 10px; } }
+body.zl-9.a11y-text:not(#z#z#z#z) .ai2 .a2-read .qe { font-size: 19px; line-height: 25px; } body.zl-9.a11y-text:not(#z#z#z#z) .ai2 .a2-read .ask .a2-soft { font-size: 18.5px; line-height: 22px; }
+@media (min-width: 640px) { body.zl-9:not(#z#z#z#z) .ai2 .a2-read[data-st="check"] .a2-live { max-height: 300px; } }

@@ -1,0 +1,78 @@
+/* Your configs (sections/25-profiles.js, D2407): the game that is playing is a
+   big picture card lit in its own colour, the others are picture cards, and
+   "New game config" stands at the bottom edge. Every rule starts at body.zl-9. */
+body.zl-9:not(#z#z#z#z) #dbody:has(> .zh-cfgs) { display: flex; flex-direction: column; padding: 8px 16px calc(var(--dvb-h) + env(safe-area-inset-bottom, 0px) + 10px); }
+body.zl-9:not(#z#z#z#z) #dbody:has(> .zh-cfgs) > * { flex: none; }
+body.zl-9:not(#z#z#z#z) #dbody > .zh-cfgs { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+body.zl-9:not(#z#z#z#z) #dbody > .zh-cfgs:not(:has(> .cfgrow:not([hidden]))) { display: none; }
+
+/* a config: its picture fades into the card, then name, console and controls, Play */
+body.zl-9:not(#z#z#z#z) .zh-cfgs > .cfgrow { position: relative; isolation: isolate; box-sizing: border-box; min-height: 88px; margin: 0; padding: 9px 10px 9px 154px; gap: 8px; border: 0; border-radius: 18px; overflow: hidden; background: #1b1d22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); transition: transform .12s ease; }
+body.zl-9:not(#z#z#z#z) .zh-cfgs > .cfgrow[hidden] { display: none; }
+body.zl-9 .zh-cfgs > .cfgrow:active { transform: scale(.985); }
+body.zl-9:not(#z#z#z#z) .zh-cfgs > .cfgrow > .art { position: absolute; z-index: -1; left: 0; top: 0; bottom: 0; width: 148px !important; height: auto !important; min-height: 0; border: 0; border-radius: 0; box-shadow: none; -webkit-mask-image: linear-gradient(90deg, #000 68%, transparent); mask-image: linear-gradient(90deg, #000 68%, transparent); }
+body.zl-9:not(#z#z#z#z) .zh-cfgs > .cfgrow > .art.fit img { width: 100%; height: 100%; object-fit: cover; object-position: 28% 50%; }
+body.zl-9:not(#z#z#z#z) .zh-cfgs > .cfgrow > .cn > .name { padding-bottom: 3px; font-size: 16.5px; line-height: 20px; font-weight: 720; color: #fff; }
+body.zl-9 .zh-cfgs .cfby { display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+body.zl-9 .zh-cfgs .cfmk { order: 2; display: flex; align-items: center; gap: 6px; } body.zl-9 .zh-cfgs .cfmk i { width: 26px; height: 24px; background: center / contain no-repeat; } body.zl-9 .zh-cfgs .cfmk i:nth-child(2):not(:last-child) { width: 15px; } body.zl-9 .zh-cfgs .cfmk i.kb { width: 34px; }
+body.zl-9:not(#z#z#z#z) .zh-cfgs .cfby > .cpf { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13.5px; line-height: 18px; font-weight: 600; color: #a9b1bd; }
+body.zl-9:not(#z#z#z#z) .zh-cfgs .zh-play { height: 24px; margin-top: 6px; padding: 0 12px; border: 0; border-radius: 12px; font-weight: 700; color: #cfe3ff; background: #26436a; }
+body.zl-9:not(#z#z#z#z) .zh-cfgs .ib { border: 0; border-radius: 14px; color: #eef1f4; background: #26282d; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+body.zl-9:not(#z#z#z#z) .zh-cfgs .ib.zh-set { width: 64px; height: 58px; } body.zl-9:not(#z#z#z#z) .zh-cfgs .ib.zh-set > .cw { font-weight: 650; }
+
+/* the one that is playing */
+body.zl-9:not(#z#z#z#z) .zh-cfgs.now > .cfgrow { --x: #58a6ff; min-height: 196px; align-items: flex-end; padding: 12px; border-radius: 22px; background: #14161a; box-shadow: none; }
+body.zl-9:not(#z#z#z#z) #dbody > .zh-cfgs.now > .cfgrow[aria-current="true"] { background: #14161a; }
+body.zl-9 .zh-cfgs.now { position: relative; }
+body.zl-9 .zh-cfgs.now > .cfgrow::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(9,11,15,.95), rgba(9,11,15,.72) 34%, rgba(9,11,15,0) 72%), radial-gradient(90% 60% at 50% 100%, color-mix(in srgb, var(--x) 38%, transparent), transparent); }
+/* every config is ringed in its own light's colour (owner, 2026-12-30) */
+body.zl-9 .zh-cfgs > .cfgrow { --x: #8d95a2; }
+body.zl-9 .zh-cfgs > .cfgrow::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 2px var(--x), inset 0 0 26px -8px var(--x); }
+body.zl-9:not(#z#z#z#z) .zh-cfgs.now > .cfgrow > .art { z-index: -2; right: 0; width: auto !important; -webkit-mask-image: none; mask-image: none; }
+body.zl-9:not(#z#z#z#z) .zh-cfgs.now > .cfgrow > .art.fit img { object-position: 50% 30%; }
+body.zl-9:not(#z#z#z#z) .zh-cfgs.now > .cfgrow > .cn > .name { padding-bottom: 4px; font-size: 21px; line-height: 25px; font-weight: 750; letter-spacing: -.015em; text-shadow: 0 1px 6px #000; }
+body.zl-9:not(#z#z#z#z) .zh-cfgs.now .cfby > .cpf { font-size: 14px; color: #d5dbe3; }
+body.zl-9:not(#z#z#z#z) .zh-cfgs .zh-now { min-height: 28px; margin: 6px 0 0; font-weight: 750; color: #6ee7ab; }
+body.zl-9:not(#z#z#z#z) .zh-cfgs.now .zh-now { order: -1; margin: 0 0 6px; padding: 0 12px 0 9px; border-radius: 14px; font-size: 14px; color: #0b1f14; background: #3ccf85; }
+body.zl-9:not(#z#z#z#z) .zh-cfgs.now .ib.zh-set { flex: none; width: auto; height: 48px; padding: 0 16px 0 13px; flex-direction: row; gap: 8px; border-radius: 15px; background: rgba(20,23,29,.86); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--x) 70%, #fff); }
+body.zl-9:not(#z#z#z#z) .zh-cfgs.now .ib.zh-set > .cw { font-size: 15.5px; font-weight: 700; color: #fff; }
+
+/* the line over the list: what a tap does, "?", Reorder; then the search, small */
+body.zl-9:not(#z#z#z#z) #dbody:has(> .zh-cfgs) > .zh-cfgh { align-items: center; min-height: 44px; margin: 10px 2px 4px; }
+body.zl-9:not(#z#z#z#z) #dbody:has(> .zh-cfgs) > .zh-cfgh:first-child { margin-top: 0; }
+body.zl-9:not(#z#z#z#z) #dbody > .zh-cfgh > :is(.zp-h, .qhrow) { align-self: center; margin-top: 0; margin-bottom: 0; }
+body.zl-9:not(#z#z#z#z) #dbody > .zh-cfgh > .zp-h { padding: 0; font-size: 17px; line-height: 22px; font-weight: 720; }
+body.zl-9:not(#z#z#z#z) #dbody > .zh-cfgh > .zh-order { order: 2; flex: none; align-self: center; min-height: 44px; margin: 0 0 0 auto; padding: 0 14px; border: 0; border-radius: 13px; font-size: 14px; font-weight: 650; color: #d5dbe3; background: #1b1d22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+body.zl-9:not(#z#z#z#z) #dbody > .cfgfind { margin: 0 0 10px; } body.zl-9:not(#z#z#z#z) #dbody > .cfgfind input.txt { min-height: 44px; border-radius: 14px; font-size: 16px; background: #1b1d22; }
+
+/* the one lit key, always in sight at the bottom edge */
+body.zl-9:not(#z#z#z#z) #dbody > #newcfg, body.zl-9:not(#z#z#z#z) .zh-empty > #newcfg { --k: #58a6ff; position: sticky; z-index: 3; bottom: 0; gap: 8px; width: 100%; min-height: 54px; margin: auto 0 0; border: 0; border-radius: 16px; font-size: 17px; font-weight: 720; color: #fff; background: linear-gradient(90deg, #0d1017, color-mix(in srgb, var(--k) 26%, #0d1017) 55%, color-mix(in srgb, var(--k) 44%, #0d1017)); box-shadow: inset 0 0 0 1.5px var(--k), 0 0 0 8px rgba(23,25,29,.55), 0 -14px 26px 10px rgba(23,25,29,.8), 0 16px 0 4px rgba(23,25,29,.8); }
+body.zl-9:not(#z#z#z#z) #dbody > .zh-cfgs + #newcfg, body.zl-9:not(#z#z#z#z) #dbody > .cfgnone + #newcfg, body.zl-9:not(#z#z#z#z) #dbody > .note + #newcfg { margin-top: auto; }
+body.zl-9:not(#z#z#z#z) #newcfg img, body.zl-9:not(#z#z#z#z) #newcfg svg { filter: none !important; color: #fff; }
+body.zl-9:not(#z#z#z#z) #dbody > :is(.zh-cfgs, .cfgnone, .note):has(+ #newcfg) { margin-bottom: 14px; }
+/* the storage line clears the key and the shade over it */
+body.zl-9:not(#z#z#z#z) #dbody > .note:has(+ #newcfg) { margin: 14px 2px 50px !important; }
+
+/* while words are in the search: the playing one is a card like the others */
+body.zl-9:not(#z#z#z#z) #dbody:has(> .cfgfind input:not(:placeholder-shown)) > .zh-cfgs.now { order: 1; margin-bottom: 10px; }
+body.zl-9:not(#z#z#z#z) #dbody:has(> .cfgfind input:not(:placeholder-shown)) > :is(.zh-cfgs:not(.now), .cfgnone, .note) { order: 2; }
+body.zl-9:not(#z#z#z#z) #dbody:has(> .cfgfind input:not(:placeholder-shown)) > #newcfg { order: 3; position: relative; bottom: auto; }
+body.zl-9:not(#z#z#z#z) #dbody:has(> .cfgfind input:not(:placeholder-shown)) > .zh-cfgs.now > .cfgrow { min-height: 120px; }
+
+/* while sorting: the picture is smaller, two arrows */
+body.zl-9:not(#z#z#z#z) .zh-cfgs > .cfgrow:has(.ib + .ib) { min-height: 72px; padding-left: 122px; } body.zl-9:not(#z#z#z#z) .zh-cfgs > .cfgrow:has(.ib + .ib) > .art { width: 112px !important; height: auto !important; }
+body.zl-9:not(#z#z#z#z) #dbody > .zh-cfgs > .cfgrow:has(.ib + .ib)[aria-current="true"] { background: #1b2a22; box-shadow: inset 0 0 0 1.5px rgba(60,207,133,.7); }
+body.zl-9:not(#z#z#z#z) .zh-cfgs .ib[aria-disabled="true"] { opacity: .35; }
+
+/* no config yet */
+body.zl-9:not(#z#z#z#z) #dbody > .zh-empty { min-height: 100%; box-sizing: border-box; padding: 0 0 8px; gap: 14px; align-items: stretch; text-align: center; }
+body.zl-9 .zh-empty > .k9-hero { flex: 0 1 300px; min-height: 230px; max-height: none; } body.zl-9:not(#z#z#z#z) .zh-empty > #newcfg { position: relative; bottom: auto; max-width: none; margin: 0; }
+
+/* big controls, more contrast, narrow */
+body.zl-9.a11y-big:not(#z#z#z#z) .zh-cfgs:not(.now) > .cfgrow > .art { width: 128px !important; height: auto !important; } body.zl-9.a11y-big:not(#z#z#z#z) .zh-cfgs:not(.now) > .cfgrow { padding-left: 118px; }
+body.zl-9.a11y-contrast:not(#z#z#z#z) .zh-cfgs > .cfgrow, body.zl-9.a11y-contrast:not(#z#z#z#z) #newcfg#newcfg { box-shadow: inset 0 0 0 2px #fff; }
+@media (max-width: 370px) { body.zl-9:not(#z#z#z#z) .zh-cfgs:not(.now) > .cfgrow { padding-left: 134px; } body.zl-9:not(#z#z#z#z) .zh-cfgs:not(.now) > .cfgrow > .art { width: 122px !important; } }
+@media (max-height: 760px) { body.zl-9:not(#z#z#z#z) .zh-cfgs.now > .cfgrow { min-height: 164px; } }
+
+/* the first-run tip: its key is a pop-up's main key */
+body.zl-9:not(#z#z#z#z) .onb-keys .onb-go { min-height: 48px; border-radius: 14px; font-weight: 720; color: #fff; background: linear-gradient(90deg, #0d1017, color-mix(in srgb, #58a6ff 26%, #0d1017) 55%, color-mix(in srgb, #58a6ff 44%, #0d1017)); box-shadow: inset 0 0 0 1.5px #58a6ff, 0 0 20px -6px #58a6ff; }
