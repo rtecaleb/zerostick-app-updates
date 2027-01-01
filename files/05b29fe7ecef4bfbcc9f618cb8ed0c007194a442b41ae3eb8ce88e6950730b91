@@ -1,0 +1,38 @@
+/* The parts every page and pop-up is made of (ZS.kit, sections/09c-kit.js, D2407).
+   General's look. --k is the page's colour (set it on the page or by tint).
+   Every rule starts at body.zl-9. */
+body.zl-9 :is(.k9-hero, .k9-row, .k9-card, .k9-key) { --k: #58a6ff; --kred: #ff6259; --kgreen: #3ccf85; --kamber: #f5b942; box-sizing: border-box; }
+body.zl-9 .k9 { display: flex; flex-direction: column; gap: 12px; min-width: 0; color: #eef1f4; }
+
+/* the picture card */
+body.zl-9 .k9-hero { position: relative; flex: 1 1 140px; min-height: 112px; max-height: 200px; overflow: hidden; border-radius: 22px; background: #14161a; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 50%, transparent), 0 0 26px -12px var(--k); isolation: isolate; }
+body.zl-9 .k9-hero .kb { position: absolute; inset: 0; z-index: -1; } body.zl-9 .k9-hero .kb img { width: 100%; height: 100%; object-fit: cover; opacity: .62; }
+body.zl-9 .k9-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(12,14,18,.94), rgba(12,14,18,.5) 45%, rgba(12,14,18,0) 80%); }
+body.zl-9 .k9-hero .kh { position: absolute; left: 16px; right: 16px; bottom: 12px; text-align: center; }
+body.zl-9:not(#z#z#z#z) .k9-hero h2 { margin: 0; padding: 0; font-size: 21px; line-height: 26px; font-weight: 740; letter-spacing: -.015em; color: #fff; text-wrap: balance; text-transform: none; }
+body.zl-9:not(#z#z#z#z) .k9-hero p { margin: 2px 0 0; font-size: 14px; line-height: 19px; color: #d5dbe3; text-wrap: balance; }
+body.zl-9 .k9-hero.exo .gd { position: absolute; inset: 4px 0 58px; }
+body.zl-9 .k9-hero.exo .gd > * { position: absolute; left: 50%; top: 50%; width: auto; height: 178%; aspect-ratio: 1; transform: translate(-50%, -50%); }      /* the whole EXO in view */
+body.zl-9 .k9-hero[data-s="need"] { --k: var(--kred); } body.zl-9 .k9-hero[data-s="ok"] { --k: var(--kgreen); }
+
+/* a card to tap: red and lit until it is done, then green */
+body.zl-9:not(#z#z#z#z) .k9-row { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; margin: 0; padding: 9px 12px; border: 0; border-radius: 16px; text-align: left; color: #eef1f4; background: #1b1d22; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+body.zl-9:not(#z#z#z#z) .k9-row .ki { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; color: var(--k); background: color-mix(in srgb, var(--k) 18%, #1b1d22); } body.zl-9:not(#z#z#z#z) .k9-row .ki > :is(svg, img) { width: 22px; height: 22px; } body.zl-9:not(#z#z#z#z) .k9-row .ki > img { width: 40px; height: 40px; border-radius: 12px; object-fit: cover; }
+body.zl-9:not(#z#z#z#z) .k9-row .kt { flex: 1; min-width: 0; } body.zl-9:not(#z#z#z#z) .k9-row .kt b { display: block; font-size: 16.5px; line-height: 21px; font-weight: 700; color: #fff; } body.zl-9:not(#z#z#z#z) .k9-row .kt em { display: block; font-style: normal; font-size: 13.5px; line-height: 18px; color: #a9b1bd; }
+body.zl-9:not(#z#z#z#z) .k9-row .kv { flex: none; max-width: 46%; font-size: 15px; line-height: 20px; font-weight: 650; color: #d5dbe3; text-align: right; }
+body.zl-9 .k9-row .kg { flex: none; color: #8d95a2; } body.zl-9 .k9-row .kg svg { display: block; width: 18px; height: 18px; }
+body.zl-9:not(#z#z#z#z) .k9-row:is([data-s="need"], [data-s="ok"], [data-s="now"], [data-s="warn"]) { background: color-mix(in srgb, var(--k) 13%, #1b1d22); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--k) 80%, transparent); }
+body.zl-9 .k9-row[data-s="need"] { --k: var(--kred); --nudge: #ff6259; } body.zl-9 .k9-row[data-s="ok"] { --k: var(--kgreen); } body.zl-9 .k9-row[data-s="warn"] { --k: var(--kamber); } body.zl-9 .k9-row[data-s="now"] { --k: #58a6ff; --nudge: #58a6ff; }
+body.zl-9:not(#z#z#z#z) .k9-row:is([data-s="need"], [data-s="ok"], [data-s="now"], [data-s="warn"]) .ki { color: #11151c; background: var(--k); }
+body.zl-9 .k9-row { transition: background-color .3s ease, box-shadow .3s ease, transform .12s ease; } body.zl-9 button.k9-row:active { transform: scale(.985); }
+
+/* a titled group, its rows are the app's own controls */
+body.zl-9 .k9-card { min-width: 0; padding: 12px 14px; border-radius: 18px; background: #26282d; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 26%, rgba(255,255,255,.07)); }
+body.zl-9 .k9-card > .kc { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-height: 30px; margin-bottom: 6px; } body.zl-9:not(#z#z#z#z) .k9-card > .kc h3 { flex: 1; margin: 0; padding: 0; font-size: 16.5px; line-height: 21px; font-weight: 720; color: #fff; text-transform: none; letter-spacing: -.01em; }
+
+/* the page's one button: dark, white words, an edge that glows (D2402) */
+body.zl-9:not(#z#z#z#z) .k9-key { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; padding: 0 18px; border: 0; border-radius: 16px; font-size: 17px; font-weight: 720; color: #fff; background: linear-gradient(90deg, #0d1017, color-mix(in srgb, var(--k) 26%, #0d1017) 55%, color-mix(in srgb, var(--k) 44%, #0d1017)); box-shadow: inset 0 0 0 1.5px var(--k), 0 0 20px -6px var(--k); }
+body.zl-9:not(#z#z#z#z) .k9-key:is(:disabled, [aria-disabled="true"]) { opacity: .5; box-shadow: inset 0 0 0 1.5px #4a4f58; }
+@media (prefers-reduced-motion: reduce) { body.zl-9 .k9-row { transition: none; } }
+body.zl-9.a11y-motion .k9-row { transition: none; }
+body.zl-9.a11y-contrast:not(#z#z#z#z) :is(.k9-row, .k9-card, .k9-hero) { box-shadow: inset 0 0 0 2px #fff; }
